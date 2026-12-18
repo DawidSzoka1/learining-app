@@ -6,7 +6,12 @@ import { Review } from "./pages/Review";
 import { Practice, TaskPage, ProjectPage } from "./pages/Practice";
 import { Courses } from "./pages/Courses";
 import { PlanPage } from "./pages/Plan";
-import { More, Settings, GuidePage, Stats } from "./pages/More";
+import { More, Settings, GuidePage } from "./pages/More";
+import { Progress } from "./pages/Progress";
+import { CalendarPage } from "./pages/Calendar";
+import { Icon } from "./components/Icon";
+import { useDerived } from "./lib/ctx";
+import { dueCards } from "./lib/derive";
 
 function Page() {
   const [p, a, b] = useRoute();
@@ -36,7 +41,9 @@ function Page() {
     case "ustawienia":
       return <Settings />;
     case "postep":
-      return <Stats />;
+      return <Progress />;
+    case "kalendarz":
+      return <CalendarPage day={a} />;
     case "poradnik":
       return <GuidePage id={a} />;
     default:
@@ -46,23 +53,28 @@ function Page() {
 
 function Nav() {
   const [p] = useRoute();
+  const d = useDerived();
+  const due = dueCards(d).length;
   const tabs: [string, string, string][] = [
-    ["", "🏠", "Dziś"],
-    ["nauka", "📚", "Nauka"],
-    ["powtorki", "🔁", "Powtórki"],
-    ["praktyka", "💻", "Praktyka"],
-    ["wiecej", "☰", "Więcej"],
+    ["", "home", "Dziś"],
+    ["nauka", "book", "Nauka"],
+    ["powtorki", "repeat", "Powtórki"],
+    ["kalendarz", "calendar", "Kalendarz"],
+    ["postep", "chart", "Postęp"],
   ];
+  const cur = p ?? "";
   const active = (k: string) =>
-    k === (p ?? "") ||
-    (k === "nauka" && ["modul", "lekcja"].includes(p ?? "")) ||
-    (k === "praktyka" && ["zadanie", "projekt"].includes(p ?? "")) ||
-    (k === "wiecej" && ["kursy", "plan", "ustawienia", "postep", "poradnik"].includes(p ?? ""));
+    k === cur ||
+    (k === "nauka" && ["modul", "lekcja", "praktyka", "zadanie", "projekt"].includes(cur)) ||
+    (k === "" && ["wiecej", "kursy", "plan", "ustawienia", "poradnik"].includes(cur));
   return (
     <nav className="tabs">
       {tabs.map(([k, icon, label]) => (
         <a key={k} href={"#/" + k} className={active(k) ? "on" : ""}>
-          <span>{icon}</span>
+          <span className="tab-ic">
+            <Icon name={icon} size={22} />
+            {k === "powtorki" && due > 0 && <i className="badge">{due > 99 ? "99+" : due}</i>}
+          </span>
           {label}
         </a>
       ))}

@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icon";
 import { useDerived } from "../lib/ctx";
 import { addEvent, useBundle } from "../lib/store";
 import { Md } from "../lib/md";
@@ -16,7 +17,7 @@ export function PlanPage() {
     <>
       <header className="top">
         <a href="#/wiecej" className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1>{plan.title ?? "Plan"}</h1>
       </header>

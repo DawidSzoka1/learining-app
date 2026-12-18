@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icon";
 import { useState } from "react";
 import { useDerived } from "../lib/ctx";
 import { tasksDue } from "../lib/derive";
@@ -166,7 +167,7 @@ export function TaskPage({ id }: { id: string }) {
     <>
       <header className="top">
         <a href={`#/modul/${t.module}`} className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1 className="small-h">{t.title}</h1>
       </header>
@@ -219,7 +220,7 @@ export function ProjectPage({ id }: { id: string }) {
     <>
       <header className="top">
         <a href="#/praktyka" className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1 className="small-h">{p.title}</h1>
       </header>

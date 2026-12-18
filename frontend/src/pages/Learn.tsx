@@ -1,3 +1,4 @@
+import { Icon, Ring, trackColor } from "../components/Icon";
 import { useDerived } from "../lib/ctx";
 import { moduleProgress } from "../lib/derive";
 import { addEvent, useBundle } from "../lib/store";
@@ -19,6 +20,9 @@ export function Tracks() {
     <>
       <header className="top">
         <h1>Nauka</h1>
+        <a href="#/wiecej" className="iconbtn" aria-label="Więcej">
+          <Icon name="menu" />
+        </a>
       </header>
       {b.tracks.map((t) => {
         let done = 0;
@@ -28,25 +32,39 @@ export function Tracks() {
           done += p.lessons + p.tasks;
           total += p.total;
         }
+        const color = trackColor(t.id);
         return (
-          <a key={t.id} className="card link" href={`#/nauka/${t.id}`}>
-            <h2>
-              {t.icon} {t.title}
-            </h2>
-            <p className="muted">{t.description}</p>
-            {total > 0 ? (
-              <>
-                <Bar value={done} total={total} />
-                <div className="small muted">
-                  {t.modules.length} moduł(y) · {done}/{total} lekcji i zadań
-                </div>
-              </>
-            ) : (
-              <div className="small muted">Treść w przygotowaniu: pojawi się zgodnie z planem.</div>
+          <a key={t.id} className={"card link trackitem" + (total ? "" : " soon")} href={`#/nauka/${t.id}`}>
+            <span className="ti-ic" style={{ background: `color-mix(in srgb, ${color} 16%, transparent)` }}>
+              {t.icon}
+            </span>
+            <span className="ti-body">
+              <b>{t.title}</b>
+              <small className="muted">{t.description}</small>
+              {total > 0 ? (
+                <small className="muted">
+                  {t.modules.length} {t.modules.length === 1 ? "moduł" : t.modules.length < 5 ? "moduły" : "modułów"} · {done}/{total} lekcji i zadań
+                </small>
+              ) : (
+                <small className="soonlbl">wkrótce, zgodnie z planem</small>
+              )}
+            </span>
+            {total > 0 && (
+              <Ring value={done} total={total} size={48} stroke={5} color={color}>
+                <small>{Math.round((100 * done) / total)}%</small>
+              </Ring>
             )}
           </a>
         );
       })}
+      <a className="card link trackitem" href="#/praktyka">
+        <span className="ti-ic" style={{ background: "color-mix(in srgb, #0ea5e9 16%, transparent)" }}>💻</span>
+        <span className="ti-body">
+          <b>Praktyka na komputerze</b>
+          <small className="muted">Zadania z kodem, projekty łączące algorytmy i polecenia `learn`.</small>
+        </span>
+        <Icon name="right" size={18} className="chev" />
+      </a>
     </>
   );
 }
@@ -60,7 +78,7 @@ export function TrackPage({ id }: { id: string }) {
     <>
       <header className="top">
         <a href="#/nauka" className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1>
           {t.icon} {t.title}
@@ -99,7 +117,7 @@ export function ModulePage({ id }: { id: string }) {
     <>
       <header className="top">
         <a href={`#/nauka/${m.track}`} className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1>{m.title}</h1>
       </header>

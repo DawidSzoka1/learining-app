@@ -1,43 +1,52 @@
 import { useState } from "react";
-import { useDerived } from "../lib/ctx";
-import { dueCards, GRADE, streak } from "../lib/derive";
 import { getEvents, loadSettings, localDay, mergeEvents, saveSettings, useBundle, useVersion } from "../lib/store";
 import { createGist, syncNow } from "../lib/sync";
 import { Md } from "../lib/md";
-import { Bar } from "./Learn";
+import { Icon } from "../components/Icon";
+import { SaveStatus } from "../components/SaveStatus";
 
 export function More() {
   const b = useBundle();
+  const items: [string, string, string, string, string][] = [
+    ["#/praktyka", "laptop", "#0ea5e9", "Praktyka na komputerze", "Zadania z kodem i projekty łączące algorytmy"],
+    ["#/plan", "flag", "#f59e0b", "Plan do czerwca 2028", "Miesiące, cele, kamienie milowe i rytm tygodnia"],
+    ["#/kursy", "cap", "#22c55e", "Darmowe kursy i certyfikaty", `${b.courses.length} sprawdzonych kursów`],
+    ["#/ustawienia", "gear", "#64748b", "Ustawienia i kopia w chmurze", "Synchronizacja telefonu z komputerem, eksport"],
+  ];
   return (
     <>
       <header className="top">
+        <a href="#/" className="back">
+          <Icon name="left" />
+        </a>
         <h1>Więcej</h1>
       </header>
-      <a className="card link" href="#/plan">
-        <h3>🗓️ Plan do czerwca 2028</h3>
-        <p className="muted small">Miesiące, cele, kamienie milowe i rytm tygodnia.</p>
-      </a>
-      <a className="card link" href="#/kursy">
-        <h3>🎓 Darmowe kursy i certyfikaty</h3>
-        <p className="muted small">{b.courses.length} sprawdzonych kursów, przypisanych do miesięcy planu.</p>
-      </a>
-      <a className="card link" href="#/postep">
-        <h3>📈 Postęp</h3>
-        <p className="muted small">Statystyki, skuteczność powtórek, aktywność.</p>
-      </a>
-      <section className="card">
-        <h3>📖 Poradniki</h3>
-        <ul className="links">
-          {b.guides.map((g) => (
-            <li key={g.id}>
-              <a href={`#/poradnik/${g.id}`}>{g.title}</a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <a className="card link" href="#/ustawienia">
-        <h3>⚙️ Ustawienia i synchronizacja</h3>
-      </a>
+      <div className="menu">
+        {items.map(([href, icon, color, title, sub]) => (
+          <a key={href} href={href} className="menu-i">
+            <span className="todo-ic" style={{ background: color }}>
+              <Icon name={icon} />
+            </span>
+            <span className="todo-t">
+              <b>{title}</b>
+              <small>{sub}</small>
+            </span>
+            <Icon name="right" size={18} className="chev" />
+          </a>
+        ))}
+      </div>
+      <h2 className="sec">Poradniki</h2>
+      <div className="menu">
+        {b.guides.map((g) => (
+          <a key={g.id} href={`#/poradnik/${g.id}`} className="menu-i">
+            <span className="todo-t">
+              <b>{g.title}</b>
+            </span>
+            <Icon name="right" size={18} className="chev" />
+          </a>
+        ))}
+      </div>
+      <SaveStatus />
     </>
   );
 }
@@ -50,105 +59,12 @@ export function GuidePage({ id }: { id: string }) {
     <>
       <header className="top">
         <a href="#/wiecej" className="back">
-          ←
+          <Icon name="left" />
         </a>
       </header>
       <article className="lesson">
         <Md text={g.md} />
       </article>
-    </>
-  );
-}
-
-export function Stats() {
-  const b = useBundle();
-  const d = useDerived();
-  useVersion();
-  const evs = getEvents();
-  const since = Date.now() - 30 * 86400000;
-  const rev = evs.filter((e) => e.type === "review" && e.source === "review" && new Date(e.t).getTime() > since);
-  const ok = rev.filter((e) => e.grade !== GRADE.again).length;
-  const lessonsTotal = Object.keys(b.lessons).length;
-  const tasksTotal = Object.keys(b.tasks).length;
-  const days: string[] = [];
-  for (let i = 55; i >= 0; i--) days.push(localDay(new Date(Date.now() - i * 86400000)));
-  const perDay = new Map<string, number>();
-  for (const e of evs) perDay.set(localDay(e.t), (perDay.get(localDay(e.t)) ?? 0) + 1);
-  const algoProjects = Object.values(b.projects).filter((p) => p.kind === "algo");
-  return (
-    <>
-      <header className="top">
-        <a href="#/wiecej" className="back">
-          ←
-        </a>
-        <h1>Postęp</h1>
-      </header>
-      <section className="card grid2">
-        <div>
-          <div className="big">{streak(d)}</div>
-          <div className="muted small">dni z rzędu</div>
-        </div>
-        <div>
-          <div className="big">{rev.length ? Math.round((100 * ok) / rev.length) + "%" : "–"}</div>
-          <div className="muted small">pamiętane w powtórkach (30 dni)</div>
-        </div>
-        <div>
-          <div className="big">
-            {d.lessonsDone.size}/{lessonsTotal}
-          </div>
-          <div className="muted small">lekcje</div>
-        </div>
-        <div>
-          <div className="big">
-            {[...d.tasksDone.keys()].filter((k) => b.tasks[k]).length}/{tasksTotal}
-          </div>
-          <div className="muted small">zadania z kodem</div>
-        </div>
-        <div>
-          <div className="big">{d.externalDone.size}</div>
-          <div className="muted small">zadania LeetCode/NeetCode</div>
-        </div>
-        <div>
-          <div className="big">
-            {algoProjects.filter((p) => d.tasksDone.has(p.id)).length}/{algoProjects.length}
-          </div>
-          <div className="muted small">projekty algorytmiczne</div>
-        </div>
-        <div>
-          <div className="big">{d.cards.size}</div>
-          <div className="muted small">pytań w powtórkach</div>
-        </div>
-        <div>
-          <div className="big">{dueCards(d).length}</div>
-          <div className="muted small">do powtórki teraz</div>
-        </div>
-      </section>
-      <section className="card">
-        <h2>Aktywność (8 tygodni)</h2>
-        <div className="heat">
-          {days.map((x) => {
-            const n = perDay.get(x) ?? 0;
-            return <span key={x} title={`${x}: ${n}`} className={"h" + (n === 0 ? 0 : n < 10 ? 1 : n < 30 ? 2 : 3)} />;
-          })}
-        </div>
-      </section>
-      <section className="card">
-        <h2>Ścieżki</h2>
-        {b.tracks
-          .filter((t) => t.modules.length)
-          .map((t) => {
-            const ls = t.modules.flatMap((m) => b.modules[m].lessons);
-            const n = ls.filter((l) => d.lessonsDone.has(l)).length;
-            return (
-              <div key={t.id} className="trackstat">
-                <div className="small">
-                  {t.icon} {t.title} · {n}/{ls.length}
-                </div>
-                <Bar value={n} total={ls.length} />
-              </div>
-            );
-          })}
-      </section>
     </>
   );
 }
@@ -163,10 +79,11 @@ export function Settings() {
     <>
       <header className="top">
         <a href="#/wiecej" className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1>Ustawienia</h1>
       </header>
+      <SaveStatus />
       <section className="card">
         <h2>To urządzenie</h2>
         <label className="field">

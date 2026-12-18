@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icon";
 import { ItemView, type Result } from "../components/ItemView";
 import { go, useDerived } from "../lib/ctx";
 import { GRADE } from "../lib/derive";
@@ -54,7 +55,7 @@ export function LessonPage({ id, step }: { id: string; step: number }) {
     <>
       <header className="top">
         <a href={`#/modul/${l.module}`} className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1 className="small-h">{l.title}</h1>
       </header>

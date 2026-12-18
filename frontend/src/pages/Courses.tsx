@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icon";
 import { useState } from "react";
 import { useDerived } from "../lib/ctx";
 import { addEvent, useBundle } from "../lib/store";
@@ -23,7 +24,7 @@ export function Courses() {
     <>
       <header className="top">
         <a href="#/wiecej" className="back">
-          ←
+          <Icon name="left" />
         </a>
         <h1>Kursy (darmowe)</h1>
       </header>
