@@ -15,8 +15,8 @@ export default defineConfig({
         short_name: "Nauka",
         description: "Lekcje, quizy, powtórki FSRS i plan do czerwca 2028",
         lang: "pl",
-        theme_color: "#1f4e79",
-        background_color: "#0b1220",
+        theme_color: "#1f4fd8",
+        background_color: "#f5f6f8",
         display: "standalone",
         start_url: "./",
         scope: "./",
@@ -28,7 +28,7 @@ export default defineConfig({
       },
       workbox: {
         // content.json też trafia do cache: cała treść działa offline po pierwszym otwarciu.
-        globPatterns: ["**/*.{js,css,html,svg,png,json}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,json,woff2}"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
       },

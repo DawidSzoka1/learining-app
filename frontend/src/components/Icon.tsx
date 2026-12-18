@@ -21,6 +21,13 @@ const P: Record<string, string> = {
   flag: "M4 22V4M4 4h13l-2 4 2 4H4",
   code: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 4l-4 16",
   download: "M12 3v12M7 10l5 5 5-5M5 21h14",
+  terminal: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 10l3 2.5L7 15M13 15h4",
+  layers: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5",
+  chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
+  lock: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+  external: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
+  compass: "M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM15.5 8.5l-2 5-5 2 2-5z",
+  braces: "M8 4c-2 0-3 1-3 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.500 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 2.500 2 3-1 .5-2 1.500-2 3v2c0 2-1 3-3 3",
   alert: "M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
 };
 
@@ -33,7 +40,7 @@ export function Icon({ name, size = 20, className }: { name: string; size?: numb
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -84,13 +91,46 @@ export function Ring({
 }
 
 /** Kolory ścieżek (spójne w całej aplikacji). */
+export const TRACK_ICON: Record<string, string> = {
+  start: "compass",
+  algorithms: "code",
+  cs: "terminal",
+  devops: "cloud",
+  python: "braces",
+  "system-design": "layers",
+  interview: "chat",
+};
+export const trackIcon = (id: string) => TRACK_ICON[id] ?? "book";
+
 export const TRACK_COLOR: Record<string, string> = {
-  start: "#14b8a6",
-  algorithms: "#6366f1",
-  cs: "#f59e0b",
-  devops: "#0ea5e9",
-  python: "#22c55e",
-  "system-design": "#ec4899",
-  interview: "#a855f7",
+  start: "#0f8f83",
+  algorithms: "#1f4fd8",
+  cs: "#b7791f",
+  devops: "#0e7fb8",
+  python: "#2f8f4e",
+  "system-design": "#b8438a",
+  interview: "#7a55c7",
 };
 export const trackColor = (id: string) => TRACK_COLOR[id] ?? "#64748b";
+
+/** Kwadrat z ikoną ścieżki w jej kolorze. */
+export function TrackSq({ id, size = 36 }: { id: string; size?: number }) {
+  const c = trackColor(id);
+  return (
+    <span className="sq" style={{ width: size, height: size, color: c, background: `color-mix(in srgb, ${c} 13%, transparent)` }}>
+      <Icon name={trackIcon(id)} size={Math.round(size * 0.52)} />
+    </span>
+  );
+}
+
+/** Kółko stanu: puste, częściowe albo zrobione. */
+export function St({ done, part }: { done?: boolean; part?: number }) {
+  if (done)
+    return (
+      <span className="st done">
+        <Icon name="check" size={13} />
+      </span>
+    );
+  if (part && part > 0) return <span className="st part" style={{ ["--p" as string]: `${Math.round(part * 100)}%` }} />;
+  return <span className="st" />;
+}

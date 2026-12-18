@@ -1,4 +1,4 @@
-import { Icon } from "../components/Icon";
+import { Icon, St } from "../components/Icon";
 import { useState } from "react";
 import { useDerived } from "../lib/ctx";
 import { tasksDue } from "../lib/derive";
@@ -17,7 +17,7 @@ function Cmd({ text }: { text: string }) {
           setTimeout(() => setOk(false), 1200);
         }}
       >
-        {ok ? "✓" : "kopiuj"}
+        {ok ? "skopiowano" : "kopiuj"}
       </button>
     </div>
   );
@@ -29,108 +29,116 @@ export function Practice() {
   const due = tasksDue(d, b);
   const algo = Object.values(b.projects).filter((p) => p.kind === "algo");
   const other = Object.values(b.projects).filter((p) => p.kind !== "algo");
+  const mods = b.tracks.flatMap((t) => t.modules).filter((mid) => b.modules[mid].tasks.length > 0);
+  const firstOpen = mods.find((mid) => b.modules[mid].tasks.some((t) => !d.tasksDone.has(t)));
   return (
     <>
       <header className="top">
         <h1>Praktyka</h1>
       </header>
-      <section className="card">
-        <h2>Jak to działa</h2>
-        <p>
-          Teoria i quizy są na telefonie, a kod piszesz na komputerze. Zadanie pobierasz poleceniem <code>learn</code>,
-          piszesz rozwiązanie w swoim edytorze i sprawdzasz testami. Zaliczenie zapisuje się w postępie i (po
-          synchronizacji) widać je tutaj.
-        </p>
-        <a href="#/poradnik/praktyka-na-komputerze">Instalacja i polecenia →</a>
-      </section>
-      {due.length > 0 && (
-        <section className="card accent">
-          <h2>Do ponownego rozwiązania</h2>
-          <p className="small muted">Rozwiąż od zera, bez zaglądania do poprzedniego kodu. To utrwala wzorzec.</p>
-          <ul className="links">
-            {due.map((t) => (
-              <li key={t.id}>
-                <a href={`#/zadanie/${t.id}`}>{b.tasks[t.id]?.title ?? t.id}</a> <span className="muted small">· {t.why}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <section className="card">
-        <h2>Projekty łączące algorytmy</h2>
-        <p className="small muted">
-          Większe programy: w treści są tylko wymagania (dane, limity czasu i pamięci), bez nazw algorytmów. Dobór
-          technik to część zadania.
-        </p>
-        <ul className="links">
-          {algo.map((p) => {
-            const ready = p.after_modules.every((m) => b.modules[m]?.lessons.every((l) => d.lessonsDone.has(l)));
-            const done = d.tasksDone.has(p.id);
-            return (
-              <li key={p.id}>
-                <a href={`#/projekt/${p.id}`}>
-                  {done ? "✅ " : ready ? "🟢 " : "⏳ "}
-                  {p.title}
-                </a>
-                <span className="muted small">
-                  {" "}
-                  · {p.level} · ok. {p.estimated_hours} h{!ready && !done ? " · po modułach: " + p.after_modules.map((m) => b.modules[m]?.order).join(", ") : ""}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      {other.length > 0 && (
-        <section className="card">
-          <h2>Projekty portfolio i „napisz sam”</h2>
-          <ul className="links">
-            {other.map((p) => {
-              const doneN = p.milestones.filter((m) => d.checks.get(`proj:${p.id}:${m.id}`)).length;
-              return (
-                <li key={p.id}>
-                  <a href={`#/projekt/${p.id}`}>
-                    {doneN === p.milestones.length && doneN > 0 ? "✅ " : "○ "}
-                    {p.title}
+      <p className="lead">
+        Kod piszesz na komputerze, w swoim edytorze. Narzędzie <code>learn</code> pobiera zadanie i sprawdza je testami, także pod kątem czasu i
+        pamięci. <a href="#/poradnik/praktyka-na-komputerze">Instalacja i polecenia</a>
+      </p>
+      <div className="cols even">
+        <div>
+          {due.length > 0 && (
+            <>
+              <h2 className="sec">Do ponownego rozwiązania · od zera, bez zaglądania</h2>
+              <div className="rows">
+                {due.map((t) => (
+                  <a key={t.id} href={`#/zadanie/${t.id}`} className="rowi">
+                    <span className="sq">
+                      <Icon name="repeat" size={18} />
+                    </span>
+                    <span className="rowi-t">
+                      <b>{b.tasks[t.id]?.title ?? t.id}</b>
+                      <small>{t.why}</small>
+                    </span>
+                    <Icon name="right" size={18} className="chev" />
                   </a>
-                  <span className="muted small">
-                    {" "}
-                    · {doneN}/{p.milestones.length} kroków · ok. {p.estimated_hours} h
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-      <section className="card">
-        <h2>Zadania z lekcji</h2>
-        {b.tracks
-          .flatMap((t) => t.modules)
-          .filter((mid) => b.modules[mid].tasks.length > 0)
-          .map((mid) => {
+                ))}
+              </div>
+            </>
+          )}
+          <h2 className="sec">Zadania z lekcji</h2>
+          {mods.map((mid) => {
             const m = b.modules[mid];
             const n = m.tasks.filter((t) => d.tasksDone.has(t)).length;
             return (
-              <details key={mid}>
+              <details key={mid} className="grp" open={mid === firstOpen}>
                 <summary>
-                  {m.title} <span className="muted small">· {n}/{m.tasks.length}</span>
+                  <St done={n === m.tasks.length} part={n / m.tasks.length} />
+                  {m.title}
+                  <span className="muted small num">
+                    {n}/{m.tasks.length}
+                  </span>
+                  <Icon name="right" size={16} className="chev" />
                 </summary>
-                <ul className="links">
+                <div className="rows">
                   {m.tasks.map((tid) => (
-                    <li key={tid}>
-                      <a href={`#/zadanie/${tid}`}>
-                        {d.tasksDone.has(tid) ? "✅ " : "○ "}
-                        {b.tasks[tid].title}
-                      </a>
-                      <span className="muted small"> · {b.tasks[tid].difficulty}</span>
-                    </li>
+                    <a key={tid} href={`#/zadanie/${tid}`} className="rowi">
+                      <St done={d.tasksDone.has(tid)} />
+                      <span className="rowi-t">
+                        <b>{b.tasks[tid].title}</b>
+                      </span>
+                      <span className={"tag " + b.tasks[tid].difficulty}>{b.tasks[tid].difficulty}</span>
+                    </a>
                   ))}
-                </ul>
+                </div>
               </details>
             );
           })}
-      </section>
+        </div>
+        <div>
+          <h2 className="sec">Projekty łączące algorytmy</h2>
+          <p className="small muted pad">
+            Większe programy. W treści są tylko wymagania: dane, limity czasu i pamięci. Dobór algorytmów to część zadania.
+          </p>
+          <div className="rows">
+            {algo.map((p) => {
+              const ready = p.after_modules.every((m) => b.modules[m]?.lessons.every((l) => d.lessonsDone.has(l)));
+              const done = d.tasksDone.has(p.id);
+              return (
+                <a key={p.id} href={`#/projekt/${p.id}`} className="rowi">
+                  <St done={done} />
+                  <span className="rowi-t">
+                    <b>{p.title}</b>
+                    <small>
+                      ok. {p.estimated_hours} h
+                      {!ready && !done ? " · po modułach " + p.after_modules.map((m) => String(b.modules[m]?.order).padStart(2, "0")).join(", ") : ""}
+                    </small>
+                  </span>
+                  {ready && !done && <span className="tag acc">gotowy</span>}
+                  <span className={"tag " + p.level}>{p.level}</span>
+                </a>
+              );
+            })}
+          </div>
+          {other.length > 0 && (
+            <>
+              <h2 className="sec">Projekty portfolio</h2>
+              <div className="rows">
+                {other.map((p) => {
+                  const doneN = p.milestones.filter((m) => d.checks.get(`proj:${p.id}:${m.id}`)).length;
+                  return (
+                    <a key={p.id} href={`#/projekt/${p.id}`} className="rowi">
+                      <St done={doneN === p.milestones.length && doneN > 0} part={doneN / Math.max(1, p.milestones.length)} />
+                      <span className="rowi-t">
+                        <b>{p.title}</b>
+                        <small>
+                          {doneN}/{p.milestones.length} kroków · ok. {p.estimated_hours} h
+                        </small>
+                      </span>
+                      <Icon name="right" size={18} className="chev" />
+                    </a>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </>
   );
 }
@@ -171,21 +179,31 @@ export function TaskPage({ id }: { id: string }) {
         </a>
         <h1 className="small-h">{t.title}</h1>
       </header>
-      <section className="card">
+      <div className="tags" style={{ marginBottom: 10 }}>
+        <span className={"tag " + t.difficulty}>{t.difficulty}</span>
+        {Object.entries(t.complexity ?? {}).map(([k, v]) => (
+          <span key={k} className="tag">
+            {k}: {v}
+          </span>
+        ))}
+      </div>
+      <article className="lesson">
         <Md text={t.statement} />
-      </section>
+      </article>
       <section className="card">
         <h2>Na komputerze</h2>
-        <Cmd text={`learn task get ${id}`} />
-        <Cmd text={`learn task test ${id}`} />
-        <Cmd text={`learn task submit ${id}`} />
+        <div className="term">
+          <Cmd text={`learn task get ${id}`} />
+          <Cmd text={`learn task test ${id}`} />
+          <Cmd text={`learn task submit ${id}`} />
+        </div>
         <p className="small muted">
           Plik do edycji: <code>~/nauka/{id.replace(/\./g, "_")}/rozwiazanie.py</code>. Limit: 25 min (easy) / 40 min
           (medium). Potem podpowiedź, a dopiero na końcu rozwiązanie.
         </p>
         {done ? (
           <p>
-            ✅ Zaliczone {done.count}× (ostatnio {new Date(done.last).toLocaleDateString("pl-PL")}).
+            <span className="tag ok">zaliczone {done.count}×</span> ostatnio {new Date(done.last).toLocaleDateString("pl-PL")}.
             {t.pattern ? (
               <>
                 {" "}
@@ -224,19 +242,26 @@ export function ProjectPage({ id }: { id: string }) {
         </a>
         <h1 className="small-h">{p.title}</h1>
       </header>
-      <section className="card">
-        <p className="muted small">
-          {p.kind === "algo" ? "Projekt algorytmiczny" : "Projekt"} · {p.level} · ok. {p.estimated_hours} h
-          {p.after_modules.length ? ` · po modułach: ${p.after_modules.map((m) => b.modules[m]?.title).join(", ")}` : ""}
-        </p>
+      <div className="tags" style={{ marginBottom: 10 }}>
+        <span className={"tag " + p.level}>{p.level}</span>
+        <span className="tag">ok. {p.estimated_hours} h</span>
+        {p.after_modules.map((m) => (
+          <span key={m} className="tag">
+            po: {b.modules[m]?.title}
+          </span>
+        ))}
+      </div>
+      <article className="lesson">
         <Md text={p.statement} />
-      </section>
+      </article>
       {p.kind === "algo" && (
         <section className="card">
           <h2>Na komputerze</h2>
-          <Cmd text={`learn task get ${id}`} />
-          <Cmd text={`learn task test ${id}`} />
-          <Cmd text={`learn task submit ${id}`} />
+          <div className="term">
+            <Cmd text={`learn task get ${id}`} />
+            <Cmd text={`learn task test ${id}`} />
+            <Cmd text={`learn task submit ${id}`} />
+          </div>
           {done && p.techniques_revealed.length > 0 && (
             <details>
               <summary>Techniki w rozwiązaniu wzorcowym (po zaliczeniu)</summary>

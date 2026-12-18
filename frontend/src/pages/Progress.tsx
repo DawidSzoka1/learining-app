@@ -38,7 +38,7 @@ export function Progress() {
     <>
       <header className="top">
         <h1>Postęp</h1>
-        <a href="#/wiecej" className="iconbtn" aria-label="Więcej">
+        <a href="#/wiecej" className="iconbtn only-mobile" aria-label="Więcej">
           <Icon name="menu" />
         </a>
       </header>
@@ -53,10 +53,10 @@ export function Progress() {
       <section className="card">
         <h2>Całość do czerwca 2028</h2>
         <div className="rings">
-          <RingStat value={d.lessonsDone.size} total={lessonsTotal} label="lekcje" color="#6366f1" />
-          <RingStat value={tasksDone} total={tasksTotal} label="zadania" color="#0ea5e9" />
-          <RingStat value={projDone} total={algo.length} label="projekty" color="#ec4899" />
-          <RingStat value={d.externalDone.size} total={extTotal} label="LeetCode" color="#f59e0b" />
+          <RingStat value={d.lessonsDone.size} total={lessonsTotal} label="lekcje" color="var(--accent)" />
+          <RingStat value={tasksDone} total={tasksTotal} label="zadania" color="var(--accent)" />
+          <RingStat value={projDone} total={algo.length} label="projekty" color="var(--accent)" />
+          <RingStat value={d.externalDone.size} total={extTotal} label="LeetCode" color="var(--accent)" />
         </div>
         <p className="small muted">
           W powtórkach masz <b>{d.cards.size}</b> pytań, z czego <b>{mature}</b> pamiętasz już na dłużej niż 3 tygodnie.
@@ -64,27 +64,28 @@ export function Progress() {
       </section>
 
       <section className="card">
-        <h2>Aktywność</h2>
+        <h2>Aktywność dzień po dniu</h2>
         <Heatmap stats={stats} />
       </section>
 
-      <section className="card">
-        <h2>Powtórki tydzień po tygodniu</h2>
-        <WeeklyChart stats={stats} />
-      </section>
-
-      <section className="card">
-        <h2>Powtórki na najbliższe 2 tygodnie</h2>
-        <Forecast />
-      </section>
+      <div className="grid2" style={{ marginTop: 14 }}>
+        <section className="card">
+          <h2>Powtórki tydzień po tygodniu</h2>
+          <WeeklyChart stats={stats} />
+        </section>
+        <section className="card">
+          <h2>Powtórki na najbliższe 2 tygodnie</h2>
+          <Forecast />
+        </section>
+      </div>
 
       <h2 className="sec">Ścieżki i moduły</h2>
+      <div className="grid2">
       {b.tracks
         .filter((t) => t.modules.length)
         .map((t) => (
           <section key={t.id} className="card trackcard" style={{ borderLeftColor: trackColor(t.id) }}>
             <a href={`#/nauka/${t.id}`} className="tc-head">
-              <span>{t.icon}</span>
               <b>{t.title}</b>
               <Icon name="right" size={16} className="chev" />
             </a>
@@ -106,34 +107,43 @@ export function Progress() {
             })}
           </section>
         ))}
+      </div>
 
       <h2 className="sec">Kamienie milowe</h2>
-      <section className="card">
-        <ol className="timeline">
-          {(b.plan.milestones ?? []).map((m) => {
-            const key = `ms:${m.date}`;
-            const on = d.checks.get(key) ?? false;
-            const left = daysBetween(today, m.date);
-            return (
-              <li key={m.date} className={on ? "done" : left < 0 ? "late" : ""}>
-                <button className="tl-dot" onClick={() => addEvent("check", { key, done: !on })} aria-label="oznacz">
-                  {on && <Icon name="check" size={14} />}
-                </button>
-                <div>
-                  <div className="small muted">
-                    {new Date(m.date).toLocaleDateString("pl-PL")} ·{" "}
-                    {on ? "zrobione" : left >= 0 ? `za ${left} dni` : `${-left} dni po terminie`}
-                  </div>
-                  <Md text={m.text} inline />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+      <section className="card" style={{ marginTop: 0 }}>
+        <Milestones />
       </section>
 
       <SaveStatus />
     </>
+  );
+}
+
+export function Milestones() {
+  const b = useBundle();
+  const d = useDerived();
+  const today = localDay();
+  return (
+    <ol className="timeline">
+      {(b.plan.milestones ?? []).map((m) => {
+        const key = `ms:${m.date}`;
+        const on = d.checks.get(key) ?? false;
+        const left = daysBetween(today, m.date);
+        return (
+          <li key={m.date} className={on ? "done" : left < 0 ? "late" : ""}>
+            <button className="tl-dot" onClick={() => addEvent("check", { key, done: !on })} aria-label="Oznacz jako osiągnięty">
+              {on && <Icon name="check" size={13} />}
+            </button>
+            <div>
+              <div className="when">
+                {new Date(m.date).toLocaleDateString("pl-PL")} · {on ? "zrobione" : left >= 0 ? `za ${left} dni` : `${-left} dni po terminie`}
+              </div>
+              <Md text={m.text} inline />
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -168,7 +178,7 @@ function RingStat({ value, total, label, color }: { value: number; total: number
 
 function Heatmap({ stats }: { stats: Map<string, ReturnType<typeof dayStats> extends Map<string, infer V> ? V : never> }) {
   const today = localDay();
-  const weeks = 26;
+  const weeks = window.innerWidth >= 1000 ? 52 : 26;
   const start = addDaysLocal(weekStart(today), -7 * (weeks - 1));
   const cols: string[][] = [];
   for (let w = 0; w < weeks; w++) cols.push(Array.from({ length: 7 }, (_, i) => addDaysLocal(start, 7 * w + i)));

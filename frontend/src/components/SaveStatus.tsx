@@ -26,9 +26,9 @@ export function SaveStatus({ compact = false }: { compact?: boolean }) {
         <Icon name={synced ? "cloud" : "phone"} size={14} />
         {synced
           ? s.lastSyncError
-            ? "błąd synchronizacji"
-            : `kopia w chmurze${s.lastSync ? " · " + ago(s.lastSync) : ""}`
-          : "tylko na tym urządzeniu"}
+            ? "Błąd synchronizacji"
+            : `Kopia w chmurze${s.lastSync ? " · " + ago(s.lastSync) : ""}`
+          : "Postęp tylko na tym urządzeniu · włącz kopię"}
       </a>
     );
   return (

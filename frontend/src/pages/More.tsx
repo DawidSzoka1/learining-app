@@ -7,27 +7,27 @@ import { SaveStatus } from "../components/SaveStatus";
 
 export function More() {
   const b = useBundle();
-  const items: [string, string, string, string, string][] = [
-    ["#/praktyka", "laptop", "#0ea5e9", "Praktyka na komputerze", "Zadania z kodem i projekty łączące algorytmy"],
-    ["#/plan", "flag", "#f59e0b", "Plan do czerwca 2028", "Miesiące, cele, kamienie milowe i rytm tygodnia"],
-    ["#/kursy", "cap", "#22c55e", "Darmowe kursy i certyfikaty", `${b.courses.length} sprawdzonych kursów`],
-    ["#/ustawienia", "gear", "#64748b", "Ustawienia i kopia w chmurze", "Synchronizacja telefonu z komputerem, eksport"],
+  const items: [string, string, string, string][] = [
+    ["#/praktyka", "terminal", "Praktyka na komputerze", "Zadania z kodem i projekty łączące algorytmy"],
+    ["#/plan", "flag", "Plan do czerwca 2028", "Miesiące, cele, kamienie milowe i rytm tygodnia"],
+    ["#/kursy", "cap", "Darmowe kursy i certyfikaty", `${b.courses.length} sprawdzonych kursów`],
+    ["#/ustawienia", "gear", "Ustawienia i kopia w chmurze", "Synchronizacja telefonu z komputerem, kopia zapasowa"],
   ];
   return (
     <>
       <header className="top">
-        <a href="#/" className="back">
+        <a href="#/" className="back only-mobile" aria-label="Wróć">
           <Icon name="left" />
         </a>
         <h1>Więcej</h1>
       </header>
-      <div className="menu">
-        {items.map(([href, icon, color, title, sub]) => (
-          <a key={href} href={href} className="menu-i">
-            <span className="todo-ic" style={{ background: color }}>
-              <Icon name={icon} />
+      <div className="rows only-mobile">
+        {items.map(([href, icon, title, sub]) => (
+          <a key={href} href={href} className="rowi">
+            <span className="sq">
+              <Icon name={icon} size={19} />
             </span>
-            <span className="todo-t">
+            <span className="rowi-t">
               <b>{title}</b>
               <small>{sub}</small>
             </span>
@@ -36,10 +36,10 @@ export function More() {
         ))}
       </div>
       <h2 className="sec">Poradniki</h2>
-      <div className="menu">
+      <div className="rows">
         {b.guides.map((g) => (
-          <a key={g.id} href={`#/poradnik/${g.id}`} className="menu-i">
-            <span className="todo-t">
+          <a key={g.id} href={`#/poradnik/${g.id}`} className="rowi">
+            <span className="rowi-t">
               <b>{g.title}</b>
             </span>
             <Icon name="right" size={18} className="chev" />

@@ -1,4 +1,4 @@
-import { Icon } from "../components/Icon";
+import { Icon, St } from "../components/Icon";
 import { ItemView, type Result } from "../components/ItemView";
 import { go, useDerived } from "../lib/ctx";
 import { GRADE } from "../lib/derive";
@@ -29,10 +29,13 @@ function Blocks({ blocks }: { blocks: Block[] }) {
         if (!t) return null;
         return (
           <a key={bl.id} href={`#/zadanie/${t.id}`} className="taskref">
-            <span>{d.tasksDone.has(t.id) ? "✅" : "💻"}</span>
-            <span>
-              <b>{t.title}</b> <span className="muted small">· {t.difficulty} · na komputerze</span>
+            <St done={d.tasksDone.has(t.id)} />
+            <span style={{ flex: 1 }}>
+              <b>{t.title}</b>
+              <br />
+              <span className="muted small">zadanie z kodem · na komputerze</span>
             </span>
+            <span className={"tag " + t.difficulty}>{t.difficulty}</span>
           </a>
         );
       })}
@@ -68,15 +71,19 @@ export function LessonPage({ id, step }: { id: string; step: number }) {
         {s === 0 && (
           <>
             <h2>{l.title}</h2>
-            <p className="muted">ok. {l.estimated_minutes} min · {b.modules[l.module].title}</p>
-            <h3>Po tej lekcji:</h3>
-            <ul>
-              {l.objectives.map((o) => (
-                <li key={o}>
-                  <Md text={o} inline />
-                </li>
-              ))}
-            </ul>
+            <p className="meta">
+              {b.modules[l.module].title} · ok. {l.estimated_minutes} min
+            </p>
+            <div className="objectives">
+              <h3>Po tej lekcji</h3>
+              <ul>
+                {l.objectives.map((o) => (
+                  <li key={o}>
+                    <Md text={o} inline />
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Blocks blocks={l.intro} />
           </>
         )}
@@ -125,7 +132,7 @@ export function LessonPage({ id, step }: { id: string; step: number }) {
                   go(`modul/${l.module}`);
                 }}
               >
-                Zalicz lekcję ✓
+                <Icon name="check" size={17} /> Zalicz lekcję
               </button>
             )}
           </>
@@ -133,13 +140,13 @@ export function LessonPage({ id, step }: { id: string; step: number }) {
       </article>
       <div className="stepnav">
         <button disabled={s === 0} onClick={() => nav(s - 1)}>
-          ← Wstecz
+          <Icon name="left" size={16} /> Wstecz
         </button>
-        <span className="muted small">
+        <span className="muted small num">
           {s + 1}/{total}
         </span>
         <button className="primary" disabled={s === last} onClick={() => nav(s + 1)}>
-          Dalej →
+          Dalej <Icon name="right" size={16} />
         </button>
       </div>
     </>

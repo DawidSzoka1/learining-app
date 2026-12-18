@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Icon } from "../components/Icon";
 import { ItemView, type Result } from "../components/ItemView";
 import { useDerived } from "../lib/ctx";
 import { dueCards, GRADE } from "../lib/derive";
@@ -38,8 +39,12 @@ export function Review({ mode }: { mode?: string }) {
         <header className="top">
           <h1>Powtórki</h1>
         </header>
-        <section className="card">
-          <p>Na teraz nic nie czeka na powtórkę. 🎉</p>
+        <section className="card empty">
+          <span className="sq">
+            <Icon name="check" size={24} />
+          </span>
+          <h2 style={{ justifyContent: "center" }}>Wszystko powtórzone</h2>
+          <p>Na teraz nic nie czeka. Kolejne pytania wrócą w dniu, w którym zaczniesz je zapominać.</p>
           {d.cards.size > 0 ? (
             <>
               <p className="muted">
@@ -63,9 +68,12 @@ export function Review({ mode }: { mode?: string }) {
         <header className="top">
           <h1>Koniec sesji</h1>
         </header>
-        <section className="card">
+        <section className="card empty">
+          <span className="sq">
+            <Icon name="check" size={24} />
+          </span>
           <p>
-            Dobrze: <b>{stats.ok}</b> · do poprawy: <b>{stats.bad}</b>
+            Dobrze: <b className="num">{stats.ok}</b> · do poprawy: <b className="num">{stats.bad}</b>
           </p>
           <p className="muted">Pytania „do poprawy” wrócą szybciej. Tak ma być: to one uczą najwięcej.</p>
           <a className="btn primary" href="#/">
@@ -80,7 +88,7 @@ export function Review({ mode }: { mode?: string }) {
     <>
       <header className="top">
         <h1>{cram ? "Przegląd" : "Powtórka"}</h1>
-        <div className="muted">
+        <div className="muted num">
           {pos + 1}/{queue.length}
         </div>
       </header>
@@ -88,7 +96,7 @@ export function Review({ mode }: { mode?: string }) {
         <div style={{ width: `${(100 * pos) / queue.length}%` }} />
       </div>
       <section className="card">
-        <div className="small muted">{lesson ? `${b.modules[lesson.module]?.title} · ${lesson.title}` : ""}</div>
+        <div className="revmeta">{lesson ? `${b.modules[lesson.module]?.title} · ${lesson.title}` : ""}</div>
         <ItemView key={id + pos} item={item} seed={seed} onResult={setRes} />
       </section>
       {res && (
