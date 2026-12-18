@@ -1,0 +1,25 @@
+id: d05-kubernetes-podstawy
+title: "Kubernetes: podstawy"
+track: devops
+order: 5
+description: "Jak Kubernetes utrzymuje stan docelowy: architektura klastra, Pod, Deployment i ReplicaSet, Service i DNS, ConfigMap i Secret, sondy zdrowia, requests i limits, rolling update i rollback. Teoria na telefonie, ćwiczenia z kubectl na lokalnym klastrze kind."
+prerequisites: [d02-docker, d03-docker-compose]
+estimated_hours: 4
+interview_tags: [kubernetes, devops, sre, system-design]
+resources:
+  - title: "Kubernetes Documentation: Concepts"
+    url: "https://kubernetes.io/docs/concepts/"
+    kind: docs
+    note: "Oficjalne opisy obiektów; każdy krok tego modułu ma tu swój rozdział."
+  - title: "kind: Quick Start (lokalny klaster w kontenerach Dockera)"
+    url: "https://kind.sigs.k8s.io/docs/user/quick-start/"
+    kind: tool
+    note: "Instalacja kind, tworzenie i usuwanie klastra, ładowanie własnych obrazów."
+  - title: "kubectl Quick Reference"
+    url: "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+    kind: docs
+  - title: "Kubernetes Basics (oficjalny samouczek)"
+    url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+    kind: course
+external:
+  - {title: "Killercoda: Kubernetes playground (klaster w przeglądarce)", url: "https://killercoda.com/playgrounds/scenario/kubernetes", site: "Killercoda", difficulty: easy, note: "Darmowy, gotowy klaster kubeadm z kubectl w przeglądarce, gdy nie chcesz stawiać kind na swoim komputerze; sesje są czasowe (sprawdzone 2026-12-18)."}

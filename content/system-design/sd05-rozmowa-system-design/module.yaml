@@ -1,0 +1,27 @@
+id: sd05-rozmowa-system-design
+title: "Rozmowa system design i dwa przepracowane przykłady"
+track: system-design
+order: 5
+description: "Jak prowadzić rozmowę system design krok po kroku oraz dwa projekty przerobione od wymagań do szczegółów: skracacz URL i rate limiter."
+prerequisites: [sd04-kolejki-async]
+estimated_hours: 5
+interview_tags: [system-design]
+resources:
+  - title: "Hello Interview: Delivery Framework"
+    url: "https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery"
+    kind: article
+    note: "Plan rozmowy z orientacyjnym podziałem czasu. Darmowe."
+  - title: "Hello Interview: Design a URL Shortener (Bitly)"
+    url: "https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly"
+    kind: article
+    note: "Porównaj ze swoim rozwiązaniem po lekcji 2. Tekst jest dostępny bez opłat; dodatki premium nie są potrzebne."
+  - title: "Hello Interview: Design a Distributed Rate Limiter"
+    url: "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter"
+    kind: article
+    note: "Porównaj ze swoim rozwiązaniem po lekcji 3."
+  - title: "Stripe: Scaling your API with rate limiters"
+    url: "https://stripe.com/blog/rate-limiters"
+    kind: article
+    note: "Cztery rodzaje limiterów używane w produkcji i praktyczne rady wdrożeniowe."
+external:
+  - {title: "LRU Cache", url: "https://leetcode.com/problems/lru-cache/", site: "LeetCode", difficulty: medium, note: "Klasyczne zadanie z pogranicza algorytmów i system design (moduł o cache)."}

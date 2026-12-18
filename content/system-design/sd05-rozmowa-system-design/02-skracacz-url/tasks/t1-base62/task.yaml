@@ -1,0 +1,16 @@
+id: sd05-rozmowa-system-design.l02.t1-base62
+title: Kodowanie base62
+difficulty: easy
+entrypoints:
+- koduj
+- dekoduj
+limits:
+  time_s: 10
+hints:
+- To zamiana liczby na inny system liczbowy, tak jak zamiana na system dwójkowy, tylko z podstawą 62.
+- 'Kodowanie: bierz resztę z dzielenia przez 62 jako kolejną cyfrę od końca i dziel liczbę przez 62, aż dojdziesz do zera. Pamiętaj o przypadku n = 0.'
+- 'Dekodowanie: zacznij od 0 i dla każdego znaku od lewej wykonaj `wynik = wynik * 62 + wartość_znaku`. Wartość znaku weź ze słownika zbudowanego z alfabetu.'
+pattern: zamiana podstawy systemu liczbowego (divmod i schemat Hornera)
+complexity:
+  czas: "O(log n) dla koduj, O(długość kodu) dla dekoduj"
+  pamięć: "O(log n)"

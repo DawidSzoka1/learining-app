@@ -1,0 +1,18 @@
+id: a14-grafy-wazone-union-find.l01.t5-najlatwiejsza-trasa
+title: Najłatwiejsza trasa przez góry
+difficulty: hard
+entrypoints:
+- min_wysilek
+limits:
+  time_s: 15
+hints:
+- Siatka to graf, a waga krawędzi między sąsiednimi polami to różnica wysokości. Różnica w stosunku do zwykłej
+  najkrótszej drogi jest taka, że koszt trasy to największa waga na niej, a nie suma wag.
+- Algorytm Dijkstry dalej działa, jeśli przy przejściu do sąsiada policzysz `max(wysiłek do tej pory, różnica)`
+  zamiast sumy. Koszt wzdłuż trasy nigdy nie maleje, a tylko tego Dijkstra potrzebuje.
+- W kopcu trzymaj krotki `(wysiłek, wiersz, kolumna)`. Gdy zdejmiesz z kopca pole docelowe, masz odpowiedź.
+  Inne poprawne podejścia to wyszukiwanie binarne po progu z BFS albo sortowanie krawędzi z union-find.
+pattern: Dijkstra na siatce z kosztem „maksimum na trasie” (minimax path)
+complexity:
+  czas: O(P log P)
+  pamięć: O(P)

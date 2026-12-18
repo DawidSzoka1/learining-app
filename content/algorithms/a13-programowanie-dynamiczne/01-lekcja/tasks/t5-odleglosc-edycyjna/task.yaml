@@ -1,0 +1,18 @@
+id: a13-programowanie-dynamiczne.l01.t5-odleglosc-edycyjna
+title: Odległość edycyjna
+difficulty: hard
+entrypoints:
+- odleglosc
+limits:
+  time_s: 15
+hints:
+- Stan to para prefiksów, jak w najdłuższym wspólnym podciągu. Pomyśl, co zrobić z ostatnimi znakami `a[:i]`
+  i `b[:j]`. Gdy są równe, nic nie płacisz. Gdy są różne, masz trzy operacje do wyboru.
+- "`dp[i][j] = dp[i-1][j-1]` dla równych znaków, inaczej `1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])`:
+  usunięcie, wstawienie, zamiana. Brzegi: `dp[i][0] = i` oraz `dp[0][j] = j`."
+- Pole zależy tylko od wiersza wyżej i pola po lewej. Trzymaj jeden wiersz i jedną zmienną na wartość
+  „po skosie”, którą zapamiętujesz, zanim nadpiszesz pole. Jeśli `b` jest dłuższe od `a`, zamień je miejscami.
+pattern: DP 2D na dwóch prefiksach (Levenshtein) z tabelą zwiniętą do jednego wiersza
+complexity:
+  czas: O(n · m)
+  pamięć: O(min(n, m))

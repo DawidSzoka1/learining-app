@@ -1,0 +1,18 @@
+id: a13-programowanie-dynamiczne.l01.t6-plecak-wdrozen
+title: Co zmieścić w oknie serwisowym
+difficulty: hard
+entrypoints:
+- max_wartosc
+limits:
+  time_s: 15
+hints:
+- Wybór „najlepszy stosunek wartości do czasu” nie zawsze działa (drugi przykład). Dla każdej zmiany masz decyzję
+  „weź albo pomiń”, a stanem jest to, ile zmian już rozpatrzyłeś i ile minut zostało.
+- Niech `dp[i][c]` to najlepsza wartość z pierwszych i zmian przy limicie c minut. Wtedy
+  `dp[i][c] = max(dp[i-1][c], dp[i-1][c - czas] + wartosc)`, o ile zmiana się mieści.
+- Wiersz i zależy tylko od wiersza i - 1, więc wystarczy jedna lista `dp[c]`. Aktualizuj ją dla c od `pojemnosc`
+  w dół do `czas`. Gdybyś szedł w górę, ta sama zmiana mogłaby zostać wzięta kilka razy.
+pattern: plecak 0-1, tabela zwinięta do jednego wiersza z pętlą po pojemności od końca
+complexity:
+  czas: O(n · pojemnosc)
+  pamięć: O(pojemnosc)

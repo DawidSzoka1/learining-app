@@ -1,0 +1,15 @@
+id: a15-zachlanne-przedzialy.l01.t1-scal-okna
+title: Scal okna serwisowe
+difficulty: medium
+entrypoints:
+- scal_okna
+limits:
+  time_s: 10
+hints:
+- Gdyby okna były ułożone według początku, które z nich mogłyby się łączyć z ostatnim scalonym oknem?
+- Posortuj okna po początku. Idź po kolei i porównuj początek bieżącego okna z końcem ostatniego okna w wyniku.
+- "Jeśli początek jest nie większy niż koniec ostatniego, przedłuż ostatnie okno do maksimum obu końców (nie do końca bieżącego: okno może leżeć w środku poprzedniego). W przeciwnym razie dopisz nowe okno."
+pattern: sortowanie po początku i scalanie z ostatnim przedziałem (merge intervals)
+complexity:
+  czas: O(n log n)
+  pamięć: O(n)

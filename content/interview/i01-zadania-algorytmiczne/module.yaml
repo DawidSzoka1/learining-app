@@ -1,0 +1,21 @@
+id: i01-zadania-algorytmiczne
+title: "Zadanie algorytmiczne na rozmowie"
+track: interview
+order: 1
+description: "Jak rozwiązywać zadanie z kodowania przy rekruterze: dopytanie o treść, przykłady i przypadki brzegowe, rozwiązanie siłowe i optymalizacja, dobór złożoności do ograniczeń, pisanie kodu na głos, testowanie na sucho i co robić, gdy utkniesz."
+prerequisites: [a01-zlozonosc-tablice]
+estimated_hours: 2
+interview_tags: [coding, behavioral]
+resources:
+  - title: "Tech Interview Handbook: Coding interview prep"
+    url: "https://www.techinterviewhandbook.org/coding-interview-prep/"
+    kind: article
+    note: "Darmowy poradnik: jak się przygotować i jak zachowywać się podczas rozmowy z kodowaniem."
+  - title: "Tech Interview Handbook: Algorithms study cheatsheets"
+    url: "https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/"
+    kind: article
+    note: "Ściągi z typowymi przypadkami brzegowymi i technikami dla każdej struktury danych."
+  - title: "NeetCode: Roadmap (NeetCode 150)"
+    url: "https://neetcode.io/roadmap"
+    kind: practice
+    note: "Lista zadań pogrupowanych według wzorców. Ćwicz według planu z tego modułu: na głos i ze stoperem."

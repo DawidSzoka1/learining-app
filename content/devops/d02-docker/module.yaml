@@ -1,0 +1,20 @@
+id: d02-docker
+title: "Docker: obrazy, kontenery i izolacja"
+track: devops
+order: 2
+description: "Obrazy i warstwy, Dockerfile, cache budowania, multi-stage, wolumeny i sieci. Pod spodem: namespaces i cgroups. Na koniec dobre praktyki bezpieczeństwa. Teoria na telefonie, budowanie i uruchamianie na komputerze."
+prerequisites: [d01-git]
+estimated_hours: 4
+interview_tags: [docker, devops, sre, linux]
+resources:
+  - title: "Docker Docs: What is Docker? (przegląd architektury)"
+    url: "https://docs.docker.com/get-started/docker-overview/"
+    kind: docs
+  - title: "Docker Docs: Dockerfile reference"
+    url: "https://docs.docker.com/reference/dockerfile/"
+    kind: docs
+    note: "Pełny opis każdej instrukcji; wracaj tu, gdy nie pamiętasz składni."
+  - title: "Docker Docs: Building best practices"
+    url: "https://docs.docker.com/build/building/best-practices/"
+    kind: docs
+    note: "Oficjalna lista dobrych praktyk pisania Dockerfile."

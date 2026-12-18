@@ -1,0 +1,18 @@
+id: a14-grafy-wazone-union-find.l01.t2-trasa-z-przesiadkami
+title: Najtańsza trasa z limitem przesiadek
+difficulty: medium
+entrypoints:
+- najtansza_trasa
+limits:
+  time_s: 15
+hints:
+- Najtańsza droga bez limitu to za mało, bo liczy się też liczba lotów. Pomyśl o pytaniu pomocniczym. Jaka jest
+  najniższa cena dotarcia do każdego lotniska przy użyciu najwyżej r lotów?
+- To algorytm Bellmana-Forda zatrzymany po k + 1 rundach. Jedna runda przechodzi po wszystkich lotach `(a, b, cena)`
+  i sprawdza, czy `cena_do[a] + cena` poprawia `cena_do[b]`.
+- W rundzie czytaj `cena_do[a]` z kopii tablicy zrobionej przed rundą, a zapisuj do bieżącej. Inaczej jedna runda
+  może skleić kilka lotów i złamać limit przesiadek.
+pattern: Bellman-Ford z ograniczoną liczbą rund (DP po liczbie krawędzi), kopia tablicy w każdej rundzie
+complexity:
+  czas: O(k · E)
+  pamięć: O(V)

@@ -1,0 +1,50 @@
+id: py05-sql
+title: "SQL i bazy danych"
+track: python
+order: 5
+description: "SQL na poziomie rozmów backendowych: SELECT, JOIN, GROUP BY, NULL, funkcje okna, indeksy i plan zapytania, problem N+1, transakcje, ACID i poziomy izolacji. Wszystkie przykłady na sqlite3 z biblioteki standardowej."
+prerequisites: [py03-testowanie]
+estimated_hours: 7
+interview_tags: [sql, databases, backend]
+resources:
+  - title: "Dokumentacja Pythona: sqlite3"
+    url: "https://docs.python.org/3/library/sqlite3.html"
+    kind: docs
+    note: "Połączenia, parametry `?`, transakcje i menedżer kontekstu połączenia."
+  - title: "SQLite: Query Planning"
+    url: "https://www.sqlite.org/queryplanner.html"
+    kind: docs
+    note: "Jak działa indeks B-drzewa i kiedy planista go używa. Krótkie i z rysunkami."
+  - title: "SQLite: EXPLAIN QUERY PLAN"
+    url: "https://www.sqlite.org/eqp.html"
+    kind: docs
+    note: "Jak czytać SCAN, SEARCH i COVERING INDEX."
+  - title: "Use The Index, Luke"
+    url: "https://use-the-index-luke.com/"
+    kind: book
+    note: "Darmowa książka o indeksach dla programistów, z przykładami dla PostgreSQL, MySQL i innych."
+  - title: "PostgreSQL: Transaction Isolation"
+    url: "https://www.postgresql.org/docs/current/transaction-iso.html"
+    kind: docs
+    note: "Najlepszy opis poziomów izolacji i anomalii. Tabela 13.1 to materiał na rozmowę."
+  - title: "SQLBolt: interaktywne lekcje SQL"
+    url: "https://sqlbolt.com/"
+    kind: practice
+    note: "Krótkie ćwiczenia w przeglądarce, jeśli SELECT i JOIN są jeszcze nowe."
+external:
+  - title: Combine Two Tables
+    url: https://leetcode.com/problems/combine-two-tables/
+    site: LeetCode
+    difficulty: easy
+  - title: Customers Who Never Order
+    url: https://leetcode.com/problems/customers-who-never-order/
+    site: LeetCode
+    difficulty: easy
+  - title: Second Highest Salary
+    url: https://leetcode.com/problems/second-highest-salary/
+    site: LeetCode
+    difficulty: medium
+  - title: Department Top Three Salaries
+    url: https://leetcode.com/problems/department-top-three-salaries/
+    site: LeetCode
+    difficulty: hard

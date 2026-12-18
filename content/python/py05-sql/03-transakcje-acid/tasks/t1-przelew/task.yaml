@@ -1,0 +1,16 @@
+id: py05-sql.l03.t1-przelew
+title: Bezpieczny przelew
+difficulty: medium
+entrypoints:
+- przelej
+- BrakSrodkow
+limits:
+  time_s: 60
+hints:
+- "Najpierw walidacja argumentów (bez dotykania bazy). Potem jedna transakcja na trzy zmiany: `with db:` zatwierdzi je na końcu i wycofa przy każdym wyjątku, który rzucisz albo który rzuci baza."
+- "Nie czytaj salda do Pythona, żeby potem zapisać nową wartość: inny wątek może w tym czasie zrobić to samo. Odejmij w bazie: `UPDATE konta SET saldo = saldo - ? WHERE id = ? AND saldo >= ?`."
+- "`cursor.rowcount` mówi, ile wierszy zmienił UPDATE. Zero przy odejmowaniu to brak któregoś konta albo brak środków: rozróżnij je prostym SELECT (brak konta ma pierwszeństwo). Zero przy dodawaniu to brak konta docelowego. Wyjątek rzucony wewnątrz `with db:` cofnie też już wykonane odjęcie."
+pattern: transakcja (with db) + atomowy warunkowy UPDATE i rowcount (ochrona przed lost update)
+complexity:
+  czas: O(1) zapytań na przelew
+  pamięć: O(1)

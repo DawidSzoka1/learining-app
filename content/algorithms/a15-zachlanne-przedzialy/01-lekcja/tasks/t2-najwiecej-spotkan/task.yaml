@@ -1,0 +1,15 @@
+id: a15-zachlanne-przedzialy.l01.t2-najwiecej-spotkan
+title: Najwięcej spotkań w jednej sali
+difficulty: medium
+entrypoints:
+- najwiecej_spotkan
+limits:
+  time_s: 10
+hints:
+- Które spotkanie warto wziąć jako pierwsze, żeby zostawić jak najwięcej miejsca na pozostałe? Sprawdź na przykładach reguły „najwcześniejszy początek” i „najkrótsze”.
+- Weź spotkanie, które kończy się najwcześniej. Każde inne pierwsze spotkanie kończy się nie wcześniej, więc zamiana na nie niczego nie psuje.
+- Posortuj po końcu. Pamiętaj koniec ostatnio wziętego spotkania i bierz kolejne, jeśli jego początek jest większy lub równy temu końcowi.
+pattern: wybór aktywności (activity selection), sortowanie po końcu, dowód przez zamianę
+complexity:
+  czas: O(n log n)
+  pamięć: O(n)

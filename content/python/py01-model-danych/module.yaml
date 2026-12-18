@@ -1,0 +1,21 @@
+id: py01-model-danych
+title: "Model danych Pythona"
+track: python
+order: 1
+description: "Jak naprawdę działa Python: nazwy i obiekty, mutowalność, kopiowanie, hash i równość, zakresy i domknięcia, iteratory i generatory. To źródło większości pytań „co wypisze ten kod?” na rozmowach."
+prerequisites: []
+estimated_hours: 5
+interview_tags: [python, coding]
+resources:
+  - title: "Dokumentacja Pythona: Data model"
+    url: "https://docs.python.org/3/reference/datamodel.html"
+    kind: docs
+    note: "Oficjalny opis obiektów, tożsamości, typów i metod specjalnych. Czytaj fragmentami, wracaj po lekcjach."
+  - title: "Ned Batchelder: Python Names and Values"
+    url: "https://nedbatchelder.com/text/names.html"
+    kind: article
+    note: "Najlepsze krótkie wyjaśnienie nazw i wartości. 20 minut, z rysunkami."
+  - title: "Python Tutor: wizualizacja wykonania kodu"
+    url: "https://pythontutor.com/"
+    kind: tool
+    note: "Wklej krótki kod i zobacz strzałki od nazw do obiektów. Idealne do aliasów i kopii."

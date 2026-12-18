@@ -1,0 +1,15 @@
+id: a16-trie-zaawansowane.l01.t1-licznik-prefiksow
+title: Słownik z licznikiem prefiksów
+difficulty: medium
+entrypoints:
+- SlownikPrefiksow
+limits:
+  time_s: 10
+hints:
+- Słowa o wspólnym prefiksie mogą dzielić początek ścieżki w drzewie, w którym każda krawędź to jedna litera.
+- Węzeł drzewa prefiksowego to słownik dzieci (litera → węzeł) i znacznik „tu kończy się słowo”. Zawieranie i prefiks to zejście po literach od korzenia.
+- "Żeby nie liczyć słów pod węzłem przy każdym pytaniu, trzymaj w każdym węźle licznik słów, które przez niego przechodzą. Uważaj na powtórne dodanie tego samego słowa: najpierw sprawdź, czy już jest."
+pattern: drzewo prefiksowe (trie) z licznikiem w węzłach
+complexity:
+  czas: O(L) na operację
+  pamięć: O(suma długości słów)

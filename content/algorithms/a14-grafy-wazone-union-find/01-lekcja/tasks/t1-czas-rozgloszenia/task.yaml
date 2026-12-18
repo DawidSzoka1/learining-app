@@ -1,0 +1,18 @@
+id: a14-grafy-wazone-union-find.l01.t1-czas-rozgloszenia
+title: Czas rozgłoszenia
+difficulty: medium
+entrypoints:
+- czas_rozgloszenia
+limits:
+  time_s: 10
+hints:
+- Każdy serwer dostaje wiadomość najkrótszą drogą od źródła. Odpowiedź to najdłuższa z tych najkrótszych dróg.
+  BFS nie wystarczy, bo łącza mają różne czasy.
+- Użyj algorytmu Dijkstry. Zbuduj listę sąsiedztwa `a → [(b, w), ...]`, trzymaj tablicę najlepszych znanych czasów
+  i kopiec par `(czas, serwer)`.
+- Po zdjęciu pary z kopca sprawdź, czy jej czas nie jest gorszy od zapisanego w tablicy. Jeśli jest, to stary wpis
+  i trzeba go pominąć. Na końcu weź maksimum z tablicy, a nieskończoność zamień na -1.
+pattern: algorytm Dijkstry z kopcem i leniwym usuwaniem, wynik to maksimum odległości
+complexity:
+  czas: O((V + E) log V)
+  pamięć: O(V + E)

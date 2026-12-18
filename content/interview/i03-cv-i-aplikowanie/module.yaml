@@ -1,0 +1,20 @@
+id: i03-cv-i-aplikowanie
+title: "CV i aplikowanie na staż lub stanowisko juniora"
+track: interview
+order: 3
+description: "CV na jedną stronę, które przechodzi przez system rekrutacyjny i człowieka: struktura, punkty z mierzalnym wynikiem (formuła X-Y-Z), projekty z liczbami, dopasowanie do ogłoszenia. Potem aplikowanie: gdzie szukać ofert, polecenia, etapy procesu w dużej firmie na przykładzie oficjalnego opisu Amazona i jak prowadzić własną rekrutację."
+estimated_hours: 2
+interview_tags: [behavioral, career]
+resources:
+  - title: "Tech Interview Handbook: Resume"
+    url: "https://www.techinterviewhandbook.org/resume/"
+    kind: article
+    note: "Praktyczny poradnik CV dla inżynierów: jedna strona, PDF, dopasowanie do ogłoszenia, projekty. Część o płatnych szablonach to reklama partnera i nie jest potrzebna."
+  - title: "About Amazon: Your complete guide to the Amazon interview process"
+    url: "https://aboutamazon.com/news/workplace/amazon-interview-guide"
+    kind: article
+    note: "Oficjalny przewodnik Amazona (2025): etapy procesu i test „so what?” dla punktów w CV."
+  - title: "Inc.: Google recruiters say these 5 resume tips will improve your odds (2019)"
+    url: "https://www.inc.com/bill-murphy-jr/google-recruiters-say-these-5-resume-tips-including-x-y-z-formula-will-improve-your-odds-of-getting-hired-at-google.html"
+    kind: article
+    note: "Relacja ze wskazówek rekruterów Google dotyczących CV, w tym formuły X-Y-Z."

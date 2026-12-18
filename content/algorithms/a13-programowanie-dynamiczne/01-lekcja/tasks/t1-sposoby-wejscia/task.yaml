@@ -1,0 +1,17 @@
+id: a13-programowanie-dynamiczne.l01.t1-sposoby-wejscia
+title: Na ile sposobów wejść po schodach
+difficulty: easy
+entrypoints:
+- ile_sposobow
+limits:
+  time_s: 10
+hints:
+- Pomyśl o ostatnim ruchu. Jeśli miał długość k, to tuż przed nim stałeś na stopniu n - k. Ile jest sposobów dojścia tam?
+- Niech `dp[i]` oznacza liczbę sposobów wejścia na stopień i. Wtedy `dp[i]` to suma `dp[i - k]` po wszystkich
+  dozwolonych k nie większych niż i. Przypadek bazowy to `dp[0] = 1`.
+- Wypełniaj listę `dp` pętlą od 1 do n (tabulacja). Unikniesz wtedy limitu głębokości rekurencji, który w Pythonie
+  domyślnie wynosi 1000.
+pattern: DP 1D, zliczanie sposobów (dp[i] = suma dp[i - k])
+complexity:
+  czas: O(n · k)
+  pamięć: O(n)

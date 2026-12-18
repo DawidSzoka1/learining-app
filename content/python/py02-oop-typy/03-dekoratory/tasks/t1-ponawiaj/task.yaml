@@ -1,0 +1,15 @@
+id: py02-oop-typy.l03.t1-ponawiaj
+title: Dekorator ponawiający wywołanie
+difficulty: medium
+entrypoints:
+- ponawiaj
+limits:
+  time_s: 10
+hints:
+- '`@ponawiaj(proby=4)` to wywołanie funkcji, którego wynik staje się dekoratorem. Ile poziomów funkcji potrzebujesz i na którym poziomie sprawdzisz `proby < 1`?'
+- We wrapperze użyj pętli po numerach prób. W środku `try` z `return funkcja(*args, **kwargs)` i `except wyjatki:`. Klauzula `except` przyjmuje krotkę klas, więc parametr `wyjatki` możesz wstawić tam bezpośrednio.
+- 'W bloku `except`: jeśli to ostatnia próba, samo `raise` rzuci złapany wyjątek ponownie. W przeciwnym razie `czekaj(przerwa * 2 ** (k - 1))` i pętla idzie dalej. Nie zapomnij o `functools.wraps`.'
+pattern: dekorator z parametrami (trzy poziomy funkcji) + retry z exponential backoff
+complexity:
+  czas: O(proby) wywołań funkcji
+  pamięć: O(1)

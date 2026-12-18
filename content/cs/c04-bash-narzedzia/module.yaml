@@ -1,0 +1,29 @@
+id: c04-bash-narzedzia
+title: "Bash i narzędzia tekstowe"
+track: cs
+order: 4
+prerequisites: [c02-linux-pliki]
+description: "Potoki i przekierowania, cytowanie, zmienne, kody wyjścia, warunki i pętle, set -euo pipefail oraz grep, sed, awk, sort, uniq, xargs i find do pracy z logami."
+estimated_hours: 3
+interview_tags: [sre, linux, devops, scripting]
+resources:
+  - title: "Killercoda: Ubuntu playground (terminal w przeglądarce)"
+    url: "https://killercoda.com/playgrounds/scenario/ubuntu"
+    kind: practice
+    note: "Darmowy terminal Ubuntu w przeglądarce. W planie darmowym sesja trwa do 1 godziny, potem można uruchomić nową od zera (sprawdzone 2026-12-18)."
+  - title: "iximiuz Labs: Ubuntu playground (prawdziwa maszyna wirtualna w przeglądarce)"
+    url: "https://labs.iximiuz.com/playgrounds/ubuntu"
+    kind: practice
+    note: "Darmowy terminal Ubuntu z rootem. Wymaga założenia darmowego konta; plan darmowy to 1 godzina działania dziennie i jeden playground naraz (sprawdzone 2026-12-18)."
+  - title: "GNU Bash Reference Manual"
+    url: "https://www.gnu.org/software/bash/manual/bash.html"
+    kind: docs
+  - title: "ShellCheck: sprawdzanie skryptów w przeglądarce"
+    url: "https://www.shellcheck.net/"
+    kind: tool
+    note: "Wklej skrypt, a narzędzie wskaże brakujące cudzysłowy i inne typowe błędy."
+  - title: "The Linux Command Line (William Shotts), część 4: pisanie skryptów"
+    url: "https://linuxcommand.org/tlcl.php"
+    kind: book
+external:
+  - {title: "OverTheWire: Bandit, poziomy 5 do 12 (find, grep, sort, uniq, tr)", url: "https://overthewire.org/wargames/bandit/", site: "OverTheWire", difficulty: easy, note: "Każdy poziom wymaga jednego z narzędzi z tego modułu."}

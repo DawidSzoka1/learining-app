@@ -1,0 +1,15 @@
+id: a16-trie-zaawansowane.l01.t5-sumy-z-aktualizacjami
+title: Sumy na przedziałach ze zmianami
+difficulty: hard
+entrypoints:
+- SumyPrzedzialow
+limits:
+  time_s: 15
+hints:
+- Suma przedziału to różnica dwóch sum prefiksowych. Problem w tym, że zwykła tablica sum prefiksowych po zmianie jednego elementu wymaga poprawienia O(n) pól.
+- "Drzewo Fenwicka: pole i (licząc od 1) trzyma sumę i & -i elementów kończących się na i. Prefiks liczysz, idąc w dół przez i -= i & -i, a zmianę wprowadzasz, idąc w górę przez i += i & -i."
+- "`zmien` ustawia wartość, a Fenwick umie dodawać. Pamiętaj bieżące wartości w osobnej liście i dodawaj różnicę `wartosc - stara`. Inna poprawna droga to drzewo przedziałowe (segment tree)."
+pattern: drzewo Fenwicka (binary indexed tree) albo drzewo przedziałowe
+complexity:
+  czas: O(log n) na operację, budowa O(n)
+  pamięć: O(n)

@@ -1,0 +1,15 @@
+id: py03-testowanie.l02.t2-szpieg
+title: "Własny szpieg: mały odpowiednik Mock"
+difficulty: medium
+entrypoints:
+- Szpieg
+limits:
+  time_s: 10
+hints:
+- "Obiekt staje się wywoływalny, gdy jego klasa ma metodę `__call__(self, *args, **kwargs)`. Co musi się stać w niej najpierw, a co potem?"
+- "Kolejność sprawdzeń ma znaczenie: klasa wyjątku też jest wywoływalna (`callable(KeyError)` to True), więc wyjątki sprawdź przed `callable`. Pomocnicza funkcja `czy_wyjatek(x)` przyda się dwa razy."
+- "Żeby iterator nie startował od nowa przy każdym wywołaniu, trzymaj go w atrybucie i twórz przez `iter(...)` tylko, gdy jest `None`. Zrób z `side_effect` property z setterem, który zeruje ten atrybut."
+pattern: protokół wywołania (__call__) + property z setterem + kolejność sprawdzeń typów
+complexity:
+  czas: O(1) na wywołanie
+  pamięć: O(liczba wywołań)

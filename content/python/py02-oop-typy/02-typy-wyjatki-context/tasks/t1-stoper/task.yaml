@@ -1,0 +1,15 @@
+id: py02-oop-typy.l02.t1-stoper
+title: "Stoper: context manager z pomiarem czasu"
+difficulty: easy
+entrypoints:
+- Stoper
+limits:
+  time_s: 10
+hints:
+- Które dwie metody specjalne wywołuje instrukcja `with` i która z nich wykonuje się zawsze, także po wyjątku?
+- W `__enter__` zapamiętaj wskazanie zegara i zwróć `self`. W `__exit__` policz różnicę i zapisz ją w `self.czas`. Zastanów się, co `__exit__` ma zwrócić, żeby wyjątek poleciał dalej.
+- 'Dopisywanie do słownika: `pomiary.setdefault(nazwa, []).append(czas)`. Warunek pisz jako `if self._pomiary is not None`, bo pusty słownik jest fałszywy, a też trzeba do niego pisać.'
+pattern: context manager jako klasa (__enter__/__exit__) z wstrzykniętym zegarem
+complexity:
+  czas: O(1)
+  pamięć: O(1) na pomiar

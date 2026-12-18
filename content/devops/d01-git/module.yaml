@@ -1,0 +1,19 @@
+id: d01-git
+title: "Git dogłębnie"
+track: devops
+order: 1
+description: "Jak Git działa pod spodem: obiekty blob/tree/commit, gałęzie jako wskaźniki, merge i rebase, konflikty, cofanie zmian (reset, revert, reflog) i praca z pull requestami. Teoria na telefonie, ćwiczenia w terminalu na komputerze."
+estimated_hours: 4
+interview_tags: [git, devops, swe]
+resources:
+  - title: "Pro Git (Scott Chacon, Ben Straub), darmowa książka online"
+    url: "https://git-scm.com/book/en/v2"
+    kind: book
+    note: "Rozdziały 2, 3, 7 i 10 pokrywają cały ten moduł."
+  - title: "Learn Git Branching (interaktywna wizualizacja gałęzi)"
+    url: "https://learngitbranching.js.org/"
+    kind: practice
+    note: "Przejdź sekcje Main i Remote; każdy rebase i reset widać na grafie."
+  - title: "Dokumentacja Gita (strony komend)"
+    url: "https://git-scm.com/docs"
+    kind: docs

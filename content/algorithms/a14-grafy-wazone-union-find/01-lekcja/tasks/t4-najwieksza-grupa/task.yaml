@@ -1,0 +1,17 @@
+id: a14-grafy-wazone-union-find.l01.t4-najwieksza-grupa
+title: Największa grupa po każdym połączeniu
+difficulty: medium
+entrypoints:
+- najwieksza_grupa
+limits:
+  time_s: 15
+hints:
+- Połączenia tylko przybywają, nigdy nie znikają. Do pytań „czy te dwa elementy są już w jednej grupie” przy
+  samych dodawaniach służy union-find.
+- Trzymaj w korzeniu każdej grupy jej rozmiar. Przy łączeniu dwóch różnych grup rozmiar nowej to suma rozmiarów.
+  Największa grupa może się zmienić tylko w tym momencie.
+- "Podpinaj korzeń mniejszej grupy pod korzeń większej i skracaj ścieżki w `znajdz`. Napisz `znajdz` pętlą: przy długim łańcuchu rekurencja może przekroczyć limit 1000 ramek."
+pattern: union-find z kompresją ścieżek i łączeniem według rozmiaru, rozmiar grupy w korzeniu
+complexity:
+  czas: O((n + q) · α(n)), prawie liniowy
+  pamięć: O(n)

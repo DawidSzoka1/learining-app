@@ -1,0 +1,15 @@
+id: py01-model-danych.l01.t1-gleboka-kopia
+title: Głęboka kopia bez modułu copy
+difficulty: easy
+entrypoints:
+- gleboka_kopia
+limits:
+  time_s: 10
+hints:
+- Funkcja ma zachować się inaczej dla każdego typu pojemnika i tak samo dla wszystkich wartości prostych. Jak sprawdzić typ obiektu?
+- Kopia listy to nowa lista, której każdy element jest głęboką kopią elementu oryginału. To samo zdanie powtórz dla słownika i krotki.
+- 'Użyj rekurencji z `isinstance`: dla `list`, `dict` i `tuple` zbuduj nowy pojemnik z wyników wywołania funkcji na elementach, dla `set` wystarczy nowy zbiór, resztę zwróć bez zmian.'
+pattern: rekurencja po strukturze danych (kopia płytka na każdym poziomie)
+complexity:
+  czas: O(n)
+  pamięć: O(n)

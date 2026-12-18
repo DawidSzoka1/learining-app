@@ -1,0 +1,15 @@
+id: a15-zachlanne-przedzialy.l01.t3-liczba-sal
+title: Ile sal potrzeba
+difficulty: medium
+entrypoints:
+- ile_sal
+limits:
+  time_s: 10
+hints:
+- Odpowiedź to największa liczba spotkań trwających naraz. Wystarczy sprawdzać chwile, w których coś się zaczyna.
+- "Sposób 1: obsługuj spotkania według początku i trzymaj w kopcu końce spotkań, które zajmują sale. Najwcześniej zwalniana sala leży na szczycie kopca."
+- "Sposób 2 (zamiatanie, sweep line): posortuj osobno początki i końce i przechodź po nich dwoma wskaźnikami. Przy remisie najpierw zwalniaj salę (koniec <= poczatek), bo przedziały są półotwarte."
+pattern: sale spotkań (meeting rooms II), kopiec końców albo zamiatanie zdarzeń
+complexity:
+  czas: O(n log n)
+  pamięć: O(n)

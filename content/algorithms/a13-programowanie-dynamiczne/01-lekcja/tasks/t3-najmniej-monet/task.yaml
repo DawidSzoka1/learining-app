@@ -1,0 +1,18 @@
+id: a13-programowanie-dynamiczne.l01.t3-najmniej-monet
+title: Najmniej monet
+difficulty: medium
+entrypoints:
+- min_monet
+limits:
+  time_s: 10
+hints:
+- Branie zawsze największej monety nie działa (drugi przykład). Trzeba sprawdzić każdą możliwą ostatnią monetę.
+  Jak wygląda mniejsze zadanie, które zostaje po jej odjęciu?
+- Niech `dp[x]` to najmniejsza liczba monet dla kwoty x. Wtedy `dp[x] = 1 + min(dp[x - c])` po nominałach
+  c nie większych niż x, a `dp[0] = 0`.
+- Kwoty, których nie da się wydać, oznacz nieskończonością (`float("inf")`). Wtedy `min` sam je pomija,
+  a na końcu zamieniasz nieskończoność na -1.
+pattern: DP 1D po kwocie (plecak bez limitu sztuk), dp[x] = 1 + min(dp[x - c])
+complexity:
+  czas: O(kwota · k)
+  pamięć: O(kwota)

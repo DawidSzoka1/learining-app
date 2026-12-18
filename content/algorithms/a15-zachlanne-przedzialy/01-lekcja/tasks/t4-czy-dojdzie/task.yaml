@@ -1,0 +1,15 @@
+id: a15-zachlanne-przedzialy.l01.t4-czy-dojdzie
+title: Czy dojdziesz do końca
+difficulty: medium
+entrypoints:
+- czy_dojdzie
+limits:
+  time_s: 10
+hints:
+- Jeśli da się dojść do pola j, to da się dojść do każdego pola przed nim, bo skok może być krótszy niż maksymalny. Wystarczy więc jedna liczba.
+- Trzymaj najdalsze osiągalne pole (zasięg). Przechodząc po polach, poprawiaj go wartością i + skoki[i].
+- Jeśli dojdziesz do pola i, które leży za zasięgiem, odpowiedź to False. Jeśli zasięg sięgnie ostatniego pola, odpowiedź to True.
+pattern: zachłanny zasięg (jump game)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

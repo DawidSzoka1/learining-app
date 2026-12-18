@@ -1,0 +1,24 @@
+id: d04-github-actions
+title: "CI/CD z GitHub Actions"
+track: devops
+order: 4
+description: "Ciągła integracja i wdrażanie na GitHub Actions: workflow, joby, kroki i runnery, przekazywanie danych między jobami, cache, artefakty, sekrety i uprawnienia, macierze oraz deploy strony na GitHub Pages. Teoria na telefonie, własny pipeline w repozytorium na komputerze."
+prerequisites: [d01-git, d02-docker]
+estimated_hours: 3.5
+interview_tags: [ci-cd, devops, sre, git]
+resources:
+  - title: "GitHub Docs: GitHub Actions"
+    url: "https://docs.github.com/en/actions"
+    kind: docs
+  - title: "GitHub Docs: Workflow syntax for GitHub Actions"
+    url: "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+    kind: docs
+    note: "Pełna składnia pliku workflow; wracaj tu przy każdym nowym polu."
+  - title: "actionlint: statyczny lint plików workflow"
+    url: "https://github.com/rhysd/actionlint"
+    kind: tool
+    note: "Wyłapuje literówki, złe konteksty i błędne odwołania do outputów, zanim zrobisz push."
+  - title: "GitHub Docs: Security hardening for GitHub Actions"
+    url: "https://docs.github.com/en/actions/reference/security/secure-use"
+    kind: docs
+    note: "Uprawnienia GITHUB_TOKEN, przypinanie akcji do SHA, pull_request_target."

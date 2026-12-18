@@ -1,0 +1,15 @@
+id: a16-trie-zaawansowane.l01.t4-slowa-na-planszy
+title: Wszystkie słowa na planszy
+difficulty: hard
+entrypoints:
+- znajdz_slowa
+limits:
+  time_s: 20
+hints:
+- Szukanie każdego słowa osobno powtarza tę samą pracę dla słów o wspólnym początku. Zbuduj z nich drzewo prefiksowe.
+- "Rób backtracking z każdego pola tak jak w module a12, ale idź jednocześnie po planszy i po drzewie: wchodź na pole tylko wtedy, gdy jego litera jest dzieckiem bieżącego węzła."
+- Zaznaczaj zajęte pole (na przykład zamień literę na „#”) i przywracaj ją po powrocie. Znalezione słowo zdejmij z węzła, żeby nie trafiło do wyniku drugi raz, a puste węzły usuwaj z drzewa.
+pattern: trie i backtracking po planszy (word search II)
+complexity:
+  czas: O(P · 4 · 3^(D-1)) w najgorszym razie, w praktyce drzewo ucina większość ścieżek
+  pamięć: O(suma długości słów)

@@ -1,0 +1,15 @@
+id: py02-oop-typy.l02.t2-transakcja-slownika
+title: Transakcja na słowniku
+difficulty: medium
+entrypoints:
+- transakcja
+limits:
+  time_s: 10
+hints:
+- Żeby móc wrócić do stanu sprzed bloku, musisz ten stan gdzieś zachować na wejściu. Jaka kopia wystarczy, skoro blok może zmieniać listy w środku słownika?
+- 'W wersji z `@contextmanager`: zrób migawkę, potem `try: yield slownik`, a w `except Exception:` przywróć stan i rzuć wyjątek ponownie samym `raise`.'
+- 'Nie przypisuj `slownik = migawka`, bo to przepina tylko lokalną nazwę. Zmień obiekt w miejscu: `slownik.clear()`, potem `slownik.update(migawka)`.'
+pattern: context manager z migawką stanu i wycofaniem po wyjątku (rollback)
+complexity:
+  czas: O(n) na wejście i wycofanie
+  pamięć: O(n)

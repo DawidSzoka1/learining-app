@@ -1,0 +1,15 @@
+id: py03-testowanie.l02.t1-ogranicznik-zapytan
+title: Ogranicznik zapytań z wstrzykiwanym zegarem
+difficulty: medium
+entrypoints:
+- Ogranicznik
+limits:
+  time_s: 10
+hints:
+- "Dla każdego klucza potrzebujesz czasów przyjętych zapytań, uporządkowanych od najstarszego. Które z nich trzeba wyrzucić, zanim podejmiesz decyzję?"
+- "Najstarsze wpisy wypadają z okna jako pierwsze, więc usuwasz je zawsze z początku. Struktura z szybkim usuwaniem z początku i dopisywaniem na końcu to `collections.deque`."
+- "Warunek „wypadł z okna” to `teraz - kolejka[0] >= okno_s`. Dopisuj czas tylko przy odpowiedzi True. W `pozostalo` wyczyść kolejkę tak samo, ale nic nie dopisuj."
+pattern: sliding window log + wstrzykiwanie zależności (zegar jako parametr)
+complexity:
+  czas: zamortyzowane O(1) na wywołanie
+  pamięć: O(limit) na klucz

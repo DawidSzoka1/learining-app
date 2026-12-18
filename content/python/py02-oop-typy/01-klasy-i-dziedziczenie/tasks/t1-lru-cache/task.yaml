@@ -1,0 +1,15 @@
+id: py02-oop-typy.l01.t1-lru-cache
+title: LRU cache jako klasa
+difficulty: medium
+entrypoints:
+- LRUCache
+limits:
+  time_s: 20
+hints:
+- "Potrzebujesz dwóch rzeczy naraz: szybkiego szukania po kluczu i kolejności od najdawniej do ostatnio używanego. Która struktura daje pierwsze, a czego jej brakuje do drugiego?"
+- Słownik zachowuje kolejność wstawiania. Jeśli „użycie” klucza przeniesie go na koniec, to najdawniej używany klucz zawsze będzie na początku.
+- '`collections.OrderedDict` ma `move_to_end(klucz)` i `popitem(last=False)`, oba w O(1). W `put` rozróżnij trzy przypadki: klucz już jest, klucz nowy i jest miejsce, klucz nowy i cache pełny.'
+pattern: hash mapa + kolejność użycia (OrderedDict albo słownik z listą dwukierunkową)
+complexity:
+  czas: O(1) średnio na operację
+  pamięć: O(pojemność)

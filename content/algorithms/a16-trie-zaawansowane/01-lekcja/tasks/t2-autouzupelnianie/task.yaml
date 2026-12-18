@@ -1,0 +1,15 @@
+id: a16-trie-zaawansowane.l01.t2-autouzupelnianie
+title: Autouzupełnianie komend
+difficulty: medium
+entrypoints:
+- Podpowiadacz
+limits:
+  time_s: 10
+hints:
+- Wszystkie słowa o danym prefiksie leżą w drzewie prefiksowym pod jednym węzłem. Najpierw zejdź do niego po literach prefiksu.
+- Przejdź poddrzewo w głąb, odwiedzając dzieci w kolejności alfabetycznej. Słowa pojawią się wtedy w porządku leksykograficznym, więc możesz przerwać po trzech.
+- "Inne poprawne podejście: posortuj różne słowa w konstruktorze i znajdź pierwsze słowo nie mniejsze od prefiksu przez `bisect_left`. Kolejne 1–3 słowa sprawdź pod kątem prefiksu."
+pattern: trie z DFS w porządku alfabetycznym (albo posortowana lista i bisect)
+complexity:
+  czas: O(L + 3 · D) na zapytanie, budowa O(suma długości)
+  pamięć: O(suma długości słów)

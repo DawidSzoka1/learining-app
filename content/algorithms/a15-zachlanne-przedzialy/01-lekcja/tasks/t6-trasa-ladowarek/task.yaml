@@ -1,0 +1,15 @@
+id: a15-zachlanne-przedzialy.l01.t6-trasa-ladowarek
+title: Od której ładowarki zacząć
+difficulty: medium
+entrypoints:
+- start_trasy
+limits:
+  time_s: 10
+hints:
+- Kiedy na pewno nie da się przejechać okrążenia z żadnego startu? Porównaj sumę energii z sumą kosztów.
+- "Jedź od kandydata i sumuj `energia[i] - koszt[i]`. Załóżmy, że bilans pierwszy raz spada poniżej zera na odcinku od kandydata do i. Czy którakolwiek ładowarka z tego odcinka może być dobrym startem?"
+- Nie może, więc nowym kandydatem jest i + 1, a bilans zerujesz. Jeśli łączna energia jest nie mniejsza niż łączny koszt, ostatni kandydat jest odpowiedzią.
+pattern: zachłanne odrzucanie startów (gas station), bilans od kandydata i suma całkowita
+complexity:
+  czas: O(n)
+  pamięć: O(1)

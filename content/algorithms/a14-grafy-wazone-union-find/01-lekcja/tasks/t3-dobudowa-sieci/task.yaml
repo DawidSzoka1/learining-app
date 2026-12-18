@@ -1,0 +1,18 @@
+id: a14-grafy-wazone-union-find.l01.t3-dobudowa-sieci
+title: Dobudowa sieci
+difficulty: medium
+entrypoints:
+- koszt_dobudowy
+limits:
+  time_s: 15
+hints:
+- To minimalne drzewo rozpinające z jedną różnicą. Część krawędzi jest już zbudowana i darmowa. Co to zmienia
+  w algorytmie Kruskala?
+- Użyj union-find. Najpierw wykonaj `polacz` dla każdego istniejącego łącza. Potem posortuj propozycje po koszcie
+  i bierz tylko te, których końce są w różnych grupach.
+- Licz, ile grup zostało. Zaczynasz od n, każde udane `polacz` zmniejsza licznik o 1. Jeśli na końcu licznik
+  jest większy niż 1, zwróć -1.
+pattern: Kruskal z union-find uruchomiony na częściowo połączonym grafie
+complexity:
+  czas: O(E log E)
+  pamięć: O(V + E)

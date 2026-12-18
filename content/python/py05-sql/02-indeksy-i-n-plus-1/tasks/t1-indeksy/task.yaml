@@ -1,0 +1,15 @@
+id: py05-sql.l02.t1-indeksy
+title: Zaprojektuj indeksy pod zapytania
+difficulty: medium
+entrypoints:
+- utworz_indeksy
+limits:
+  time_s: 20
+hints:
+- "Dla każdego zapytania wypisz kolumny z równością, kolumnę z zakresem albo sortowaniem i kolumny, które zapytanie tylko odczytuje. Potem szukaj indeksów, które obsłużą kilka zapytań naraz."
+- "Indeks złożony działa dla lewego prefiksu. Z2 i Z4 zaczynają się od tego samego warunku, a Z2 dodatkowo sortuje: druga kolumna indeksu może dać kolejność bez osobnego sortowania. Z4 wystarczy SEARCH po prefiksie."
+- "Indeks pokrywający dla Z3 musi zawierać wszystkie kolumny, których Z3 dotyka: najpierw kolumna z równością, potem z zakresem, na końcu sumowana. Unikalność e-maila daje `CREATE UNIQUE INDEX`, który od razu obsłuży Z1."
+pattern: indeksy złożone (równość, potem zakres/sortowanie), indeks pokrywający, UNIQUE INDEX
+complexity:
+  czas: każde zapytanie O(log n + wynik)
+  pamięć: trzy dodatkowe B-drzewa

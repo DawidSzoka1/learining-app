@@ -1,0 +1,15 @@
+id: py04-wspolbieznosc.l01.t2-kolejka-ograniczona
+title: Kolejka o ograniczonej pojemności
+difficulty: medium
+entrypoints:
+- OgraniczonaKolejka
+limits:
+  time_s: 30
+hints:
+- "Stan kolejki to lista elementów i pojemność. Kto musi czekać, na jaki warunek i kto powinien go obudzić, gdy warunek może stać się prawdziwy?"
+- "`threading.Condition(lock)` łączy blokadę z czekaniem. Dwa warunki na tej samej blokadzie (nie pełna, nie pusta) pozwalają budzić tylko tych, którzy mogą coś zrobić."
+- "`cond.wait_for(predykat, timeout)` sam powtarza czekanie po fałszywej pobudce i zwraca False po upływie czasu. Po dodaniu elementu wywołaj `notify()` na warunku konsumentów, po zdjęciu na warunku producentów."
+pattern: monitor (Lock + Condition), producent-konsument z backpressure
+complexity:
+  czas: O(1) na operację bez czekania
+  pamięć: O(pojemnosc)

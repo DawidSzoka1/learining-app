@@ -1,0 +1,15 @@
+id: py01-model-danych.l02.t2-srednia-kroczaca
+title: Średnia krocząca w domknięciu
+difficulty: easy
+entrypoints:
+- stworz_srednia_kroczaca
+limits:
+  time_s: 20
+hints:
+- Funkcja wewnętrzna musi pamiętać ostatnie pomiary między wywołaniami. Gdzie mogą żyć te dane, jeśli nie w zmiennych globalnych?
+- Żeby nie sumować okna przy każdym wywołaniu, trzymaj bieżącą sumę. Co trzeba od niej odjąć, gdy okno jest pełne i wchodzi nowy pomiar?
+- 'W funkcji zewnętrznej utwórz `collections.deque` i zmienną `suma`. W wewnętrznej zadeklaruj `nonlocal suma` (bo ją przypisujesz), a do kolejki wystarczy `append` i `popleft`.'
+pattern: domknięcie ze stanem (nonlocal) i suma bieżąca okna
+complexity:
+  czas: O(1) na wywołanie
+  pamięć: O(n)

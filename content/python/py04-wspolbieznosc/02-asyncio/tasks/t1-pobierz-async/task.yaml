@@ -1,0 +1,15 @@
+id: py04-wspolbieznosc.l02.t1-pobierz-async
+title: Asynchroniczne pobieranie z limitem i timeoutem
+difficulty: medium
+entrypoints:
+- pobierz_async
+limits:
+  time_s: 20
+hints:
+- "Każdy adres niech obsługuje osobna mała korutyna. Wszystkie uruchom razem przez `asyncio.gather`, które zachowa kolejność wyników."
+- "Limit równoległości to `asyncio.Semaphore(limit)` i `async with semafor:` wokół wywołania. Wyjątek zamień na wartość przez `try` / `except Exception as e: return e`."
+- "Kolejność ma znaczenie: najpierw `async with semafor`, dopiero w środku `async with asyncio.timeout(timeout)`. Odwrotnie timeout liczyłby też czekanie w kolejce. `asyncio.timeout(None)` oznacza brak limitu."
+pattern: Semaphore + asyncio.timeout + gather (fan-out z ograniczeniem)
+complexity:
+  czas: ok. ceil(n / limit) razy czas jednego wywołania
+  pamięć: O(n)

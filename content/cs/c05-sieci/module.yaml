@@ -1,0 +1,29 @@
+id: c05-sieci
+title: "Sieci: IP, TCP, DNS i HTTP"
+track: cs
+order: 5
+prerequisites: [c04-bash-narzedzia]
+description: "Model TCP/IP, adresy IP i podsieci (CIDR), TCP i UDP, handshake, porty, DNS, HTTP/1.1, HTTP/2 i HTTP/3 oraz narzędzia ip, ss, dig, curl i tcpdump. Podstawa pytania „co się dzieje, gdy wpisujesz adres w przeglądarce”."
+estimated_hours: 4
+interview_tags: [sre, networking, backend, system-design]
+resources:
+  - title: "iximiuz Labs: Ubuntu playground (prawdziwa maszyna wirtualna w przeglądarce)"
+    url: "https://labs.iximiuz.com/playgrounds/ubuntu"
+    kind: practice
+    note: "Darmowy terminal Ubuntu z rootem (potrzebnym do tcpdump). Wymaga założenia darmowego konta; plan darmowy to 1 godzina działania dziennie, jeden playground naraz i ograniczony dostęp do internetu (sprawdzone 2026-12-18)."
+  - title: "Killercoda: Ubuntu playground (terminal w przeglądarce)"
+    url: "https://killercoda.com/playgrounds/scenario/ubuntu"
+    kind: practice
+    note: "Darmowy terminal Ubuntu w przeglądarce. W planie darmowym sesja trwa do 1 godziny, potem można uruchomić nową od zera (sprawdzone 2026-12-18)."
+  - title: "Beej's Guide to Network Programming (darmowa książka online)"
+    url: "https://beej.us/guide/bgnet/"
+    kind: book
+  - title: "MDN: HTTP"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    kind: docs
+  - title: "High Performance Browser Networking (Ilya Grigorik), darmowa wersja online"
+    url: "https://hpbn.co/"
+    kind: book
+    note: "Rozdziały o TCP, TLS i HTTP/2. Część o HTTP/3 jest nowsza niż książka, uzupełnij ją z MDN."
+external:
+  - {title: "SadServers: scenariusze sieciowe (porty, DNS, usługa nie odpowiada)", url: "https://sadservers.com/scenarios", site: "SadServers", difficulty: medium, note: "Ćwicz diagnozę: ss, curl, dig, logi usługi."}

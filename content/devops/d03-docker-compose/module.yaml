@@ -1,0 +1,24 @@
+id: d03-docker-compose
+title: "Docker Compose: aplikacja z kilku kontenerów"
+track: devops
+order: 3
+description: "Jeden plik compose.yaml opisuje całą aplikację: usługi, sieci, wolumeny. Do tego kolejność startu i healthcheck, zmienne, sekrety i profile. Teoria na telefonie, uruchamianie aplikacji Flask + PostgreSQL na komputerze."
+prerequisites: [d02-docker]
+estimated_hours: 3
+interview_tags: [docker, devops, sre]
+resources:
+  - title: "Docker Docs: Docker Compose (przegląd i how-to)"
+    url: "https://docs.docker.com/compose/"
+    kind: docs
+  - title: "Docker Docs: Compose file reference"
+    url: "https://docs.docker.com/reference/compose-file/"
+    kind: docs
+    note: "Opis każdego pola pliku compose.yaml; wracaj tu, gdy nie pamiętasz składni."
+  - title: "Compose Specification (repozytorium specyfikacji)"
+    url: "https://github.com/compose-spec/compose-spec"
+    kind: docs
+    note: "Źródło prawdy o formacie pliku: depends_on, healthcheck, profiles, interpolacja."
+  - title: "DevOps with Docker (Uniwersytet Helsiński)"
+    url: "https://devopswithdocker.com/"
+    kind: course
+    note: "Darmowy kurs z ćwiczeniami, który obejmuje m.in. Docker Compose; adres przekierowuje na bieżącą edycję w MOOC.fi (sprawdzone 2026-12-18)."

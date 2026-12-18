@@ -1,0 +1,55 @@
+id: a16-trie-zaawansowane
+title: "Trie i zaawansowane struktury"
+track: algorithms
+order: 16
+description: "Drzewo prefiksowe (trie): wstawianie, wyszukiwanie, liczenie prefiksów, autouzupełnianie, wzorce z kropką i słowa na planszy. Na koniec pojęciowo: drzewo Fenwicka i drzewo przedziałowe do sum na przedziałach ze zmianami."
+prerequisites: [a12-backtracking, a09-drzewa]
+estimated_hours: 5
+interview_tags: [coding]
+resources:
+  - title: "Algorithms, 4th Edition (Sedgewick, Wayne): 5.2 Tries"
+    url: "https://algs4.cs.princeton.edu/52trie/"
+    kind: book
+    note: "Drzewa prefiksowe R-kierunkowe i drzewa trójkowe (TST), z analizą pamięci."
+  - title: "cp-algorithms: Fenwick Tree"
+    url: "https://cp-algorithms.com/data_structures/fenwick.html"
+    kind: article
+    note: "Skąd się bierze i & -i, warianty z aktualizacją przedziału."
+  - title: "cp-algorithms: Segment Tree"
+    url: "https://cp-algorithms.com/data_structures/segment_tree.html"
+    kind: article
+    note: "Drzewo przedziałowe: sumy, minima i inne operacje łączne na przedziałach."
+  - title: "NeetCode Roadmap: dział Tries"
+    url: "https://neetcode.io/roadmap"
+    kind: practice
+    note: "Lista zadań z LeetCode pogrupowana według wzorców."
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Implement Trie (Prefix Tree)
+  url: https://leetcode.com/problems/implement-trie-prefix-tree/
+  site: LeetCode
+  difficulty: medium
+- title: Design Add and Search Words Data Structure
+  url: https://leetcode.com/problems/design-add-and-search-words-data-structure/
+  site: LeetCode
+  difficulty: medium
+- title: Search Suggestions System
+  url: https://leetcode.com/problems/search-suggestions-system/
+  site: LeetCode
+  difficulty: medium
+- title: Replace Words
+  url: https://leetcode.com/problems/replace-words/
+  site: LeetCode
+  difficulty: medium
+- title: Word Search II
+  url: https://leetcode.com/problems/word-search-ii/
+  site: LeetCode
+  difficulty: hard
+- title: Range Sum Query - Mutable
+  url: https://leetcode.com/problems/range-sum-query-mutable/
+  site: LeetCode
+  difficulty: medium
+- title: Count of Smaller Numbers After Self
+  url: https://leetcode.com/problems/count-of-smaller-numbers-after-self/
+  site: LeetCode
+  difficulty: hard

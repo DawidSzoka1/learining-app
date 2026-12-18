@@ -1,0 +1,24 @@
+id: py02-oop-typy
+title: "OOP i typy w Pythonie"
+track: python
+order: 2
+description: "Klasy od środka: atrybuty, metody specjalne, dataclasses, dziedziczenie i MRO. Do tego type hints i protokoły, wyjątki, context managery i dekoratory, czyli narzędzia, których używasz codziennie w Django i w każdym kodzie produkcyjnym."
+prerequisites: [py01-model-danych]
+estimated_hours: 7
+interview_tags: [python, coding, oop]
+resources:
+  - title: "Dokumentacja Pythona: Tutorial, rozdział 9 „Classes”"
+    url: "https://docs.python.org/3/tutorial/classes.html"
+    kind: docs
+    note: "Oficjalne wprowadzenie do klas, dziedziczenia i iteratorów."
+  - title: "Dokumentacja Pythona: dataclasses"
+    url: "https://docs.python.org/3/library/dataclasses.html"
+    kind: docs
+  - title: "Dokumentacja mypy: Type hints cheat sheet"
+    url: "https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html"
+    kind: docs
+    note: "Ściąga ze składni adnotacji typów. Trzymaj otwartą, gdy piszesz kod z typami."
+  - title: "Raymond Hettinger: Python's super() considered super!"
+    url: "https://rhettinger.wordpress.com/2011/05/26/super-considered-super/"
+    kind: article
+    note: "Klasyczny tekst o MRO i współpracującym super(), autor jest core developerem Pythona."

@@ -1,0 +1,15 @@
+id: a13-programowanie-dynamiczne.l01.t2-sloty-reklamowe
+title: Sloty reklamowe
+difficulty: easy
+entrypoints:
+- najlepszy_zysk
+limits:
+  time_s: 10
+hints:
+- Dla ostatniego slotu są tylko dwie decyzje. Bierzesz go albo nie. Co każda z nich mówi o slotach przed nim?
+- Niech `dp[i]` to najlepszy zysk z pierwszych i slotów. Wtedy `dp[i] = max(dp[i - 1], dp[i - 2] + zyski[i - 1])`.
+- Wzór sięga tylko dwa kroki wstecz. Zamiast całej listy `dp` trzymaj dwie zmienne i przesuwaj je w pętli.
+pattern: DP 1D „weź albo pomiń” z dwiema zmiennymi (house robber)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

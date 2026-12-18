@@ -1,0 +1,20 @@
+id: sd01-podstawy-skalowania
+title: "Podstawy skalowania"
+track: system-design
+order: 1
+description: "Latencja i przepustowość, percentyle, rzędy wielkości, które warto znać, szybkie szacowanie obciążenia, skalowanie pionowe i poziome, load balancer i bezstanowość."
+estimated_hours: 3
+interview_tags: [system-design, sre]
+resources:
+  - title: "System Design Primer (donnemartin)"
+    url: "https://github.com/donnemartin/system-design-primer"
+    kind: article
+    note: "Darmowy indeks tematów system design. Zacznij od sekcji o latencji, przepustowości i load balancerze."
+  - title: "Google SRE Book, rozdz. 20: Load Balancing in the Datacenter"
+    url: "https://sre.google/sre-book/load-balancing-datacenter/"
+    kind: book
+    note: "Jak Google rozkłada ruch między serwery i dlaczego zwykły round robin nie wystarcza."
+  - title: "Hello Interview: System Design in a Hurry"
+    url: "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction"
+    kind: course
+    note: "Część podstawowa jest darmowa; treści premium są oznaczone kłódką i nie są potrzebne."

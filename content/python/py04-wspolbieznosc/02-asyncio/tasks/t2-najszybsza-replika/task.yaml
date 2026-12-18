@@ -1,0 +1,15 @@
+id: py04-wspolbieznosc.l02.t2-najszybsza-replika
+title: Zapytanie zabezpieczone (hedged request)
+difficulty: hard
+entrypoints:
+- najszybsza
+limits:
+  time_s: 30
+hints:
+- "Opóźniony start repliki k to po prostu zadanie, które najpierw robi `await asyncio.sleep(k * odstep)`, a dopiero potem woła fabrykę. Anulowanie takiego zadania w trakcie snu sprawi, że fabryka nigdy nie zostanie wywołana."
+- "`asyncio.as_completed(zadania)` daje zadania w kolejności ukończenia. Pierwszy `await`, który nie rzuci wyjątku, to Twój wynik. Błędy łap przez `except Exception` i idź dalej."
+- "Sprzątanie zrób w `finally`: `cancel()` na każdym zadaniu, potem `await asyncio.gather(*zadania, return_exceptions=True)`, żeby anulowane zadania naprawdę się zakończyły. Całość owiń w `async with asyncio.timeout(timeout)`. Gdy pętla się skończy bez sukcesu, wyjątki zbierzesz przez `zadanie.exception()`."
+pattern: hedged request (as_completed + anulowanie + structured cleanup w finally)
+complexity:
+  czas: do pierwszej udanej odpowiedzi albo timeoutu
+  pamięć: O(liczba replik)

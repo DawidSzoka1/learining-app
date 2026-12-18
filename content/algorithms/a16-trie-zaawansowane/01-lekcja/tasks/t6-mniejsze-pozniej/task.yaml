@@ -1,0 +1,15 @@
+id: a16-trie-zaawansowane.l01.t6-mniejsze-pozniej
+title: Ile później było mniejszych
+difficulty: hard
+entrypoints:
+- ile_mniejszych_pozniej
+limits:
+  time_s: 15
+hints:
+- Idź od końca listy. Wtedy „późniejsze” minuty to te, które już widziałeś. Potrzebujesz struktury, która szybko odpowie, ile z widzianych wartości jest mniejszych od x.
+- Wartości mogą być ogromne, więc najpierw zamień je na rangi 1..m (posortuj różne wartości i ponumeruj). Teraz pytanie brzmi „ile widzianych rang jest mniejszych od r”, czyli suma prefiksu w tablicy liczników.
+- "Tablica liczników ze zmianami i sumami prefiksów to drzewo Fenwicka: zapytaj o prefiks r - 1, potem dodaj 1 na pozycji r. Inne poprawne podejście to sortowanie przez scalanie, które liczy przeskoczone elementy."
+pattern: kompresja wartości i drzewo Fenwicka liczące wystąpienia (albo merge sort)
+complexity:
+  czas: O(n log n)
+  pamięć: O(n)

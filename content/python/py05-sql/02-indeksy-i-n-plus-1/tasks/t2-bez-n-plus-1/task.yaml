@@ -1,0 +1,15 @@
+id: py05-sql.l02.t2-bez-n-plus-1
+title: Usuń problem N+1
+difficulty: easy
+entrypoints:
+- autorzy_z_ksiazkami
+limits:
+  time_s: 30
+hints:
+- "Zapytanie wewnątrz pętli po wynikach innego zapytania to sygnał N+1. Jak pobrać książki wszystkich autorów jednym zapytaniem?"
+- "Wariant 1: `LEFT JOIN` autorów z książkami i `ORDER BY` po wszystkich kluczach sortowania naraz; potem w Pythonie zaczynaj nowy słownik, gdy zmienia się id autora. Wariant 2: dwa zapytania i słownik `autor_id -> lista książek`."
+- "LEFT JOIN zachowa autora bez książek, ale da wiersz z `None` w kolumnach książki: nie dopisuj go do listy. Sortowanie: `ORDER BY a.imie, a.id, k.rok, k.id`."
+pattern: problem N+1 (JOIN jak select_related albo IN/dwa zapytania jak prefetch_related)
+complexity:
+  czas: 1-2 zapytania + O(n) w Pythonie
+  pamięć: O(n)

@@ -1,0 +1,21 @@
+id: sd02-cache-cdn
+title: "Cache i CDN"
+track: system-design
+order: 2
+description: "Po co cache i gdzie go stawiać, cache-aside i write-through, TTL i inwalidacja, eviction LRU/LFU, thundering herd, CDN i nagłówki Cache-Control."
+prerequisites: [sd01-podstawy-skalowania]
+estimated_hours: 3
+interview_tags: [system-design, backend]
+resources:
+  - title: "AWS Builders' Library: Caching challenges and strategies"
+    url: "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"
+    kind: article
+    note: "Praktyka z Amazona: kiedy cache pomaga, a kiedy staje się źródłem awarii."
+  - title: "Redis: Key eviction"
+    url: "https://redis.io/docs/latest/develop/reference/eviction/"
+    kind: docs
+    note: "Polityki usuwania kluczy i przybliżony LRU/LFU."
+  - title: "MDN: HTTP caching"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    kind: docs
+    note: "Jak działa cache w HTTP: świeżość, walidacja, cache prywatny i współdzielony."

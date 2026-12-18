@@ -1,0 +1,24 @@
+id: i02-pytania-behawioralne
+title: "Pytania behawioralne i metoda STAR"
+track: interview
+order: 2
+description: "Po co firmy pytają o przeszłe sytuacje, jak budować odpowiedź metodą STAR, jak przygotować bank 6–8 historii z własnych projektów, typowe pytania, pytania dodatkowe, „Opowiedz o sobie” i pytania do rekrutera."
+estimated_hours: 2
+interview_tags: [behavioral]
+resources:
+  - title: "Tech Interview Handbook: Behavioral interviews"
+    url: "https://www.techinterviewhandbook.org/behavioral-interview/"
+    kind: article
+    note: "Jak przygotować historie w formacie STAR i dlaczego nie warto uczyć się odpowiedzi na pamięć."
+  - title: "Tech Interview Handbook: Behavioral interview questions"
+    url: "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+    kind: article
+    note: "Lista typowych pytań behawioralnych. Sprawdź, które z nich pokrywa Twój bank historii."
+  - title: "Amazon Leadership Principles"
+    url: "https://aboutamazon.com/about-us/leadership-principles"
+    kind: article
+    note: "16 zasad, według których Amazon opisuje oczekiwane zachowania. Według przewodnika Amazona pytania behawioralne są do nich dopasowane."
+  - title: "About Amazon: Your complete guide to the Amazon interview process"
+    url: "https://aboutamazon.com/news/workplace/amazon-interview-guide"
+    kind: article
+    note: "Oficjalny przewodnik (2025): etapy procesu, metoda STAR, odpowiedzi w pierwszej osobie i z mierzalnym wynikiem."

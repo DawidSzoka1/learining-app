@@ -1,0 +1,18 @@
+id: a14-grafy-wazone-union-find.l01.t6-kabel-miedzy-budynkami
+title: Kabel między budynkami
+difficulty: medium
+entrypoints:
+- min_dlugosc_kabla
+limits:
+  time_s: 20
+hints:
+- Szukasz minimalnego drzewa rozpinającego w grafie pełnym, w którym wagą krawędzi jest odległość miejska.
+  Krawędzi jest około n² / 2, więc warto się zastanowić, czy trzeba je wszystkie zapisywać i sortować.
+- Algorytm Prima rośnie od jednego punktu. Dla każdego punktu spoza drzewa pamiętaj jedną liczbę, czyli odległość
+  do najbliższego punktu, który już jest w drzewie.
+- W każdym z n kroków znajdź pętlą punkt spoza drzewa o najmniejszej zapamiętanej odległości, dodaj tę odległość
+  do wyniku, a potem popraw zapamiętane odległości pozostałych punktów względem nowo dołączonego. To O(n) na krok.
+pattern: algorytm Prima dla grafu pełnego (tablica najbliższych odległości zamiast kopca)
+complexity:
+  czas: O(n²)
+  pamięć: O(n)

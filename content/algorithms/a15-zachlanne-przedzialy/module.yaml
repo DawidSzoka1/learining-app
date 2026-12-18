@@ -1,0 +1,59 @@
+id: a15-zachlanne-przedzialy
+title: "Algorytmy zachłanne i przedziały"
+track: algorithms
+order: 15
+description: "Kiedy wolno ufać wyborowi „najlepsze teraz”: dowód przez zamianę, wybór aktywności, scalanie przedziałów, liczba sal spotkań (kopiec i zamiatanie), jump game i trasa ze stacjami ładowania."
+prerequisites: [a13-programowanie-dynamiczne, a10-heap]
+estimated_hours: 5
+interview_tags: [coding]
+resources:
+  - title: "Jeff Erickson, Algorithms, rozdz. 4 „Greedy Algorithms” (darmowy PDF)"
+    url: "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+    kind: book
+    note: "Wybór aktywności i dowody przez zamianę krok po kroku, z przykładami, gdzie zachłanność zawodzi."
+  - title: "NeetCode Roadmap: działy Greedy i Intervals"
+    url: "https://neetcode.io/roadmap"
+    kind: practice
+    note: "Lista zadań z LeetCode pogrupowana według wzorców."
+  - title: "Dokumentacja Pythona: heapq"
+    url: "https://docs.python.org/3/library/heapq.html"
+    kind: docs
+    note: "Kopiec końców spotkań w zadaniu o salach."
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Merge Intervals
+  url: https://leetcode.com/problems/merge-intervals/
+  site: LeetCode
+  difficulty: medium
+- title: Insert Interval
+  url: https://leetcode.com/problems/insert-interval/
+  site: LeetCode
+  difficulty: medium
+- title: Non-overlapping Intervals
+  url: https://leetcode.com/problems/non-overlapping-intervals/
+  site: LeetCode
+  difficulty: medium
+- title: Minimum Number of Arrows to Burst Balloons
+  url: https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/
+  site: LeetCode
+  difficulty: medium
+- title: Car Pooling
+  url: https://leetcode.com/problems/car-pooling/
+  site: LeetCode
+  difficulty: medium
+- title: Jump Game
+  url: https://leetcode.com/problems/jump-game/
+  site: LeetCode
+  difficulty: medium
+- title: Jump Game II
+  url: https://leetcode.com/problems/jump-game-ii/
+  site: LeetCode
+  difficulty: medium
+- title: Gas Station
+  url: https://leetcode.com/problems/gas-station/
+  site: LeetCode
+  difficulty: medium
+- title: Partition Labels
+  url: https://leetcode.com/problems/partition-labels/
+  site: LeetCode
+  difficulty: medium

@@ -1,0 +1,15 @@
+id: py04-wspolbieznosc.l01.t1-pobierz-wszystkie
+title: Pobieranie w puli wątków z limitem
+difficulty: easy
+entrypoints:
+- pobierz_wszystkie
+limits:
+  time_s: 20
+hints:
+- "Pula wątków o rozmiarze `max_rownolegle` sama pilnuje limitu: więcej wywołań naraz po prostu nie ma kto wykonać."
+- "Najpierw zgłoś wszystkie zadania przez `submit` i zapamiętaj pary (adres, Future). Dopiero potem odbieraj wyniki. Odbieranie wyniku zaraz po każdym `submit` zamieni program w sekwencyjny."
+- "`future.result()` rzuca wyjątek, który rzuciła funkcja w wątku. Złap go `except Exception as e` i zapisz `e` w słowniku błędów. Przechodząc po parach w kolejności `adresy`, dostaniesz właściwą kolejność kluczy."
+pattern: ThreadPoolExecutor (submit + Future.result) z limitem równoległości
+complexity:
+  czas: ok. ceil(n / max_rownolegle) razy czas jednego pobrania
+  pamięć: O(n)

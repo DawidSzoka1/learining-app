@@ -1,0 +1,15 @@
+id: sd05-rozmowa-system-design.l03.t1-kubelek-zetonow
+title: "Rate limiter: kubełek żetonów"
+difficulty: medium
+entrypoints:
+- Limiter
+limits:
+  time_s: 15
+hints:
+- Nie musisz dosypywać żetonów w tle. Wystarczy przy każdym zapytaniu policzyć, ile ich przybyło od poprzedniego zapytania tego klienta.
+- "Dla każdego klienta pamiętaj w słowniku dwie liczby: ile ma żetonów i kiedy ostatnio to liczyłeś. Nowy klient zaczyna z pełnym kubełkiem."
+- 'Najpierw `zetony = min(pojemnosc, zetony + (teraz - ostatnio) * tempo)`, potem sprawdź `zetony >= 1`. Czas ostatniej aktualizacji zapisuj także wtedy, gdy odmawiasz.'
+pattern: token bucket z leniwym uzupełnianiem (stan = liczba żetonów i czas ostatniej aktualizacji)
+complexity:
+  czas: "O(1) na zapytanie"
+  pamięć: "O(liczba klientów)"

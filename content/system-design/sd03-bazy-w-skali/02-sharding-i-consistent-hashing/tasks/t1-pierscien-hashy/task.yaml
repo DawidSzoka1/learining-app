@@ -1,0 +1,15 @@
+id: sd03-bazy-w-skali.l02.t1-pierscien-hashy
+title: Pierścień consistent hashing
+difficulty: medium
+entrypoints:
+- Pierscien
+limits:
+  time_s: 20
+hints:
+- Trzymaj wszystkie punkty pierścienia w jednej strukturze uporządkowanej według pozycji.
+- Punkt to para (pozycja, nazwa węzła). Posortowana lista takich par pozwala szukać binarnie, a sortowanie par rozstrzyga remisy alfabetycznie.
+- '`bisect.bisect_left(punkty, (pozycja(klucz), ""))` daje indeks pierwszego punktu o pozycji nie mniejszej; jeśli indeks równa się długości listy, weź indeks 0.'
+pattern: posortowana lista punktów + wyszukiwanie binarne z zawinięciem
+complexity:
+  czas: "wezel_dla O(log p); dodaj O(p log p); usun O(p)"
+  pamięć: "O(p), p = liczba punktów na pierścieniu"

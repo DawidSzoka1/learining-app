@@ -1,0 +1,25 @@
+id: sd03-bazy-w-skali
+title: "Bazy danych w skali"
+track: system-design
+order: 3
+description: "Indeksy, replikacja leader-follower i jej opóźnienie, sharding i consistent hashing, SQL a NoSQL, twierdzenie CAP i PACELC sformułowane precyzyjnie."
+prerequisites: [sd02-cache-cdn]
+estimated_hours: 5
+interview_tags: [system-design, backend, databases]
+resources:
+  - title: "PostgreSQL: Indexes (rozdział dokumentacji)"
+    url: "https://www.postgresql.org/docs/current/indexes.html"
+    kind: docs
+    note: "Typy indeksów, indeksy wielokolumnowe, kiedy planer ich używa."
+  - title: "Martin Kleppmann: Please stop calling databases CP or AP"
+    url: "https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html"
+    kind: article
+    note: "Precyzyjne definicje z twierdzenia CAP i wyjaśnienie, dlaczego etykiety CP/AP wprowadzają w błąd."
+  - title: "Dynamo: Amazon's Highly Available Key-value Store (artykuł, PDF)"
+    url: "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    kind: article
+    note: "Źródłowy opis consistent hashing z wirtualnymi węzłami i kworum N, R, W. Przeczytaj sekcje 4.2 i 4.5."
+  - title: "Use The Index, Luke"
+    url: "https://use-the-index-luke.com/"
+    kind: book
+    note: "Darmowa książka online o indeksach SQL dla programistów."

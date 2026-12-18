@@ -1,0 +1,18 @@
+id: py05-sql.l01.t1-raporty
+title: Raporty sprzedaży w SQL
+difficulty: medium
+entrypoints:
+- przychod_wg_kategorii
+- klienci_bez_zamowien
+- srednia_wartosc_zamowienia
+- najlepszy_w_miescie
+limits:
+  time_s: 20
+hints:
+- "Zacznij od zapytania, które dla każdego zamówienia liczy jego wartość. Przyda się w dwóch funkcjach jako podzapytanie w FROM. Pamiętaj o zamówieniach bez pozycji: jaki JOIN je zachowa i co wtedy zwróci SUM?"
+- "Klienci bez zamówień to anti-join: `LEFT JOIN ... WHERE z.id IS NULL` albo `WHERE NOT EXISTS (...)`. W średniej użyj `COALESCE(SUM(...), 0)`, bo AVG pomija NULL i zawyżyłby wynik."
+- "Najlepszy w mieście to „top 1 w grupie”: w podzapytaniu pogrupuj po kliencie i policz `ROW_NUMBER() OVER (PARTITION BY miasto ORDER BY wydatki DESC, id ASC)`, a na zewnątrz zostaw `nr = 1`. Klientów bez miasta i z zerowymi wydatkami odrzuć przed numeracją."
+pattern: LEFT JOIN + COALESCE, anti-join, funkcja okna (top 1 w grupie), parametry zapytania
+complexity:
+  czas: zależny od planu zapytania (przy indeksach ok. O(n log n))
+  pamięć: O(rozmiar wyniku)

@@ -1,0 +1,18 @@
+id: a13-programowanie-dynamiczne.l01.t4-wspolny-podciag
+title: Wspólna część dwóch wersji
+difficulty: medium
+entrypoints:
+- dlugosc_wspolnej
+limits:
+  time_s: 15
+hints:
+- Stanem są dwa prefiksy. Porównaj ostatnie elementy `a[:i]` i `b[:j]`. Co wolno zrobić, gdy są równe,
+  a co, gdy są różne?
+- Niech `dp[i][j]` to wynik dla `a[:i]` i `b[:j]`. Równe końcówki dają `dp[i-1][j-1] + 1`. Różne dają
+  `max(dp[i-1][j], dp[i][j-1])`. Wiersz zerowy i kolumna zerowa to same zera.
+- Wypełniaj tabelę wiersz po wierszu, od lewej do prawej. Każde pole zależy tylko od pola nad nim, po lewej
+  i po skosie, więc wystarczą dwa wiersze.
+pattern: DP 2D na dwóch prefiksach (LCS)
+complexity:
+  czas: O(n · m)
+  pamięć: O(min(n, m)) z dwoma wierszami, O(n · m) z pełną tabelą

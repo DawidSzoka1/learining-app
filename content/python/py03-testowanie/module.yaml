@@ -1,0 +1,25 @@
+id: py03-testowanie
+title: "Testowanie w pytest"
+track: python
+order: 3
+description: "Jak pisać testy, które łapią błędy i nie przeszkadzają w zmianach: asercje, fixtures, parametrize, dublery testowe (mock, fake), monkeypatch, dobór przypadków brzegowych i TDD w zarysie."
+prerequisites: [py02-oop-typy]
+estimated_hours: 5
+interview_tags: [python, testing, backend]
+resources:
+  - title: "Dokumentacja pytest: Get Started i How-to guides"
+    url: "https://docs.pytest.org/en/stable/"
+    kind: docs
+    note: "Oficjalna dokumentacja. Najpierw „Get Started”, potem przewodniki o fixtures, parametrize i monkeypatch."
+  - title: "Dokumentacja Pythona: unittest.mock"
+    url: "https://docs.python.org/3/library/unittest.mock.html"
+    kind: docs
+    note: "Mock, patch i sekcja „Where to patch”, o którą potykają się wszyscy."
+  - title: "Martin Fowler: Mocks Aren't Stubs"
+    url: "https://martinfowler.com/articles/mocksArentStubs.html"
+    kind: article
+    note: "Klasyczny tekst o rodzajach dublerów testowych i dwóch stylach testowania."
+  - title: "Software Engineering at Google, rozdz. 12 „Unit Testing” (darmowo online)"
+    url: "https://abseil.io/resources/swe-book/html/ch12.html"
+    kind: book
+    note: "Jak o testach myśli Big Tech: testuj zachowanie przez publiczne API, unikaj kruchych testów."

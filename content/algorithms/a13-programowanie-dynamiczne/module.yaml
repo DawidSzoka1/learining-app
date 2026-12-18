@@ -1,0 +1,59 @@
+id: a13-programowanie-dynamiczne
+title: "Programowanie dynamiczne"
+track: algorithms
+order: 13
+description: "Rekurencja z zapamiętywaniem wyników: memoizacja i tabulacja, DP w jednym wymiarze (schody, rabuś, monety), DP na dwóch napisach (LCS, odległość edycyjna), plecak 0-1 i zwijanie tabeli do jednego wiersza."
+prerequisites: [a12-backtracking]
+estimated_hours: 6
+interview_tags: [coding]
+resources:
+  - title: "MIT 6.006 (wiosna 2020), wykłady 15-18: Dynamic Programming"
+    url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    kind: course
+    note: "Cztery wykłady Erika Demaine'a o DP z nagraniami i notatkami. Dobre po tej lekcji, gdy chcesz zobaczyć więcej przykładów."
+  - title: "Jeff Erickson, Algorithms, rozdz. 3 „Dynamic Programming” (darmowy PDF)"
+    url: "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+    kind: book
+    note: "Bardzo dobre wyjaśnienie, jak dojść od rekurencji do tabeli."
+  - title: "NeetCode Roadmap: działy 1-D DP i 2-D DP"
+    url: "https://neetcode.io/roadmap"
+    kind: practice
+    note: "Lista zadań z LeetCode pogrupowana według wzorców."
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Climbing Stairs
+  url: https://leetcode.com/problems/climbing-stairs/
+  site: LeetCode
+  difficulty: easy
+- title: House Robber
+  url: https://leetcode.com/problems/house-robber/
+  site: LeetCode
+  difficulty: medium
+- title: Coin Change
+  url: https://leetcode.com/problems/coin-change/
+  site: LeetCode
+  difficulty: medium
+- title: Longest Increasing Subsequence
+  url: https://leetcode.com/problems/longest-increasing-subsequence/
+  site: LeetCode
+  difficulty: medium
+- title: Longest Common Subsequence
+  url: https://leetcode.com/problems/longest-common-subsequence/
+  site: LeetCode
+  difficulty: medium
+- title: Edit Distance
+  url: https://leetcode.com/problems/edit-distance/
+  site: LeetCode
+  difficulty: medium
+- title: Partition Equal Subset Sum
+  url: https://leetcode.com/problems/partition-equal-subset-sum/
+  site: LeetCode
+  difficulty: medium
+- title: Unique Paths
+  url: https://leetcode.com/problems/unique-paths/
+  site: LeetCode
+  difficulty: medium
+- title: Word Break
+  url: https://leetcode.com/problems/word-break/
+  site: LeetCode
+  difficulty: medium

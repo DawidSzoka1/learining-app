@@ -1,0 +1,25 @@
+id: sd04-kolejki-async
+title: "Kolejki i przetwarzanie asynchroniczne"
+track: system-design
+order: 4
+description: "Po co kolejki, kolejka a log, gwarancje dostarczenia, at-least-once i idempotencja, ponowienia z backoffem, dead letter queue i backpressure."
+prerequisites: [sd03-bazy-w-skali]
+estimated_hours: 3
+interview_tags: [system-design, backend, sre]
+resources:
+  - title: "Apache Kafka: Design (dokumentacja)"
+    url: "https://kafka.apache.org/44/design/design/"
+    kind: docs
+    note: "Sekcje o konsumentach (pull), semantyce dostarczania i retencji logu."
+  - title: "AWS Builders' Library: Avoiding insurmountable queue backlogs"
+    url: "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/"
+    kind: article
+    note: "Co się dzieje, gdy kolejka rośnie szybciej, niż jest opróżniana, i jak się przed tym bronić."
+  - title: "AWS Builders' Library: Making retries safe with idempotent APIs"
+    url: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+    kind: article
+    note: "Jak Amazon projektuje API, w którym ponowienie zapytania jest bezpieczne."
+  - title: "Stripe: Designing robust and predictable APIs with idempotency"
+    url: "https://stripe.com/blog/idempotency"
+    kind: article
+    note: "Klucze idempotencji i ponowienia z backoffem na przykładzie płatności."

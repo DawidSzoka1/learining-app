@@ -1,0 +1,15 @@
+id: a16-trie-zaawansowane.l01.t3-wzorce-z-kropka
+title: Wyszukiwanie z kropką
+difficulty: medium
+entrypoints:
+- SlownikWzorcow
+limits:
+  time_s: 10
+hints:
+- Trzymaj słowa w drzewie prefiksowym. Wzorzec bez kropek to zwykłe zejście po literach.
+- Kropka oznacza, że na tym poziomie trzeba spróbować każdego dziecka bieżącego węzła. To backtracking po drzewie, a nie po wszystkich słowach.
+- "Możesz zamiast rekurencji trzymać listę węzłów pasujących do dotychczasowej części wzorca i przechodzić poziom po poziomie. Na końcu sprawdź, czy któryś węzeł kończy słowo."
+pattern: trie z rozgałęzianiem na symbolu wieloznacznym (wildcard search)
+complexity:
+  czas: O(L) bez kropek, w najgorszym razie liczba węzłów trie
+  pamięć: O(suma długości słów)

@@ -1,0 +1,15 @@
+id: py01-model-danych.l02.t1-okno-przesuwne
+title: Okno przesuwne jako generator
+difficulty: easy
+entrypoints:
+- okna
+limits:
+  time_s: 10
+hints:
+- Źródło możesz przejść tylko raz i tylko do przodu. Ile ostatnich elementów musisz pamiętać, żeby oddać kolejne okno?
+- Trzymaj bufor ostatnich n elementów. Po każdym nowym elemencie, jeśli bufor jest pełny, oddaj jego kopię jako krotkę (`yield tuple(bufor)`).
+- '`collections.deque(maxlen=n)` sam wyrzuca najstarszy element przy `append`. Sprawdzenie `n < 1` umieść przed pętlą.'
+pattern: generator z buforem o stałym rozmiarze (deque z maxlen)
+complexity:
+  czas: O(n) na jedno okno
+  pamięć: O(n)

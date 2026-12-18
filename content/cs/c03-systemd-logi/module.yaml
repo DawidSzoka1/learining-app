@@ -1,0 +1,25 @@
+id: c03-systemd-logi
+title: "systemd i logi"
+track: cs
+order: 3
+prerequisites: [c01-linux-procesy]
+description: "Jak Linux uruchamia i pilnuje usług: pliki unitów, systemctl, cele (targets), polityka restartu, journalctl, timery zamiast crona i cgroups w zarysie."
+estimated_hours: 2.5
+interview_tags: [sre, linux, devops]
+resources:
+  - title: "iximiuz Labs: Ubuntu playground (prawdziwa maszyna wirtualna z systemd w przeglądarce)"
+    url: "https://labs.iximiuz.com/playgrounds/ubuntu"
+    kind: practice
+    note: "Darmowy terminal Ubuntu z rootem i systemd. Wymaga założenia darmowego konta; plan darmowy to 1 godzina działania dziennie i jeden playground naraz, sesja znika po zakończeniu (sprawdzone 2026-12-18)."
+  - title: "Killercoda: Ubuntu playground (terminal w przeglądarce)"
+    url: "https://killercoda.com/playgrounds/scenario/ubuntu"
+    kind: practice
+    note: "Darmowy terminal Ubuntu w przeglądarce. W planie darmowym sesja trwa do 1 godziny, potem można uruchomić nową od zera (sprawdzone 2026-12-18)."
+  - title: "Dokumentacja systemd: systemd.service"
+    url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    kind: docs
+  - title: "Dokumentacja systemd: journalctl"
+    url: "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+    kind: docs
+external:
+  - {title: "SadServers: scenariusze z usługami systemd i logami (poziom Easy i Medium)", url: "https://sadservers.com/scenarios", site: "SadServers", difficulty: easy, note: "Szukaj scenariuszy, w których usługa nie wstaje; diagnozuj przez systemctl status i journalctl."}

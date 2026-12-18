@@ -1,0 +1,15 @@
+id: py03-testowanie.l01.t1-zabij-mutanty
+title: Testy, które łapią błędy
+difficulty: medium
+entrypoints:
+- sprawdz
+limits:
+  time_s: 10
+hints:
+- Przejdź specyfikację zdanie po zdaniu. Dla każdego zdania zapytaj, jak wyglądałaby funkcja, która go NIE spełnia, i jakie dane by ją zdemaskowały.
+- 'Dane „ładne” ukrywają błędy: lista już posortowana nie wykryje braku sortowania, a para o całkowitej średniej nie wykryje dzielenia całkowitego. Dodaj też powtórzenia, liczby ujemne, listę jednoelementową i pustą.'
+- 'Niezmienność argumentu sprawdzisz tak: zapamiętaj listę w zmiennej, wywołaj funkcję, porównaj zmienną z oczekiwaną zawartością. Pustą listę: `with pytest.raises(ValueError): mediana([])`.'
+pattern: dobór przypadków brzegowych (testowanie mutacyjne w miniaturze)
+complexity:
+  czas: O(1)
+  pamięć: O(1)

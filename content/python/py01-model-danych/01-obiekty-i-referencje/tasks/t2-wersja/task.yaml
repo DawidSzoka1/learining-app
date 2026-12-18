@@ -1,0 +1,15 @@
+id: py01-model-danych.l01.t2-wersja
+title: Wersja jako klucz słownika
+difficulty: medium
+entrypoints:
+- Wersja
+limits:
+  time_s: 10
+hints:
+- Jaki wbudowany typ już umie porównywać trzy liczby po kolei, jest niemutowalny i hashowalny? Trzymaj w nim dane i deleguj do niego.
+- '`__eq__` i `__lt__` powinny zwracać `NotImplemented` dla obcego typu. `functools.total_ordering` dorobi `<=`, `>`, `>=` z tych dwóch metod. Hash policz z tej samej krotki, którą porównujesz.'
+- 'Niemutowalność: udostępnij pola przez `@property` bez settera (przypisanie rzuci `AttributeError`). Alternatywa to `@dataclass(frozen=True, order=True)`, wtedy dopisujesz tylko `z_napisu`, `__repr__` i `__str__`.'
+pattern: obiekt-wartość (value object) z __eq__, __hash__ i porządkiem delegowanym do krotki
+complexity:
+  czas: O(1) na operację
+  pamięć: O(1)

@@ -1,0 +1,59 @@
+id: a14-grafy-wazone-union-find
+title: "Grafy z wagami i union-find"
+track: algorithms
+order: 14
+description: "Najkrótsze drogi w grafie z wagami (Dijkstra na kopcu, Bellman-Ford w zarysie), zbiory rozłączne (union-find) z kompresją ścieżek i łączeniem według rangi oraz minimalne drzewo rozpinające algorytmami Kruskala i Prima."
+prerequisites: [a11-grafy, a13-programowanie-dynamiczne]
+estimated_hours: 6
+interview_tags: [coding]
+resources:
+  - title: "Algorithms, 4th Edition (Sedgewick, Wayne): 1.5 Case Study: Union-Find"
+    url: "https://algs4.cs.princeton.edu/15uf/"
+    kind: book
+    note: "Darmowa strona książki: kolejne wersje union-find od najprostszej do ważonej z kompresją ścieżek."
+  - title: "Algorithms, 4th Edition: 4.4 Shortest Paths"
+    url: "https://algs4.cs.princeton.edu/44sp/"
+    kind: book
+    note: "Dijkstra i Bellman-Ford z dowodami poprawności i rysunkami."
+  - title: "Algorithms, 4th Edition: 4.3 Minimum Spanning Trees"
+    url: "https://algs4.cs.princeton.edu/43mst/"
+    kind: book
+    note: "Własność przekroju oraz algorytmy Prima i Kruskala."
+  - title: "NeetCode Roadmap: dział Advanced Graphs"
+    url: "https://neetcode.io/roadmap"
+    kind: practice
+    note: "Lista zadań z LeetCode pogrupowana według wzorców."
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Network Delay Time
+  url: https://leetcode.com/problems/network-delay-time/
+  site: LeetCode
+  difficulty: medium
+- title: Cheapest Flights Within K Stops
+  url: https://leetcode.com/problems/cheapest-flights-within-k-stops/
+  site: LeetCode
+  difficulty: medium
+- title: Path With Minimum Effort
+  url: https://leetcode.com/problems/path-with-minimum-effort/
+  site: LeetCode
+  difficulty: medium
+- title: Min Cost to Connect All Points
+  url: https://leetcode.com/problems/min-cost-to-connect-all-points/
+  site: LeetCode
+  difficulty: medium
+- title: Redundant Connection
+  url: https://leetcode.com/problems/redundant-connection/
+  site: LeetCode
+  difficulty: medium
+- title: Number of Provinces
+  url: https://leetcode.com/problems/number-of-provinces/
+  site: LeetCode
+  difficulty: medium
+- title: Accounts Merge
+  url: https://leetcode.com/problems/accounts-merge/
+  site: LeetCode
+  difficulty: medium
+- title: Swim in Rising Water
+  url: https://leetcode.com/problems/swim-in-rising-water/
+  site: LeetCode
+  difficulty: hard

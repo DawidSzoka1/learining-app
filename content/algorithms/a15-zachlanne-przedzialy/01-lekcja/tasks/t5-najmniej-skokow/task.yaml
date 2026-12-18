@@ -1,0 +1,15 @@
+id: a15-zachlanne-przedzialy.l01.t5-najmniej-skokow
+title: Najmniej skoków
+difficulty: medium
+entrypoints:
+- najmniej_skokow
+limits:
+  time_s: 10
+hints:
+- Pomyśl o BFS. Które pola osiągniesz w 0 skokach, które w 1, a które w 2? Zauważ, że każda taka grupa to spójny odcinek listy.
+- Odcinek pól osiągalnych w k + 1 skokach kończy się na największym i + skoki[i] po polach z odcinka dla k skoków.
+- "Trzymaj trzy liczby: liczbę skoków, koniec bieżącego odcinka i najdalsze pole osiągalne jednym skokiem więcej. Gdy i dojdzie do końca odcinka, zwiększ licznik i przesuń koniec. Nie licz skoku z ostatniego pola."
+pattern: zachłanny BFS po odcinkach (jump game II)
+complexity:
+  czas: O(n)
+  pamięć: O(1)
