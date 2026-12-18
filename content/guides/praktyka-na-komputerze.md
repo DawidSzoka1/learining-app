@@ -7,16 +7,18 @@ Zadania z kodem i projekty robisz na komputerze, w swoim edytorze. Narzędzie `l
 Potrzebujesz Pythona 3.11 lub nowszego i Gita.
 
 ```bash
-git clone <adres-twojego-repo> ~/learn-platform
-cd ~/learn-platform
+git clone https://github.com/DawidSzoka1/learining-app.git ~/learining-app
+cd ~/learining-app
 python3 -m pip install --user pipx && python3 -m pipx ensurepath
 pipx install ./cli
 ```
 
+Po instalacji otwórz nowe okno terminala. Jeśli `learn` dalej nie jest znajdowane, uruchom `pipx ensurepath` i otwórz terminal ponownie. Na Ubuntu/Debianie `pipx` zainstalujesz też przez `sudo apt install pipx`.
+
 Jeśli uruchamiasz `learn` spoza folderu repo, ustaw raz w `~/.bashrc`:
 
 ```bash
-export LEARN_REPO=~/learn-platform
+export LEARN_REPO=~/learining-app
 ```
 
 Po `git pull` (nowe zadania) nic nie trzeba reinstalować, bo treść jest czytana z repo. Gdy zmieni się kod w `cli/`, wykonaj `pipx install --force ./cli`.

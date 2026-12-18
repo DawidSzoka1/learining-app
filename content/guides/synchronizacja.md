@@ -12,6 +12,17 @@ Token z samym uprawnieniem `gist` nie daje dostępu do Twoich repozytoriów.
 
 ## Krok 2: komputer
 
+Najpierw zainstaluj narzędzie `learn` (raz). Opis jest w poradniku „Praktyka na komputerze”, w skrócie:
+
+```bash
+git clone https://github.com/DawidSzoka1/learining-app.git ~/learining-app
+cd ~/learining-app
+python3 -m pip install --user pipx && python3 -m pipx ensurepath
+pipx install ./cli
+```
+
+Otwórz nowe okno terminala i uruchom:
+
 ```bash
 learn sync setup
 ```
