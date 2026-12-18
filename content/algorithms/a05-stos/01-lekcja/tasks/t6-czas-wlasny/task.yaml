@@ -1,0 +1,16 @@
+id: a05-stos.l01.t6-czas-wlasny
+title: Czas własny funkcji
+difficulty: medium
+entrypoints:
+- czas_wlasny
+limits:
+  time_s: 10
+hints:
+- Zakończenie zawsze dotyczy ostatnio rozpoczętego wywołania. Jaka struktura to odwzorowuje?
+- Trzymaj na stosie otwarte wywołania. Każde potrzebuje nazwy, czasu startu i czasu, który zajęły jego dzieci.
+- 'Przy `koniec`: zdejmij wierzch, dodaj do wyniku `czas - start - dzieci`, a pełny czas `czas - start` dopisz do
+  czasu dzieci nowego wierzchu (rodzica).'
+pattern: stos wywołań (call stack)
+complexity:
+  czas: O(n)
+  pamięć: O(n)

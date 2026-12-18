@@ -1,0 +1,37 @@
+id: p02-planer-wdrozen
+title: Planer wdrożeń z zależnościami
+kind: algo
+level: medium
+after_modules: [a10-heap, a11-grafy]
+estimated_hours: 4
+summary: >-
+  Planer wdrożenia mikroserwisów: kolejność zgodna z zależnościami, czas przy nieograniczonej i ograniczonej
+  liczbie workerów oraz wskazanie zapętlonych zależności, dla 100 000 usług.
+entrypoints: [kolejnosc, czas_minimalny, harmonogram, znajdz_cykl]
+limits:
+  time_s: 30
+milestones:
+  - id: kolejnosc
+    text: kolejnosc i znajdz_cykl działają na przykładach i zwracają None / cykl zgodnie z treścią.
+  - id: czasy
+    text: czas_minimalny i harmonogram dają wyniki z przykładu (prześledź harmonogram dla 2 workerów na kartce).
+    hint: Uważaj na chwile, w których kończy się kilka wdrożeń naraz.
+  - id: lancuch
+    text: Łańcuch 100 000 usług nie powoduje RecursionError.
+  - id: limity
+    text: Wszystkie funkcje mieszczą się w limitach czasu i pamięci dla n = 100 000, m = 200 000.
+hints:
+  - Zapisz usługi i zależności jako graf skierowany. Każde pytanie dotyczy tego, w jakiej kolejności da się
+    „zdejmować” usługi, których wszystkie zależności już są spełnione, i jak szybko znaleźć następną taką usługę.
+  - Licz dla każdej usługi, na ile niezakończonych usług jeszcze czeka; gdy licznik spada do zera, usługa jest
+    gotowa. Do wyboru „najmniejszego numeru” i „najbliższego końca wdrożenia” potrzebujesz struktury, która szybko
+    daje minimum. Cykl to sytuacja, w której nie da się zdjąć wszystkich usług.
+  - 'Kahn z heapq zamiast kolejki daje leksykograficznie najmniejszą kolejność; najdłuższa ścieżka w kolejności
+    topologicznej daje czas_minimalny; harmonogram to symulacja zdarzeń na dwóch kopcach (gotowe po numerze,
+    trwające po (koniec, numer)); cykl znajdziesz iteracyjnym DFS z trzema kolorami i tablicą rodziców.'
+techniques_revealed:
+  - graf jako listy sąsiedztwa + stopnie wejściowe
+  - sortowanie topologiczne (Kahn) z kopcem min
+  - najdłuższa ścieżka w DAG w kolejności topologicznej
+  - symulacja zdarzeń na dwóch kopcach
+  - iteracyjny DFS z kolorami i odtwarzanie cyklu po rodzicach

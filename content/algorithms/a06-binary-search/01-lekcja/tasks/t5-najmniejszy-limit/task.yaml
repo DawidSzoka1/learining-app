@@ -1,0 +1,17 @@
+id: a06-binary-search.l01.t5-najmniejszy-limit
+title: Limit tokenów na paczkę
+difficulty: medium
+entrypoints:
+- najmniejszy_limit
+limits:
+  time_s: 10
+hints:
+- Gdyby ktoś podał ci limit, jak sprawdzisz, czy dokumenty zmieszczą się w k paczkach?
+- 'Sprawdzenie jest zachłanne: dokładaj dokumenty do bieżącej paczki, a gdy następny się nie mieści, otwórz nową.
+  Jeśli limit L wystarcza, to L + 1 też.'
+- Szukaj binarnie po wartości limitu w zakresie od `max(tokeny)` do `sum(tokeny)`; warunkiem jest „zmieści się w
+  k paczkach”.
+pattern: binary search po odpowiedzi (wartości wyniku)
+complexity:
+  czas: O(n log S)
+  pamięć: O(1)

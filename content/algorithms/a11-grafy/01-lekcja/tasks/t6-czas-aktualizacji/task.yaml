@@ -1,0 +1,16 @@
+id: a11-grafy.l01.t6-czas-aktualizacji
+title: Rozchodzenie się aktualizacji
+difficulty: medium
+entrypoints:
+- czas_aktualizacji
+limits:
+  time_s: 10
+hints:
+- Aktualizacja rozchodzi się falą od wszystkich nowych serwerów naraz. Która metoda przejścia działa falami?
+- 'BFS z wieloma źródłami: na starcie włóż do kolejki wszystkie pola z `2`, każde z minutą 0.'
+- Zaktualizowane pole zapamiętaj od razu przy wkładaniu do kolejki. Wynik to minuta ostatnio zdjętego pola; jeśli
+  jakieś `1` zostało, zwróć -1.
+pattern: BFS z wieloma źródłami na siatce
+complexity:
+  czas: O(wiersze × kolumny)
+  pamięć: O(wiersze × kolumny)

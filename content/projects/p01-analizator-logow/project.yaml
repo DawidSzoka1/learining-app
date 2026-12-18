@@ -1,0 +1,36 @@
+id: p01-analizator-logow
+title: Analizator logów serwera
+kind: algo
+level: medium
+after_modules: [a06-binary-search, a07-sliding-window, a10-heap]
+estimated_hours: 3
+summary: >-
+  Cztery funkcje raportu z dużego logu HTTP: najczęstsze endpointy, szczyt ruchu w oknie czasu,
+  percentyle czasów odpowiedzi i liczba błędów w przedziałach. Każda musi działać w ułamku sekundy dla 200 000 wpisów.
+entrypoints: [top_endpointy, szczyt_ruchu, percentyle, bledy_w_przedzialach]
+limits:
+  time_s: 30
+milestones:
+  - id: przyklady
+    text: Wszystkie cztery funkcje dają wyniki z przykładów w treści (learn task test).
+  - id: brzegowe
+    text: Remisy, jeden wpis, wiele wpisów w tej samej sekundzie i percentyle 1 i 100 działają poprawnie.
+    hint: Policz percentyl ręcznie dla m = 1, 2, 3, 4 i p = 1, 50, 51, 100.
+  - id: czas
+    text: Każda funkcja mieści się w limicie czasu dla n = 200 000 i q = 100 000.
+  - id: pamiec
+    text: szczyt_ruchu nie kopiuje danych, a top_endpointy trzyma tylko liczniki endpointów.
+hints:
+  - Każde pytanie ma inną postać, więc każda funkcja może potrzebować innego narzędzia. Zastanów się, co w danych
+    jest już uporządkowane i czy da się to wykorzystać zamiast liczyć od nowa dla każdego okna lub zapytania.
+  - W szczycie ruchu, gdy start okna przesuwa się w prawo, koniec okna też tylko rośnie. W zapytaniach o błędy
+    czasy błędów tworzą posortowaną listę, a pytanie brzmi „ile elementów leży między od i do”.
+  - 'Dwa indeksy przesuwane tylko do przodu dają O(n) dla okna; bisect_left/bisect_right na liście czasów błędów
+    dają odpowiedź w O(log n); do top-k wystarczy słownik liczników i kopiec rozmiaru k (heapq.nsmallest
+    z kluczem (-liczba, nazwa)); percentyl liczony całkowicie: r = (p * m + 99) // 100.'
+techniques_revealed:
+  - zliczanie w słowniku (Counter)
+  - top-k przez kopiec (heapq.nsmallest z kluczem)
+  - okno przesuwne / dwa wskaźniki na posortowanych czasach
+  - grupowanie i sortowanie, percentyl metodą najbliższej rangi w arytmetyce całkowitej
+  - wyszukiwanie binarne (bisect) na posortowanej liście

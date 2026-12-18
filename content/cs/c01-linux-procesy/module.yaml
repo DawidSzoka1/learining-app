@@ -1,0 +1,16 @@
+id: c01-linux-procesy
+title: "Linux: jądro, procesy i sygnały"
+track: cs
+order: 1
+description: "Jak działa system: jądro i syscalle, procesy i wątki, fork/exec, sygnały, stany procesów, load average. Teoria na telefonie, ćwiczenia w terminalu na komputerze."
+estimated_hours: 2
+interview_tags: [sre, linux]
+resources:
+  - title: "The Linux Command Line (William Shotts), darmowy PDF"
+    url: "https://linuxcommand.org/tlcl.php"
+    kind: book
+  - title: "OverTheWire: Bandit (gra w terminalu)"
+    url: "https://overthewire.org/wargames/bandit/"
+    kind: practice
+external:
+  - {title: "SadServers: scenariusze z poziomu Easy (procesy, logi, porty)", url: "https://sadservers.com/scenarios", site: "SadServers", difficulty: easy, note: "Darmowe scenariusze naprawy serwera w przeglądarce; zacznij od poziomu Easy."}

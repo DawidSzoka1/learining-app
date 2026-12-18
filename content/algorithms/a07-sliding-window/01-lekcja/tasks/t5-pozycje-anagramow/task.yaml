@@ -1,0 +1,16 @@
+id: a07-sliding-window.l01.t5-pozycje-anagramow
+title: Przestawione słowo w tekście
+difficulty: medium
+entrypoints:
+- pozycje_anagramow
+limits:
+  time_s: 10
+hints:
+- Fragment jest anagramem wzoru, gdy ma te same liczności liter. Jak policzyć liczności następnego fragmentu bez
+  liczenia od zera?
+- 'Stałe okno o długości wzoru: litera, która wchodzi, dostaje +1, a litera, która wypada, -1.'
+- Trzymaj dwa słowniki liczności (wzoru i okna). Usuwaj klucze z licznikiem 0, wtedy możesz porównać je przez `==`.
+pattern: stałe okno z licznikiem znaków
+complexity:
+  czas: O(n · A), dla stałego alfabetu O(n)
+  pamięć: O(A)

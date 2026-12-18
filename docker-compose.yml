@@ -1,0 +1,100 @@
+name: learn-platform
+
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  environment:
+    POSTGRES_HOST: postgres
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  networks: [backend]
+  restart: unless-stopped
+
+services:
+  caddy:
+    build:
+      context: .
+      dockerfile: deploy/caddy/Dockerfile
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:80"   # tylko localhost; telefon przez `tailscale serve`
+    depends_on: [api]
+    networks: [backend]
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    command: sh -c "python manage.py migrate --noinput && uvicorn config.asgi:application --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    <<: *backend
+    command: celery -A config worker --loglevel=info --concurrency=2
+
+  beat:
+    <<: *backend
+    command: celery -A config beat --loglevel=info
+
+  postgres:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [backend]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [backend]
+    restart: unless-stopped
+
+  # --- profil llm (etap 3): `make llm` ---
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [llm]
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "10m"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes: [ollama:/root/.ollama]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    networks: [backend]
+    restart: unless-stopped
+
+  # --- profil obs: `make obs` ---
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: [obs]
+    volumes: [./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    networks: [backend]
+  grafana:
+    image: grafana/grafana:latest
+    profiles: [obs]
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [backend]
+
+volumes:
+  pgdata:
+  ollama:
+
+networks:
+  backend:

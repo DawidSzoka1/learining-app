@@ -1,0 +1,29 @@
+id: a04-two-pointers
+title: "Dwa wskaźniki (two pointers)"
+track: algorithms
+order: 4
+prerequisites: [a03-stringi]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Valid Palindrome
+  url: https://leetcode.com/problems/valid-palindrome/
+  site: LeetCode
+  difficulty: easy
+- title: Two Sum II - Input Array Is Sorted
+  url: https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
+  site: LeetCode
+  difficulty: medium
+- title: 3Sum
+  url: https://leetcode.com/problems/3sum/
+  site: LeetCode
+  difficulty: medium
+- title: Container With Most Water
+  url: https://leetcode.com/problems/container-with-most-water/
+  site: LeetCode
+  difficulty: medium
+- title: Trapping Rain Water
+  url: https://leetcode.com/problems/trapping-rain-water/
+  site: LeetCode
+  difficulty: hard

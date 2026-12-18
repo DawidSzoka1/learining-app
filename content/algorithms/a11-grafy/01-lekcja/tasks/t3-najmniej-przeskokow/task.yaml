@@ -1,0 +1,16 @@
+id: a11-grafy.l01.t3-najmniej-przeskokow
+title: Najmniej przeskoków
+difficulty: medium
+entrypoints:
+- najmniej_przeskokow
+limits:
+  time_s: 10
+hints:
+- Szukasz najkrótszej drogi liczonej w krawędziach. Które przejście odwiedza wierzchołki w kolejności odległości?
+- BFS z `deque`. W kolejce trzymaj pary `(usługa, odległość)`.
+- Dodawaj do `odwiedzone` przy wkładaniu do kolejki. Gdy któryś sąsiad to `cel`, zwróć odległość + 1; gdy kolejka
+  się skończy, zwróć -1.
+pattern: 'BFS: najkrótsza droga w grafie bez wag'
+complexity:
+  czas: O(V + E)
+  pamięć: O(V + E)

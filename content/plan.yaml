@@ -1,0 +1,231 @@
+# Plan nauki: grudzień 2026 – czerwiec 2028 (koniec magisterki).
+# Cel: gotowość do rozmów w Big Tech (SWE backend / SRE / DevOps-Platform) i do pracy w trakcie.
+# Uzasadnienie kolejności i proporcji: docs/15-metoda-i-plan.md. Klucze `id` są stałe (postęp jest do nich
+# przypięty): nie zmieniaj ich, tylko dodawaj nowe.
+
+title: "Plan do czerwca 2028"
+end: "2028-06-30"
+
+rhythm:
+  - day: "Poniedziałek"
+    what: "**Algorytmy** (60–75 min): lekcja albo 2 zadania z modułu, na końcu 2 min opowiadania rozwiązania po angielsku."
+  - day: "Wtorek"
+    what: "**Podstawy systemów / DevOps** (60–75 min): lekcja albo kurs z katalogu (Linux, sieć, Docker…), praktyka w terminalu."
+  - day: "Środa"
+    what: "**Algorytmy** (60–75 min): kolejne zadania; zadania „do powtórki” z zakładki Praktyka mają pierwszeństwo."
+  - day: "Czwartek"
+    what: "**Python i backend** albo druga część lekcji z wtorku (60 min)."
+  - day: "Piątek"
+    what: "**Projekt** (60–90 min): projekt łączący algorytmy, projekt portfolio albo rozwój tej platformy."
+  - day: "Sobota"
+    what: "**Powtórka tygodnia** (45 min): powtórki w aplikacji + 1 zadanie na czas bez podpowiedzi (easy ≤ 25 min, medium ≤ 40 min)."
+  - day: "Niedziela"
+    what: "Wolne. Tylko powtórki na telefonie (5–10 min)."
+  - day: "Codziennie"
+    what: "**Powtórki na telefonie** 5–15 min (przerwa na uczelni, autobus). To najtańsza i najskuteczniejsza część planu."
+
+milestones:
+  - {date: "2027-03-31", text: "Moduły algorytmów A01–A06 zaliczone (36 zadań) + 10 zadań z LeetCode; umiesz policzyć złożoność każdego swojego rozwiązania"}
+  - {date: "2027-06-30", text: "Wszystkie 12 modułów (72 zadania) + 3 projekty łączące algorytmy; Docker w praktyce; CV gotowe i wysłane na praktyki/junior"}
+  - {date: "2027-09-30", text: "75 zadań z NeetCode 150; pierwszy projekt portfolio (CI/CD); wysłane aplikacje na role graduate/new grad 2028 i staże"}
+  - {date: "2027-12-31", text: "NeetCode 150 skończone; medium w ≤ 40 min; Kubernetes i chmura na poziomie podstaw; 3 rozmowy próbne"}
+  - {date: "2028-03-31", text: "System design: 8 przerobionych przykładów; bank 10 historii STAR po angielsku; 8 rozmów próbnych"}
+  - {date: "2028-06-30", text: "Obrona. Medium w ≤ 30–35 min z mówieniem na głos po angielsku; Grind 75 na czas; rozmowy z firmami w toku"}
+
+months:
+  - id: "2026-12"
+    title: "Grudzień 2026: start platformy"
+    focus: "Uruchamiasz aplikację na telefonie i CLI na komputerze, przenosisz rytm nauki do platformy."
+    goals:
+      - {id: install, text: "Aplikacja zainstalowana na telefonie, `learn` na komputerze, synchronizacja przez Gist działa"}
+      - {id: guide, text: "Przeczytany poradnik „Jak się uczyć” i zaliczona lekcja z tej ścieżki"}
+      - {id: a01, text: "A01 (złożoność, tablice): 6/6 zadań zaliczonych przez `learn task submit` (testy ukryte!)"}
+      - {id: a02, text: "A02 (hash mapy): lekcja + 3 pierwsze zadania"}
+      - {id: daily, text: "Powtórki codziennie przez ostatnie 10 dni grudnia"}
+    weeks:
+      - start: "2026-12-21"
+        label: "święta, tryb lekki"
+        items:
+          - {id: setup, text: "Instalacja aplikacji i CLI (poradniki w zakładce Więcej)"}
+          - {id: a01, text: "A01: popraw zadania 2 i 3 tak, żeby przeszły testy wydajności"}
+          - {id: guide, text: "Lekcja „Jak się uczyć”"}
+      - start: "2026-12-28"
+        items:
+          - {id: a01b, text: "A01 zadania 4–6"}
+          - {id: a02, text: "A02 lekcja + zadania 1–3"}
+          - {id: lc, text: "LeetCode: Contains Duplicate, Two Sum (po A02)"}
+
+  - id: "2027-01"
+    title: "Styczeń 2027: hash mapy, stringi, Linux"
+    light: true
+    focus: "Sesja pod koniec miesiąca: ostatni tydzień tylko powtórki i zadania na czas."
+    goals:
+      - {id: a02, text: "A02 zaliczona (6/6)"}
+      - {id: a03, text: "A03 (stringi) zaliczona (6/6)"}
+      - {id: linux, text: "Linux: procesy, pliki i uprawnienia, systemd (lekcje C01 i C02 w ścieżce „Podstawy systemów” + systemd z kursu LFS101)"}
+      - {id: lc, text: "LeetCode: 4 zadania z kategorii Arrays & Hashing (NeetCode 150)"}
+    weeks:
+      - start: "2027-01-04"
+        items:
+          - {id: a02, text: "A02 zadania 4–6"}
+          - {id: linux, text: "Linux: lekcje C01 i C02 (teoria na telefonie, ćwiczenia w terminalu), systemd i journalctl z LFS101"}
+      - start: "2027-01-11"
+        items:
+          - {id: a03, text: "A03 lekcja + zadania 1–3"}
+          - {id: lc, text: "Valid Anagram, Group Anagrams"}
+      - start: "2027-01-18"
+        items:
+          - {id: a03, text: "A03 zadania 4–6"}
+          - {id: lc, text: "Top K Frequent Elements"}
+      - start: "2027-01-25"
+        label: "sesja"
+        items:
+          - {id: rev, text: "Tylko powtórki + 1 zadanie na czas"}
+
+  - id: "2027-02"
+    title: "Luty 2027: dwa wskaźniki, stos, Bash"
+    light: true
+    focus: "Pierwsza połowa to sesja (tryb lekki), druga: nowe tematy."
+    goals:
+      - {id: a04, text: "A04 (dwa wskaźniki) zaliczona"}
+      - {id: a05, text: "A05 (stos) zaliczona"}
+      - {id: bash, text: "Bash: skrypty, `set -euo pipefail`, grep/awk/sed na logach"}
+      - {id: lc, text: "LeetCode: Valid Palindrome, Two Sum II, 3Sum, Valid Parentheses"}
+
+  - id: "2027-03"
+    title: "Marzec 2027: wyszukiwanie binarne, okno, sieci"
+    focus: "Kamień milowy: A01–A06. Sieci komputerowe od podstaw (kurs Cisco z darmową odznaką)."
+    goals:
+      - {id: a06, text: "A06 (wyszukiwanie binarne) zaliczona"}
+      - {id: a07, text: "A07 (przesuwane okno) zaliczona"}
+      - {id: net, text: "Sieci: TCP/UDP, IP i podsieci, DNS, HTTP (kurs Networking Basics)"}
+      - {id: proj1, text: "Pierwszy projekt łączący algorytmy (zakładka Praktyka)"}
+      - {id: lc, text: "LeetCode: 4 zadania z Binary Search i Sliding Window"}
+
+  - id: "2027-04"
+    title: "Kwiecień 2027: listy, drzewa, praca"
+    focus: "Start szukania pracy w trakcie studiów: CV, GitHub, pierwsze aplikacje."
+    goals:
+      - {id: a08, text: "A08 (lista jednokierunkowa) zaliczona"}
+      - {id: a09, text: "A09 (drzewa, BFS, DFS) zaliczona"}
+      - {id: cv, text: "CV po angielsku (1 strona) + uporządkowany GitHub (README w 2–3 najlepszych repo)"}
+      - {id: apply, text: "Wysłane aplikacje: praktyki/staż na lato 2027 albo junior (5–10 firm)"}
+      - {id: http, text: "HTTP, TLS, SSH, Nginx jako reverse proxy (teoria + praktyka w terminalu)"}
+
+  - id: "2027-05"
+    title: "Maj 2027: kopiec, grafy, Docker"
+    focus: "Ostatnie moduły rdzenia algorytmów i konteneryzacja."
+    goals:
+      - {id: a10, text: "A10 (kopiec) zaliczona"}
+      - {id: a11, text: "A11 (grafy) zaliczona"}
+      - {id: docker, text: "Docker i Compose: kurs DevOps with Docker (część 1–2)"}
+      - {id: proj2, text: "Drugi projekt łączący algorytmy"}
+      - {id: lc, text: "LeetCode: 4 zadania z Trees i Heap"}
+
+  - id: "2027-06"
+    title: "Czerwiec 2027: backtracking, powtórka rdzenia"
+    light: true
+    focus: "Sesja. Kamień milowy: wszystkie 12 modułów i 3 projekty."
+    goals:
+      - {id: a12, text: "A12 (backtracking) zaliczona"}
+      - {id: proj3, text: "Trzeci projekt łączący algorytmy"}
+      - {id: mix, text: "Powtórki mieszane: zadania „do powtórki” wyzerowane"}
+      - {id: docker, text: "DevOps with Docker skończony"}
+
+  - id: "2027-07"
+    title: "Lipiec 2027: NeetCode 150 i CI/CD"
+    focus: "Wakacje = najwięcej czasu. Główna lista zadań i pierwszy projekt portfolio."
+    goals:
+      - {id: nc, text: "NeetCode 150: 30 zadań (Arrays & Hashing, Two Pointers, Stack, Binary Search)"}
+      - {id: cicd, text: "Projekt portfolio 1: pipeline CI/CD dla aplikacji w Pythonie (testy, lint, obraz Dockera, wdrożenie)"}
+      - {id: gha, text: "GitHub Actions w praktyce (darmowe minuty dla publicznych repo)"}
+
+  - id: "2027-08"
+    title: "Sierpień 2027: Kubernetes i przygotowanie aplikacji"
+    focus: "Big Tech otwiera nabory na role graduate/new grad zwykle późnym latem i jesienią. Sprawdź strony karier."
+    goals:
+      - {id: nc, text: "NeetCode 150: +25 zadań (Sliding Window, Linked List, Trees)"}
+      - {id: k8s, text: "Kubernetes: kurs DevOps with Kubernetes albo LFS158 (darmowa odznaka)"}
+      - {id: cvbig, text: "CV i lista 10–15 firm (Big Tech + firmy „trampoliny”) z terminami naborów"}
+
+  - id: "2027-09"
+    title: "Wrzesień 2027: aplikacje i chmura"
+    focus: "Sezon aplikacji na role 2028. Kamień milowy: 75 zadań z NeetCode 150."
+    goals:
+      - {id: apply, text: "Wysłane aplikacje na role graduate/new grad 2028 i staże (Big Tech + trampoliny)"}
+      - {id: nc, text: "NeetCode 150: +20 zadań (Trees, Tries, Heap)"}
+      - {id: cloud, text: "Chmura: podstawy AWS (darmowe kursy Skill Builder), Terraform na LocalStack"}
+      - {id: mock1, text: "Pierwsza rozmowa próbna (kolega, Pramp albo nagranie siebie)"}
+
+  - id: "2027-10"
+    title: "Październik 2027: grafy na poziomie rozmów, observability"
+    focus: "Pierwsze rozmowy z firmami mogą się zacząć. Zadania na czas raz w tygodniu."
+    goals:
+      - {id: nc, text: "NeetCode 150: +20 zadań (Backtracking, Graphs)"}
+      - {id: obs, text: "Observability: metryki, logi, alerty (Prometheus/Grafana), pojęcia SLI/SLO"}
+      - {id: contest, text: "1 LeetCode Weekly Contest (zadania na czas w stresie)"}
+
+  - id: "2027-11"
+    title: "Listopad 2027: DP i SRE"
+    focus: "Programowanie dynamiczne (najczęstsza luka) i myślenie SRE."
+    goals:
+      - {id: nc, text: "NeetCode 150: +20 zadań (Advanced Graphs, 1-D DP)"}
+      - {id: sre, text: "Google SRE Book: rozdziały o SLO, monitorowaniu, incydentach i postmortemach"}
+      - {id: star, text: "Bank historii STAR: pierwsze 5 historii po angielsku"}
+
+  - id: "2027-12"
+    title: "Grudzień 2027: NeetCode 150 do końca"
+    focus: "Kamień milowy roku. Powtórka wszystkiego, co sprawiało trudność."
+    goals:
+      - {id: nc, text: "NeetCode 150 skończone (2-D DP, Greedy, Intervals, Math & Bit)"}
+      - {id: mocks, text: "3 rozmowy próbne łącznie"}
+      - {id: proj, text: "Projekt portfolio 2: aplikacja na Kubernetesie z monitoringiem (k3d, Helm, Prometheus)"}
+
+  - id: "2028-01"
+    title: "Styczeń 2028: sesja i utrzymanie"
+    light: true
+    focus: "Tryb lekki: powtórki, 2 zadania na czas tygodniowo."
+    goals:
+      - {id: keep, text: "2 zadania tygodniowo na czas (Grind 75)"}
+      - {id: sd0, text: "System design: przeczytany wstęp do system-design-primer"}
+
+  - id: "2028-02"
+    title: "Luty 2028: system design, podstawy"
+    focus: "Skalowanie, load balancer, cache, bazy danych, kolejki."
+    goals:
+      - {id: sd, text: "System design: 4 przykłady (skracacz linków, limiter żądań, system powiadomień, pipeline logów)"}
+      - {id: grind, text: "Grind 75: 15 zadań na czas"}
+      - {id: mocks, text: "2 rozmowy próbne (1 kodowanie, 1 system design)"}
+
+  - id: "2028-03"
+    title: "Marzec 2028: system design, dane i odporność"
+    focus: "Kamień milowy: 8 przykładów system design, 10 historii STAR, 8 rozmów próbnych."
+    goals:
+      - {id: sd, text: "System design: replikacja, partycjonowanie, spójność, idempotencja (4 kolejne przykłady)"}
+      - {id: star, text: "Bank STAR 10/10, każda historia ćwiczona na głos"}
+      - {id: grind, text: "Grind 75: +15 zadań"}
+
+  - id: "2028-04"
+    title: "Kwiecień 2028: rozmowy"
+    focus: "Rozmowy prawdziwe i próbne co tydzień. Po każdej: krótki postmortem w notatkach."
+    goals:
+      - {id: mocks, text: "Rozmowa próbna co tydzień"}
+      - {id: trouble, text: "Troubleshooting Linux/sieć na czas (scenariusze SadServers)"}
+      - {id: grind, text: "Grind 75: +15 zadań"}
+
+  - id: "2028-05"
+    title: "Maj 2028: szlif"
+    focus: "Słabe obszary z raportu postępu. Bez nowych dużych tematów."
+    goals:
+      - {id: weak, text: "Powtórka 3 najsłabszych kategorii zadań"}
+      - {id: grind, text: "Grind 75 skończone na czas"}
+      - {id: portfolio, text: "Portfolio: README z diagramami w 3 projektach, link w CV"}
+
+  - id: "2028-06"
+    title: "Czerwiec 2028: obrona"
+    light: true
+    focus: "Obrona magisterki. Utrzymanie formy: powtórki i 2 zadania tygodniowo."
+    goals:
+      - {id: defense, text: "Obrona magisterki"}
+      - {id: keep, text: "Powtórki codziennie, 2 zadania tygodniowo"}
+      - {id: next, text: "Plan na kolejny rok (praca, kolejne rozmowy)"}

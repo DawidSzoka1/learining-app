@@ -1,0 +1,16 @@
+id: a08-linked-list.l01.t6-usun-od-konca
+title: Usuwanie od końca
+difficulty: medium
+entrypoints:
+- usun_od_konca
+limits:
+  time_s: 10
+hints:
+- 'Wersja robocza: policz długość i usuń węzeł o indeksie długość - k. Jak zrobić to jednym przejściem?'
+- 'Dwa wskaźniki z odstępem k: gdy przedni dojdzie do ostatniego węzła, tylny stoi tuż przed węzłem do usunięcia.'
+- Zacznij oba od węzła-wartownika i przesuń przedni o k kroków. Jeśli po drodze trafisz na `None`, k jest za duże
+  i lista zostaje bez zmian.
+pattern: dwa wskaźniki ze stałym odstępem + wartownik
+complexity:
+  czas: O(n)
+  pamięć: O(1)

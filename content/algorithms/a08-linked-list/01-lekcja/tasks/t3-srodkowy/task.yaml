@@ -1,0 +1,16 @@
+id: a08-linked-list.l01.t3-srodkowy
+title: Środkowy węzeł
+difficulty: medium
+entrypoints:
+- srodkowy
+limits:
+  time_s: 10
+hints:
+- 'Wersja robocza: policz długość, potem przejdź połowę. Jak zrobić to jednym przejściem?'
+- 'Dwa wskaźniki: wolny robi jeden krok, szybki dwa. Gdzie jest wolny, gdy szybki dojdzie do końca?'
+- Pętla `while szybki is not None and szybki.nastepny is not None`. Przy parzystej długości wolny zatrzyma się na
+  drugim środkowym.
+pattern: wolny i szybki wskaźnik
+complexity:
+  czas: O(n)
+  pamięć: O(1)

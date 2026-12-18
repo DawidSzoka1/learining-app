@@ -1,0 +1,15 @@
+id: a04-two-pointers.l01.t3-czy-kroki-w-kolejnosci
+title: Kroki w logu
+difficulty: medium
+entrypoints:
+- czy_kroki_w_kolejnosci
+limits:
+  time_s: 10
+hints:
+- 'Wystarczy jeden indeks: który krok jest następny do znalezienia.'
+- Idź po logu; gdy zdarzenie równa się bieżącemu krokowi, przesuń indeks kroków.
+- 'Na końcu: czy indeks doszedł do `len(kroki)`?'
+pattern: sprawdzanie podciągu (subsequence)
+complexity:
+  czas: O(len(log))
+  pamięć: O(1)

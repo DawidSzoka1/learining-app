@@ -1,0 +1,15 @@
+id: a09-drzewa.l01.t1-liczba-poziomow
+title: Ile poziomów ma drzewo
+difficulty: easy
+entrypoints:
+- liczba_poziomow
+limits:
+  time_s: 10
+hints:
+- Co zwrócisz dla pustego drzewa? To jest przypadek bazowy.
+- Liczba poziomów drzewa to 1 (sam węzeł) plus liczba poziomów wyższego z dwóch poddrzew.
+- '`1 + max(f(lewy), f(prawy))`, a dla `None` zwracasz 0.'
+pattern: 'DFS postorder: wynik węzła z wyników dzieci'
+complexity:
+  czas: O(n)
+  pamięć: O(h) na stos rekurencji

@@ -1,0 +1,16 @@
+id: a04-two-pointers.l01.t5-trojki-zerowe
+title: Trójki o sumie zero
+difficulty: medium
+entrypoints:
+- trojki_zerowe
+limits:
+  time_s: 10
+hints:
+- Posortuj kopię. Ustal pierwszą liczbę trójki, a pozostałe dwie szukaj jak w zadaniu z parą o sumie.
+- Dla pierwszej liczby `a[i]` szukaj w `a[i+1:]` pary o sumie `-a[i]` dwoma wskaźnikami.
+- 'Powtórzenia pomijaj: tę samą wartość `a[i]` jako pierwszą bierz raz, a po znalezieniu pary przesuń oba wskaźniki
+  za powtórzone wartości.'
+pattern: sortowanie + dwa wskaźniki
+complexity:
+  czas: O(n²)
+  pamięć: O(n) na kopię

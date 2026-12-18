@@ -1,0 +1,33 @@
+id: a07-sliding-window
+title: "Przesuwane okno (sliding window)"
+track: algorithms
+order: 7
+prerequisites: [a06-binary-search]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Best Time to Buy and Sell Stock
+  url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+  site: LeetCode
+  difficulty: easy
+- title: Longest Substring Without Repeating Characters
+  url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+  site: LeetCode
+  difficulty: medium
+- title: Longest Repeating Character Replacement
+  url: https://leetcode.com/problems/longest-repeating-character-replacement/
+  site: LeetCode
+  difficulty: medium
+- title: Permutation in String
+  url: https://leetcode.com/problems/permutation-in-string/
+  site: LeetCode
+  difficulty: medium
+- title: Minimum Window Substring
+  url: https://leetcode.com/problems/minimum-window-substring/
+  site: LeetCode
+  difficulty: hard
+- title: Sliding Window Maximum
+  url: https://leetcode.com/problems/sliding-window-maximum/
+  site: LeetCode
+  difficulty: hard

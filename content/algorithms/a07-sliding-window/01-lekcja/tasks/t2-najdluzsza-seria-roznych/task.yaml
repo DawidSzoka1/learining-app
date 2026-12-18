@@ -1,0 +1,16 @@
+id: a07-sliding-window.l01.t2-najdluzsza-seria-roznych
+title: Najdłuższa seria bez powtórek
+difficulty: easy
+entrypoints:
+- najdluzsza_seria_roznych
+limits:
+  time_s: 10
+hints:
+- Rozszerzaj fragment w prawo. Co zrobić, gdy nowy token już w nim jest?
+- Przesuń lewy brzeg tuż za poprzednie wystąpienie tego tokenu. Wtedy w oknie znowu nie ma powtórek.
+- Słownik `token -> ostatni indeks`. Przeskakuj tylko wtedy, gdy to wystąpienie jest w oknie (`ostatni[token] >=
+  lewo`).
+pattern: zmienne okno ze słownikiem ostatnich pozycji
+complexity:
+  czas: O(n)
+  pamięć: O(n)

@@ -1,0 +1,15 @@
+id: a12-backtracking.l01.t2-wszystkie-kolejnosci
+title: Wszystkie kolejności
+difficulty: easy
+entrypoints:
+- wszystkie_kolejnosci
+limits:
+  time_s: 10
+hints:
+- Buduj kolejność pozycja po pozycji. Co możesz postawić na następnej pozycji?
+- Każdy element, którego jeszcze nie użyłeś. Zapamiętuj użyte indeksy w liście `uzyty` albo w zbiorze.
+- 'Wybierz: oznacz jako użyty i dopisz; zejdź niżej; cofnij: `pop()` i odznacz. Gotowe, gdy długość równa się `len(elementy)`.'
+pattern: 'backtracking: permutacje'
+complexity:
+  czas: O(n! · n)
+  pamięć: O(n) poza wynikiem

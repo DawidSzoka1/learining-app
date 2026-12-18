@@ -1,0 +1,16 @@
+id: a10-heap.l01.t6-ilu-workerow
+title: Ilu workerów potrzeba
+difficulty: medium
+entrypoints:
+- ilu_workerow
+limits:
+  time_s: 10
+hints:
+- Przetwarzaj zadania w kolejności startu. Co musisz wiedzieć o zajętych workerach, gdy zaczyna się nowe zadanie?
+- Wystarczy wiedzieć, który worker zwolni się najwcześniej. Trzymaj czasy zakończenia w min-heapie.
+- Jeśli `kopiec[0] <= start`, ten worker przejmuje zadanie (`heapreplace`), inaczej dokładasz nowego (`heappush`).
+  Wynik to rozmiar kopca.
+pattern: sortowanie po starcie + min-heap czasów zakończenia
+complexity:
+  czas: O(n log n)
+  pamięć: O(n)

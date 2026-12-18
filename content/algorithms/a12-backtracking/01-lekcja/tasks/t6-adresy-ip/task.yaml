@@ -1,0 +1,16 @@
+id: a12-backtracking.l01.t6-adresy-ip
+title: Odtwórz adresy IP
+difficulty: medium
+entrypoints:
+- adresy_ip
+limits:
+  time_s: 10
+hints:
+- 'Adres to cztery decyzje: ile cyfr (1, 2 albo 3) wziąć na kolejną część.'
+- Część odrzucasz od razu, gdy jest większa niż 255 albo ma zero na początku i więcej niż jedną cyfrę.
+- Gotowe, gdy masz cztery części i zużyłeś wszystkie cyfry. Przycinaj, gdy zostało za mało albo za dużo cyfr na
+  pozostałe części (każda ma 1–3 cyfry).
+pattern: 'backtracking: podział napisu na części'
+complexity:
+  czas: O(1), najwyżej 3⁴ podziałów
+  pamięć: O(1)

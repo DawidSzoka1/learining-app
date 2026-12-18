@@ -1,0 +1,16 @@
+id: a11-grafy.l01.t5-kolejnosc-wdrozenia
+title: Kolejność wdrożenia
+difficulty: medium
+entrypoints:
+- kolejnosc_wdrozenia
+limits:
+  time_s: 10
+hints:
+- Którą usługę możesz wdrożyć jako pierwszą? Co się zmienia po jej wdrożeniu?
+- 'Dla każdej usługi licz, ilu zależności jeszcze brakuje, i trzymaj odwrotną listę: kto czeka na daną usługę.'
+- 'Do kolejki wkładaj usługi z licznikiem 0. Po zdjęciu zmniejsz liczniki czekających. Jeśli na końcu wynik jest
+  krótszy niż liczba usług, jest cykl: zwróć `[]`.'
+pattern: sortowanie topologiczne (algorytm Kahna)
+complexity:
+  czas: O(V + E)
+  pamięć: O(V + E)

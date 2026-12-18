@@ -1,0 +1,15 @@
+id: a01-zlozonosc-tablice.l01.t6-przesun-w-prawo
+title: Przesunięcie listy
+difficulty: medium
+entrypoints:
+- przesun_w_prawo
+limits:
+  time_s: 10
+hints:
+- 'Przesuwanie po jednym kroku k razy to O(n·k). Najpierw zredukuj k: `k %= n`.'
+- Odwrócenie fragmentu listy w miejscu to dwa indeksy idące do środka.
+- Odwróć całą listę, potem pierwsze k elementów, potem resztę.
+pattern: trzy odwrócenia
+complexity:
+  czas: O(n)
+  pamięć: O(1)

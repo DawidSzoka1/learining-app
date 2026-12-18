@@ -1,0 +1,14 @@
+id: a03-stringi.l01.t6-liczba-z-tekstu
+title: Liczba z nagłówka
+difficulty: medium
+entrypoints:
+- liczba_z_tekstu
+limits:
+  time_s: 10
+hints:
+- 'Trzymaj indeks i przechodź przez kolejne reguły po kolei: spacje, znak, cyfry.'
+- Wartość cyfry to `ord(c) - ord('0')`. Sprawdzaj cyfrę jako `'0' <= c <= '9'` (`isdigit()` przepuszcza np. `'²'`).
+- Liczba rośnie jako `liczba * 10 + cyfra`. Zapamiętaj, czy przeczytałeś choć jedną cyfrę.
+complexity:
+  czas: O(n)
+  pamięć: O(1)

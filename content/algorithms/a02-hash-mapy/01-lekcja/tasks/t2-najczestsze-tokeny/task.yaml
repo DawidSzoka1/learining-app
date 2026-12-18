@@ -1,0 +1,15 @@
+id: a02-hash-mapy.l01.t2-najczestsze-tokeny
+title: Najczęstsze tokeny
+difficulty: easy
+entrypoints:
+- najczestsze_tokeny
+limits:
+  time_s: 10
+hints:
+- Najpierw policz wystąpienia każdego słowa w słowniku.
+- Posortuj różne słowa kluczem, który łączy dwa kryteria.
+- '`key=lambda s: (-licznik[s], s)`: minus odwraca kolejność liczby, a słowo rozstrzyga remis alfabetycznie.'
+pattern: zliczanie w słowniku + sortowanie po kluczu
+complexity:
+  czas: O(n + u log u)
+  pamięć: O(u), u = liczba różnych słów

@@ -1,0 +1,1 @@
+"""Symulacje rozmów, bank STAR."""

@@ -1,0 +1,17 @@
+id: a08-linked-list.l01.t5-ma-petle
+title: Lista bez końca
+difficulty: medium
+entrypoints:
+- ma_petle
+limits:
+  time_s: 10
+hints:
+- 'Wersja robocza: zbiór odwiedzonych węzłów. Jak obejść się bez dodatkowej pamięci?'
+- 'Dwa wskaźniki: wolny o jeden krok, szybki o dwa. Bez pętli szybki dojdzie do `None`. Co się stanie, gdy jest
+  pętla?'
+- W pętli szybki zbliża się do wolnego o jeden węzeł na krok, więc w końcu go dogoni. Porównuj węzły przez `is`,
+  nie wartości.
+pattern: algorytm Floyda (żółw i zając)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

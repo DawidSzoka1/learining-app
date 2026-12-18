@@ -1,0 +1,15 @@
+id: a04-two-pointers.l01.t6-najwiekszy-zbiornik
+title: Największy zbiornik
+difficulty: medium
+entrypoints:
+- najwiekszy_zbiornik
+limits:
+  time_s: 10
+hints:
+- 'Zacznij od najszerszego zbiornika: ściany na obu końcach.'
+- 'Przesuwanie wyższej ściany do środka nigdy nie pomoże: szerokość maleje, a wysokość ogranicza niższa ściana.'
+- Zawsze przesuwaj niższą ścianę i zapamiętuj maksimum.
+pattern: dwa wskaźniki z dwóch końców (argument zachłanny)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

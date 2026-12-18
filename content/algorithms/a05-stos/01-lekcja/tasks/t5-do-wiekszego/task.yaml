@@ -1,0 +1,17 @@
+id: a05-stos.l01.t5-do-wiekszego
+title: Kiedy będzie wolniej
+difficulty: medium
+entrypoints:
+- do_wiekszego
+limits:
+  time_s: 10
+hints:
+- Podwójna pętla jest O(n²). Które minuty wciąż czekają na odpowiedź, gdy przetwarzasz minutę i?
+- Czekające minuty trzymaj na stosie. Nowa wartość jest odpowiedzią dla każdej czekającej minuty z wierzchu, która
+  ma mniejszą wartość.
+- Trzymaj na stosie indeksy, nie wartości. `while stos and czasy[stos[-1]] < x:` zdejmij `j` i zapisz `i - j`. Potem
+  odłóż `i`.
+pattern: stos monotoniczny (następny większy element)
+complexity:
+  czas: O(n)
+  pamięć: O(n)

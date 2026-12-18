@@ -1,0 +1,15 @@
+id: a09-drzewa.l01.t3-sciezki-decyzji
+title: Ścieżki decyzji
+difficulty: medium
+entrypoints:
+- sciezki_decyzji
+limits:
+  time_s: 10
+hints:
+- Idź w głąb i pamiętaj drogę od korzenia do bieżącego węzła.
+- Liść to węzeł bez obu dzieci. Gdy do niego dojdziesz, zapisz kopię bieżącej drogi.
+- Dopisz wartość do drogi przed zejściem do dzieci (najpierw lewe), a po powrocie zdejmij ją `pop()`.
+pattern: DFS preorder z bieżącą ścieżką (wycofywanie)
+complexity:
+  czas: O(n·h) przez kopiowanie dróg
+  pamięć: O(h) plus wynik

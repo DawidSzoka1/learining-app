@@ -1,0 +1,35 @@
+id: p03-autouzupelnianie
+title: Autouzupełnianie zapytań
+kind: algo
+level: medium
+after_modules: [a03-stringi, a09-drzewa, a10-heap]
+estimated_hours: 4
+summary: >-
+  Pole wyszukiwania z podpowiedziami: top-3 najpopularniejszych fraz dla prefiksu przy ciągłych zmianach
+  częstości i usuwaniu fraz, natychmiast nawet przy 20 000 fraz.
+entrypoints: [Autouzupelnianie]
+limits:
+  time_s: 30
+milestones:
+  - id: przyklad
+    text: Klasa daje wyniki z przykładu w treści (learn task test).
+  - id: usuwanie
+    text: Usuwanie frazy poprawnie odsłania kolejne frazy, także gdy usunięta była prefiksem innej.
+    hint: Po usunięciu na liście dla prefiksu może pojawić się fraza, której wcześniej tam nie było.
+  - id: czas
+    text: Podpowiedzi dla krótkich prefiksów nie przeglądają wszystkich fraz; 100 000 operacji mieści się w limicie.
+  - id: pamiec
+    text: Pamięć nie rośnie z liczbą aktualizacji tej samej frazy.
+hints:
+  - Zapytania o krótkie prefiksy pasują do tysięcy fraz, więc odpowiedź musi być przygotowana wcześniej.
+    Pomyśl, jak zorganizować frazy tak, żeby wszystkie frazy o wspólnym początku były „w jednym miejscu”.
+  - Każdy prefiks może pamiętać swoje aktualne top-3. Przy wzroście częstości frazy zmieniają się tylko listy
+    prefiksów tej frazy; przy usunięciu listę prefiksu da się odtworzyć z list jego „przedłużeń” o jeden znak.
+  - 'Drzewo prefiksowe (trie), w każdym węźle lista top-3 posortowana kluczem (-częstość, fraza). Przy dodaj idź
+    od końca frazy do korzenia i przerwij, gdy fraza nie weszła do top-3 węzła. Przy usun przelicz top-3 węzła
+    z list dzieci i frazy kończącej się w węźle, też od dołu.'
+techniques_revealed:
+  - drzewo prefiksowe (trie)
+  - top-k utrzymywane w węzłach (cache wyniku w drzewie)
+  - aktualizacja ścieżki od liścia do korzenia z wczesnym przerwaniem
+  - słownik częstości

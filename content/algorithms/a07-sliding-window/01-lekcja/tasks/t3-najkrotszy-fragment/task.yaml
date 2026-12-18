@@ -1,0 +1,16 @@
+id: a07-sliding-window.l01.t3-najkrotszy-fragment
+title: Najkrótszy fragment o wystarczającej sumie
+difficulty: medium
+entrypoints:
+- najkrotszy_fragment
+limits:
+  time_s: 10
+hints:
+- Liczby są dodatnie. Co się dzieje z sumą, gdy dokładasz element, a co, gdy usuwasz?
+- Rozszerzaj okno w prawo. Dopóki suma osiąga próg, zapisz długość i usuń element z lewej.
+- Najlepszą długość zaczynaj od nieskończoności i zapisuj ją w pętli `while suma >= prog`. Jeśli się nie zmieniła,
+  zwróć 0.
+pattern: zmienne okno (zwężanie, gdy warunek spełniony)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

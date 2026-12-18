@@ -1,0 +1,57 @@
+id: a09-drzewa
+title: "Drzewa binarne, BFS i DFS"
+track: algorithms
+order: 9
+prerequisites: [a08-linked-list]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Invert Binary Tree
+  url: https://leetcode.com/problems/invert-binary-tree/
+  site: LeetCode
+  difficulty: easy
+- title: Maximum Depth of Binary Tree
+  url: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+  site: LeetCode
+  difficulty: easy
+- title: Diameter of Binary Tree
+  url: https://leetcode.com/problems/diameter-of-binary-tree/
+  site: LeetCode
+  difficulty: easy
+- title: Same Tree
+  url: https://leetcode.com/problems/same-tree/
+  site: LeetCode
+  difficulty: easy
+- title: Subtree of Another Tree
+  url: https://leetcode.com/problems/subtree-of-another-tree/
+  site: LeetCode
+  difficulty: easy
+- title: Lowest Common Ancestor of a Binary Search Tree
+  url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+  site: LeetCode
+  difficulty: medium
+- title: Binary Tree Level Order Traversal
+  url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+  site: LeetCode
+  difficulty: medium
+- title: Binary Tree Right Side View
+  url: https://leetcode.com/problems/binary-tree-right-side-view/
+  site: LeetCode
+  difficulty: medium
+- title: Validate Binary Search Tree
+  url: https://leetcode.com/problems/validate-binary-search-tree/
+  site: LeetCode
+  difficulty: medium
+- title: Kth Smallest Element in a BST
+  url: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+  site: LeetCode
+  difficulty: medium
+- title: Construct Binary Tree from Preorder and Inorder Traversal
+  url: https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
+  site: LeetCode
+  difficulty: medium
+- title: Binary Tree Maximum Path Sum
+  url: https://leetcode.com/problems/binary-tree-maximum-path-sum/
+  site: LeetCode
+  difficulty: hard

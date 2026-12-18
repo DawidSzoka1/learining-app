@@ -1,0 +1,40 @@
+id: p06-siec-serwerow
+title: 'Sieć serwerów: opóźnienia i awarie łączy'
+kind: algo
+level: hard
+after_modules: [a12-backtracking]
+estimated_hours: 6
+summary: >-
+  Narzędzie dla zespołu sieciowego: najmniejsze opóźnienia i najszybsza trasa w sieci z wagami, liczba
+  rozłącznych części po serii awarii łączy i najtańszy zestaw łączy spinający wszystkie serwery.
+  Projekt na później - najlepiej po dynamicznym programowaniu i zaawansowanych grafach z NeetCode
+  (Advanced Graphs, union-find).
+entrypoints: [opoznienia, trasa, skladowe_po_awariach, koszt_szkieletu]
+limits:
+  time_s: 30
+milestones:
+  - id: opoznienia
+    text: opoznienia i trasa działają na przykładzie, także dla serwerów nieosiągalnych i a == b.
+  - id: awarie
+    text: skladowe_po_awariach daje wyniki z przykładu bez liczenia części od nowa po każdej awarii.
+    hint: Czy łatwiej jest psuć łącza, czy je naprawiać? Wszystkie awarie znasz z góry.
+  - id: szkielet
+    text: koszt_szkieletu działa na przykładzie i zwraca -1 dla niespójnej sieci.
+  - id: limity
+    text: Wszystkie funkcje mieszczą się w limitach czasu i pamięci dla n = 50 000, m = 100 000 i łańcucha.
+hints:
+  - Każda funkcja to inne pytanie o tę samą sieć. Zastanów się, które z nich wymagają uwzględnienia wag łączy,
+    a które tylko tego, czy łącze działa. Przy awariach wykorzystaj to, że znasz całą listę z góry.
+  - Przy opóźnieniach zwykłe przejście „warstwami” nie wystarcza, bo łącza mają różne wagi; potrzebujesz zawsze
+    rozwijać serwer o najmniejszym znanym opóźnieniu i robić to szybciej niż przeglądem tablicy. Przy awariach
+    przejdź listę od końca, tak żeby łącza tylko dochodziły; wtedy wystarczy struktura, która szybko łączy grupy
+    serwerów i mówi, czy dwa serwery są w jednej grupie.
+  - 'opoznienia/trasa: algorytm Dijkstry z heapq i leniwym pomijaniem nieaktualnych wpisów, tablica poprzedników do
+    odtworzenia trasy; skladowe_po_awariach: union-find (łączenie według rozmiaru + skracanie ścieżek) i awarie
+    przetwarzane offline od końca; koszt_szkieletu: Kruskal na tym samym union-find (minimalne drzewo rozpinające).'
+techniques_revealed:
+  - algorytm Dijkstry z kopcem i leniwym usuwaniem
+  - odtwarzanie ścieżki po tablicy poprzedników
+  - union-find (zbiory rozłączne) z łączeniem według rozmiaru i kompresją ścieżek
+  - przetwarzanie offline w odwrotnej kolejności (usuwanie krawędzi zamienione na dodawanie)
+  - minimalne drzewo rozpinające (Kruskal)

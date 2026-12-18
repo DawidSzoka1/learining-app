@@ -1,0 +1,41 @@
+id: a12-backtracking
+title: "Backtracking"
+track: algorithms
+order: 12
+prerequisites: [a11-grafy]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Subsets
+  url: https://leetcode.com/problems/subsets/
+  site: LeetCode
+  difficulty: medium
+- title: Combination Sum
+  url: https://leetcode.com/problems/combination-sum/
+  site: LeetCode
+  difficulty: medium
+- title: Permutations
+  url: https://leetcode.com/problems/permutations/
+  site: LeetCode
+  difficulty: medium
+- title: Subsets II
+  url: https://leetcode.com/problems/subsets-ii/
+  site: LeetCode
+  difficulty: medium
+- title: Combination Sum II
+  url: https://leetcode.com/problems/combination-sum-ii/
+  site: LeetCode
+  difficulty: medium
+- title: Word Search
+  url: https://leetcode.com/problems/word-search/
+  site: LeetCode
+  difficulty: medium
+- title: Letter Combinations of a Phone Number
+  url: https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+  site: LeetCode
+  difficulty: medium
+- title: N-Queens
+  url: https://leetcode.com/problems/n-queens/
+  site: LeetCode
+  difficulty: hard

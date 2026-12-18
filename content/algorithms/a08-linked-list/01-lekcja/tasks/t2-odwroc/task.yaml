@@ -1,0 +1,16 @@
+id: a08-linked-list.l01.t2-odwroc
+title: Odwrócenie kolejności
+difficulty: easy
+entrypoints:
+- odwroc
+limits:
+  time_s: 10
+hints:
+- Każdy węzeł ma wskazywać na swojego poprzednika. Co musisz zapamiętać, zanim nadpiszesz `nastepny`?
+- 'Potrzebujesz trzech zmiennych: poprzedni (na początku `None`), bieżący i następny.'
+- 'W pętli: zapamiętaj `nastepny = biezacy.nastepny`, przepnij `biezacy.nastepny = poprzedni`, przesuń obie zmienne.
+  Zwróć `poprzedni`.'
+pattern: przepinanie wskaźników (trzy zmienne)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

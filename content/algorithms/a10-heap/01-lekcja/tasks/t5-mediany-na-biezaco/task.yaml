@@ -1,0 +1,16 @@
+id: a10-heap.l01.t5-mediany-na-biezaco
+title: Mediana czasów odpowiedzi na bieżąco
+difficulty: medium
+entrypoints:
+- mediany_na_biezaco
+limits:
+  time_s: 10
+hints:
+- Podziel dotychczasowe pomiary na mniejszą i większą połowę. Gdzie wtedy jest mediana?
+- Mniejsza połowa w max-heapie (przez negację), większa w min-heapie. Mediana zależy tylko od ich wierzchołków.
+- Po każdym pomiarze wyrównaj rozmiary, tak żeby dolna połowa miała tyle samo albo o jeden więcej elementów, a każdy
+  element dolnej był ≤ każdemu z górnej.
+pattern: dwa kopce (dolna i górna połowa)
+complexity:
+  czas: O(log n) na pomiar
+  pamięć: O(n)

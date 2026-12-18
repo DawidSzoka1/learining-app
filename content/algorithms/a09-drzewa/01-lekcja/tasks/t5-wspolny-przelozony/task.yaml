@@ -1,0 +1,17 @@
+id: a09-drzewa.l01.t5-wspolny-przelozony
+title: Wspólny przełożony
+difficulty: medium
+entrypoints:
+- wspolny_przelozony
+limits:
+  time_s: 10
+hints:
+- Niech każde poddrzewo powie rodzicowi, czy zawiera `a` i czy zawiera `b`.
+- Wyniki dzieci są potrzebne przed decyzją w węźle, więc to postorder. Pierwszy węzeł od dołu, którego poddrzewo
+  zawiera oba numery, jest odpowiedzią.
+- 'Uwaga na brakujący numer: nie zwracaj węzła tylko dlatego, że znalazłeś jeden z numerów. Zwracaj z pomocniczej
+  funkcji parę flag `(ma_a, ma_b)`.'
+pattern: najniższy wspólny przodek (LCA), DFS postorder
+complexity:
+  czas: O(n)
+  pamięć: O(h)

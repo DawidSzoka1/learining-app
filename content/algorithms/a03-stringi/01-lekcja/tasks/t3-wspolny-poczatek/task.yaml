@@ -1,0 +1,14 @@
+id: a03-stringi.l01.t3-wspolny-poczatek
+title: Wspólny początek ścieżek
+difficulty: medium
+entrypoints:
+- wspolny_poczatek
+limits:
+  time_s: 10
+hints:
+- Wspólny początek nie może być dłuższy niż najkrótsza ścieżka.
+- 'Sprawdzaj pozycje 0, 1, 2…: na każdej wszystkie ścieżki muszą mieć ten sam znak.'
+- 'Pierwsza niezgodność albo koniec którejś ścieżki kończy szukanie: zwróć `pierwsza[:i]`.'
+complexity:
+  czas: O(suma długości)
+  pamięć: O(1) poza wynikiem

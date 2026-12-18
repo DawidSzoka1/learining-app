@@ -1,0 +1,15 @@
+id: a02-hash-mapy.l01.t1-para-o-sumie
+title: Para o zadanej sumie
+difficulty: easy
+entrypoints:
+- para_o_sumie
+limits:
+  time_s: 10
+hints:
+- Dla każdej liczby x szukasz partnera `cel - x`. Jak sprawdzić w O(1), czy już go widziałeś?
+- 'Słownik: wartość → indeks, wypełniany w trakcie jednego przejścia.'
+- Najpierw sprawdź, czy `cel - x` jest w słowniku, dopiero potem dodaj x. Wtedy nie sparujesz elementu z samym sobą.
+pattern: hash mapa (szukanie dopełnienia)
+complexity:
+  czas: O(n)
+  pamięć: O(n)

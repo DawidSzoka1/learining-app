@@ -1,0 +1,17 @@
+id: a10-heap.l01.t2-koszt-scalania
+title: Koszt scalania segmentów
+difficulty: easy
+entrypoints:
+- koszt_scalania
+limits:
+  time_s: 10
+hints:
+- Rozmiar segmentu dolicza się do kosztu za każdym razem, gdy ten segment bierze udział w scalaniu. Które segmenty
+  powinny brać udział najrzadziej?
+- Zawsze scalaj dwa najmniejsze segmenty, a wynik wróć do puli.
+- Kopiec z `heapify` na kopii listy; w pętli dwa `heappop`, dodaj sumę do kosztu i zrób `heappush` sumy, aż zostanie
+  jeden element.
+pattern: zachłanne łączenie dwóch najmniejszych (jak kod Huffmana)
+complexity:
+  czas: O(n log n)
+  pamięć: O(n)

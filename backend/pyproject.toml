@@ -1,0 +1,13 @@
+# Zależności: requirements.txt (produkcja) i requirements-dev.txt (testy, lint).
+# Tu tylko konfiguracja narzędzi.
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

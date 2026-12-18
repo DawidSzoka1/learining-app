@@ -1,0 +1,16 @@
+id: a09-drzewa.l01.t2-wartosci-pietrami
+title: Wartości piętro po piętrze
+difficulty: easy
+entrypoints:
+- wartosci_pietrami
+limits:
+  time_s: 10
+hints:
+- Odwiedzaj węzły poziomami, od góry. Jakiej struktury potrzebujesz, żeby brać węzły w kolejności dodania?
+- 'Kolejka `deque`: `popleft` z początku, dzieci `append` na koniec, najpierw lewe, potem prawe.'
+- 'Na początku obrotu pętli `len(kolejka)` to liczba węzłów bieżącego piętra: zdejmij dokładnie tyle i zbierz ich
+  wartości.'
+pattern: BFS poziomami (level order)
+complexity:
+  czas: O(n)
+  pamięć: O(w) na kolejkę (w to najszersze piętro)

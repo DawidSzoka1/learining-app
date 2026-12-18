@@ -1,0 +1,16 @@
+id: a08-linked-list.l01.t4-scal-posortowane
+title: Łączenie dwóch posortowanych strumieni
+difficulty: medium
+entrypoints:
+- scal_posortowane
+limits:
+  time_s: 10
+hints:
+- 'Jak przy łączeniu dwóch posortowanych list Pythona: który węzeł powinien być następny w wyniku?'
+- Zacznij od węzła-wartownika i trzymaj wskaźnik na koniec wyniku. Doczepiaj mniejszy z dwóch bieżących węzłów.
+- 'Gdy jedna lista się skończy, doczep resztę drugiej jednym przypisaniem: `koniec.nastepny = a if a is not None
+  else b`.'
+pattern: scalanie (merge) z węzłem-wartownikiem
+complexity:
+  czas: O(n + m)
+  pamięć: O(1)

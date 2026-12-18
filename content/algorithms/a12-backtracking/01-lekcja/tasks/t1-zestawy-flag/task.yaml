@@ -1,0 +1,16 @@
+id: a12-backtracking.l01.t1-zestawy-flag
+title: Wszystkie zestawy flag
+difficulty: easy
+entrypoints:
+- zestawy_flag
+limits:
+  time_s: 10
+hints:
+- Jaka jest jedna decyzja dla jednej flagi? Ile jest możliwych zestawów dla n flag?
+- 'Rekurencja po indeksie flagi: najpierw wariant bez flagi i, potem z flagą i. Gdy indeks dojdzie do końca, zestaw
+  jest gotowy.'
+- Do wyniku dopisuj kopię `list(zestaw)`, a po zejściu z flagą zrób `zestaw.pop()`.
+pattern: 'backtracking: podzbiory (weź albo pomiń)'
+complexity:
+  czas: O(2ⁿ · n)
+  pamięć: O(n) poza wynikiem

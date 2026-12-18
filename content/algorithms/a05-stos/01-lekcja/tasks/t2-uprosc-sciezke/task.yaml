@@ -1,0 +1,16 @@
+id: a05-stos.l01.t2-uprosc-sciezke
+title: Porządkowanie ścieżki
+difficulty: easy
+entrypoints:
+- uprosc_sciezke
+limits:
+  time_s: 10
+hints:
+- Podziel ścieżkę na segmenty. Które segmenty niczego nie zmieniają?
+- Puste segmenty i `.` pomijasz. Zwykłą nazwę odkładasz na stos, a `..` zdejmuje ostatnią nazwę, jeśli jakaś jest.
+- '`sciezka.split("/")` daje też puste napisy dla powtórzonych ukośników. Wynik to `"/"` plus segmenty ze stosu
+  połączone `"/"`.'
+pattern: stos segmentów ścieżki
+complexity:
+  czas: O(n)
+  pamięć: O(n)

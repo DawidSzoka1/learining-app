@@ -1,0 +1,14 @@
+id: a01-zlozonosc-tablice.l01.t4-podziel-na-kawalki
+title: Dzielenie tekstu na kawałki z nakładką
+difficulty: medium
+entrypoints:
+- podziel_na_kawalki
+limits:
+  time_s: 10
+hints:
+- O ile przesuwa się początek kolejnego kawałka?
+- Krok = rozmiar - nakładka. Wytnij `tokeny[start:start + rozmiar]`.
+- 'Zatrzymaj się, gdy `start + rozmiar >= len(tokeny)`: ten kawałek sięgnął końca.'
+complexity:
+  czas: O(łączna długość kawałków)
+  pamięć: tyle samo (wynik)

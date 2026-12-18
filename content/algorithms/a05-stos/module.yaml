@@ -1,0 +1,33 @@
+id: a05-stos
+title: "Stos"
+track: algorithms
+order: 5
+prerequisites: [a04-two-pointers]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Valid Parentheses
+  url: https://leetcode.com/problems/valid-parentheses/
+  site: LeetCode
+  difficulty: easy
+- title: Min Stack
+  url: https://leetcode.com/problems/min-stack/
+  site: LeetCode
+  difficulty: medium
+- title: Evaluate Reverse Polish Notation
+  url: https://leetcode.com/problems/evaluate-reverse-polish-notation/
+  site: LeetCode
+  difficulty: medium
+- title: Daily Temperatures
+  url: https://leetcode.com/problems/daily-temperatures/
+  site: LeetCode
+  difficulty: medium
+- title: Car Fleet
+  url: https://leetcode.com/problems/car-fleet/
+  site: LeetCode
+  difficulty: medium
+- title: Largest Rectangle in Histogram
+  url: https://leetcode.com/problems/largest-rectangle-in-histogram/
+  site: LeetCode
+  difficulty: hard

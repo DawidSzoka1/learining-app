@@ -1,0 +1,15 @@
+id: a11-grafy.l01.t1-czy-sie-widza
+title: Czy serwery się widzą
+difficulty: easy
+entrypoints:
+- czy_sie_widza
+limits:
+  time_s: 10
+hints:
+- 'Zamień listę połączeń na listę sąsiedztwa: słownik serwer → lista sąsiadów, z krawędzią w obie strony.'
+- Przejdź graf od `start` (DFS albo BFS) i sprawdź, czy trafisz na `cel`.
+- Bez zbioru `odwiedzone` na pierwszym cyklu wpadniesz w pętlę. Przypadek `start == cel` obsłuż na samym początku.
+pattern: przejście grafu (DFS/BFS) ze zbiorem odwiedzonych
+complexity:
+  czas: O(V + E)
+  pamięć: O(V + E)

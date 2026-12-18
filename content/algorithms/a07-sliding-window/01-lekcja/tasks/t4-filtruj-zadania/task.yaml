@@ -1,0 +1,16 @@
+id: a07-sliding-window.l01.t4-filtruj-zadania
+title: Limit żądań
+difficulty: medium
+entrypoints:
+- filtruj_zadania
+limits:
+  time_s: 10
+hints:
+- Do decyzji potrzebujesz tylko przyjętych żądań z ostatnich `okno` sekund. Jakie dane trzymać?
+- Trzymaj czasy przyjętych żądań w kolejności. Przed decyzją usuń z początku te, które są `<= t - okno`.
+- '`collections.deque` z `popleft()` usuwa z początku w O(1); `list.pop(0)` kosztuje O(n). Odrzuconych żądań nie
+  dopisuj.'
+pattern: okno czasowe na kolejce (rate limiter, sliding log)
+complexity:
+  czas: O(n)
+  pamięć: O(limit)

@@ -1,0 +1,36 @@
+id: p04-cache-z-wygasaniem
+title: Cache z limitem pamięci i wygasaniem
+kind: algo
+level: medium
+after_modules: [a02-hash-mapy, a08-linked-list, a10-heap]
+estimated_hours: 3
+summary: >-
+  Cache wyników z limitem bajtów, wyrzucaniem najdawniej używanych wpisów i czasem życia (TTL);
+  każda operacja w stałym czasie średnio i pamięć zależna tylko od liczby żywych wpisów.
+entrypoints: [Cache]
+limits:
+  time_s: 30
+milestones:
+  - id: lru
+    text: put/get/usun bez TTL działają zgodnie z przykładem (wyrzucanie najdawniej używanych).
+  - id: ttl
+    text: Wpisy z TTL znikają dokładnie w chwili t + ttl, także po nadpisaniu klucza nową wersją.
+    hint: Co się stanie, gdy stara wersja klucza miała TTL, a nowa nie ma?
+  - id: czas
+    text: Każda operacja działa w O(1) średnio; 200 000 operacji mieści się w limicie.
+  - id: pamiec
+    text: Pamięć nie rośnie z liczbą operacji, tylko z liczbą żywych wpisów.
+hints:
+  - Potrzebujesz trzech szybkich rzeczy naraz - znaleźć wpis po kluczu, znaleźć najdawniej używany wpis
+    i znaleźć wpis, który wygasa najwcześniej. Jedna struktura nie da wszystkich trzech; połącz kilka.
+  - Kolejność użycia zmienia się przy każdym get, więc potrzebujesz struktury, w której wyjęcie elementu ze środka
+    i dopisanie na koniec kosztuje O(1). Do terminów wygaśnięcia pasuje struktura dająca minimum; nieaktualne
+    pozycje (nadpisane klucze) można pomijać przy wyjmowaniu, ale trzeba je czasem posprzątać.
+  - 'Słownik klucz -> węzeł listy dwukierunkowej z wartownikiem (albo OrderedDict z move_to_end); kopiec
+    (wygasa, wersja, klucz) z leniwym usuwaniem: przy zdejmowaniu porównaj wersję z aktualnym wpisem; gdy
+    w kopcu jest ponad 2× więcej pozycji niż żywych wpisów, zbuduj go od nowa. Sumę rozmiarów trzymaj w liczniku.'
+techniques_revealed:
+  - słownik + lista dwukierunkowa (LRU)
+  - kopiec min z leniwym usuwaniem i numerami wersji
+  - okresowa przebudowa kopca (pamięć O(liczba żywych))
+  - licznik zamiast sumowania przy każdej operacji

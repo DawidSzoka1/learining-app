@@ -1,0 +1,16 @@
+id: a03-stringi.l01.t5-najdluzszy-palindrom
+title: Najdłuższy fragment lustrzany
+difficulty: medium
+entrypoints:
+- najdluzszy_palindrom
+limits:
+  time_s: 10
+hints:
+- 'Sprawdzanie wszystkich fragmentów to O(n³). Palindrom ma środek: rozszerzaj od środka.'
+- Każdy palindrom ma środek w znaku (długość nieparzysta) albo między dwoma znakami (parzysta). Środków jest 2n−1.
+- Dla każdego środka rozszerzaj l−1, r+1, dopóki znaki są równe. Zapamiętuj tylko indeksy najlepszego wyniku, wycinek
+  zrób na końcu.
+pattern: rozszerzanie od środka
+complexity:
+  czas: O(n²)
+  pamięć: O(1) poza wynikiem

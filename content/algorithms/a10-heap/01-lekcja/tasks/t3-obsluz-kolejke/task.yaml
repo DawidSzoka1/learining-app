@@ -1,0 +1,16 @@
+id: a10-heap.l01.t3-obsluz-kolejke
+title: Kolejka zadań z priorytetami
+difficulty: medium
+entrypoints:
+- obsluz_kolejke
+limits:
+  time_s: 10
+hints:
+- Potrzebujesz struktury, która szybko oddaje najmniejszy priorytet, a elementy dochodzą w trakcie.
+- Kopiec porównuje krotki pole po polu. Co ma rozstrzygać remis priorytetów?
+- Wkładaj `(priorytet, numer_dodania, nazwa)`, gdzie numer rośnie z każdym dodaniem. Pusty kopiec przy `pobierz`
+  daje `None`.
+pattern: kolejka priorytetowa z licznikiem do remisów
+complexity:
+  czas: O(log n) na operację
+  pamięć: O(n)

@@ -1,0 +1,15 @@
+id: a06-binary-search.l01.t3-pierwszy-zepsuty
+title: Pierwsze zepsute wydanie
+difficulty: medium
+entrypoints:
+- pierwszy_zepsuty
+limits:
+  time_s: 10
+hints:
+- Wyniki `czy_zepsute` dla kolejnych wydań wyglądają jak `False, ..., False, True, ..., True`.
+- Każde wywołanie powinno odrzucać połowę kandydatów. 2^20 to ponad milion.
+- Szablon „pierwszy prawdziwy” na przedziale `[0, n)`. Jeśli na końcu `lewo == n`, nic nie jest zepsute.
+pattern: binary search po warunku monotonicznym (jak git bisect)
+complexity:
+  czas: O(log n) wywołań czy_zepsute
+  pamięć: O(1)

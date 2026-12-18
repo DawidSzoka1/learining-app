@@ -1,0 +1,17 @@
+id: a01-zlozonosc-tablice.l01.t5-najlepsza-passa
+title: Najlepsza passa
+difficulty: medium
+entrypoints:
+- najlepsza_passa
+limits:
+  time_s: 10
+hints:
+- Sprawdzanie wszystkich par (początek, koniec) to O(n²). Myśl o najlepszym okresie kończącym się DZISIAJ.
+- Najlepszy okres kończący się dziś to albo sam dzisiejszy dzień, albo dzisiejszy dzień dopisany do najlepszego
+  okresu kończącego się wczoraj.
+- '`biezaca = max(x, biezaca + x)`, a wynik to maksimum z `biezaca` po drodze. Zacznij od pierwszego elementu, nie
+  od 0.'
+pattern: algorytm Kadane (programowanie dynamiczne)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

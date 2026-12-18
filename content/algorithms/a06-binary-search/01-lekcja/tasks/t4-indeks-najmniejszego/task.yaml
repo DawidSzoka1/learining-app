@@ -1,0 +1,16 @@
+id: a06-binary-search.l01.t4-indeks-najmniejszego
+title: Początek danych w buforze cyklicznym
+difficulty: medium
+entrypoints:
+- indeks_najmniejszego
+limits:
+  time_s: 10
+hints:
+- Lista składa się z dwóch rosnących części. Jak po jednym elemencie poznać, w której części jesteś?
+- Porównaj element z ostatnim elementem listy. Elementy z prawej części są od niego mniejsze lub równe, z lewej
+  większe.
+- Szukasz pierwszego indeksu, dla którego `bufor[i] <= bufor[-1]`. To ten sam szablon co w zadaniu 2.
+pattern: binary search w obróconej posortowanej liście
+complexity:
+  czas: O(log n)
+  pamięć: O(1)

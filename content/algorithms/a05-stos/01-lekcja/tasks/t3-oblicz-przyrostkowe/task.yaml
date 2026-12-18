@@ -1,0 +1,16 @@
+id: a05-stos.l01.t3-oblicz-przyrostkowe
+title: Wyrażenie z operatorem na końcu
+difficulty: medium
+entrypoints:
+- oblicz_przyrostkowe
+limits:
+  time_s: 10
+hints:
+- Kiedy widzisz operator, jego dwa argumenty pojawiły się tuż przed nim. Gdzie je trzymać?
+- Liczby odkładaj na stos. Operator zdejmuje dwie liczby i odkłada wynik. Na końcu na stosie zostaje jedna liczba.
+- Pierwsza zdjęta liczba to PRAWY argument. Przy dzieleniu `//` zaokrągla w dół, a potrzebne jest obcięcie w stronę
+  zera, np. `int(a / b)`.
+pattern: stos argumentów (odwrotna notacja polska)
+complexity:
+  czas: O(n)
+  pamięć: O(n)

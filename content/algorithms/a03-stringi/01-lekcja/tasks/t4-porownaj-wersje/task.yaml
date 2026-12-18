@@ -1,0 +1,14 @@
+id: a03-stringi.l01.t4-porownaj-wersje
+title: Porównanie wersji
+difficulty: medium
+entrypoints:
+- porownaj_wersje
+limits:
+  time_s: 10
+hints:
+- Rozdziel po kropkach i porównuj części jako liczby, nie napisy (`'10' < '9'` jako napisy!).
+- Krótszą wersję dopełnij zerami albo traktuj brakującą część jak 0.
+- Pierwsza różna część rozstrzyga wynik; jeśli żadna się nie różni, wersje są równe.
+complexity:
+  czas: O(n)
+  pamięć: O(n)

@@ -1,0 +1,15 @@
+id: a01-zlozonosc-tablice.l01.t2-sumy-w-zakresach
+title: Suma tokenów w zakresie
+difficulty: easy
+entrypoints:
+- sumy_w_zakresach
+limits:
+  time_s: 10
+hints:
+- Liczenie każdej sumy od nowa to O(n) na pytanie. Czy da się coś policzyć raz, a potem odpowiadać w O(1)?
+- Policz listę sum „od początku do i”.
+- Suma a..b = prefiks[b + 1] - prefiks[a], gdzie prefiks[0] = 0.
+pattern: sumy prefiksowe
+complexity:
+  czas: O(n + p)
+  pamięć: O(n)

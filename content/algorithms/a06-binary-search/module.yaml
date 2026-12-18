@@ -1,0 +1,37 @@
+id: a06-binary-search
+title: "Wyszukiwanie binarne"
+track: algorithms
+order: 6
+prerequisites: [a05-stos]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Binary Search
+  url: https://leetcode.com/problems/binary-search/
+  site: LeetCode
+  difficulty: easy
+- title: Search a 2D Matrix
+  url: https://leetcode.com/problems/search-a-2d-matrix/
+  site: LeetCode
+  difficulty: medium
+- title: Koko Eating Bananas
+  url: https://leetcode.com/problems/koko-eating-bananas/
+  site: LeetCode
+  difficulty: medium
+- title: Find Minimum in Rotated Sorted Array
+  url: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
+  site: LeetCode
+  difficulty: medium
+- title: Search in Rotated Sorted Array
+  url: https://leetcode.com/problems/search-in-rotated-sorted-array/
+  site: LeetCode
+  difficulty: medium
+- title: Time Based Key-Value Store
+  url: https://leetcode.com/problems/time-based-key-value-store/
+  site: LeetCode
+  difficulty: medium
+- title: Median of Two Sorted Arrays
+  url: https://leetcode.com/problems/median-of-two-sorted-arrays/
+  site: LeetCode
+  difficulty: hard

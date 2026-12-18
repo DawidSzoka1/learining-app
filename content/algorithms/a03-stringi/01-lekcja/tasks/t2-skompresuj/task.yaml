@@ -1,0 +1,14 @@
+id: a03-stringi.l01.t2-skompresuj
+title: Kompresja powtórzeń
+difficulty: easy
+entrypoints:
+- skompresuj
+limits:
+  time_s: 10
+hints:
+- Idź po tekście i licz długość bieżącej serii.
+- Seria kończy się, gdy następny znak jest inny (albo tekst się skończył). Wtedy dopisz znak i ewentualnie liczbę.
+- Zbieraj kawałki w liście i na końcu `''.join(...)`, żeby całość była O(n).
+complexity:
+  czas: O(n)
+  pamięć: O(n) na wynik

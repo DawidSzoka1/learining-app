@@ -1,0 +1,30 @@
+id: a03-stringi
+title: "Stringi"
+track: algorithms
+order: 3
+prerequisites: [a02-hash-mapy]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Longest Common Prefix
+  url: https://leetcode.com/problems/longest-common-prefix/
+  site: LeetCode
+  difficulty: easy
+- title: Is Subsequence
+  url: https://leetcode.com/problems/is-subsequence/
+  site: LeetCode
+  difficulty: easy
+- title: Encode and Decode Strings
+  url: https://leetcode.com/problems/encode-and-decode-strings/
+  site: LeetCode
+  difficulty: medium
+  note: Premium na LeetCode; ta sama treść za darmo na neetcode.io (lista NeetCode 150).
+- title: Palindromic Substrings
+  url: https://leetcode.com/problems/palindromic-substrings/
+  site: LeetCode
+  difficulty: medium
+- title: Longest Palindromic Substring
+  url: https://leetcode.com/problems/longest-palindromic-substring/
+  site: LeetCode
+  difficulty: medium

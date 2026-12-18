@@ -1,0 +1,17 @@
+id: a06-binary-search.l01.t1-znajdz
+title: Pozycja identyfikatora
+difficulty: easy
+entrypoints:
+- znajdz
+limits:
+  time_s: 10
+hints:
+- Lista jest posortowana. Co mówi porównanie szukanej wartości ze środkowym elementem?
+- Jeśli środek jest mniejszy od szukanego, odpowiedź może być tylko na prawo od środka. Jeśli większy, tylko na
+  lewo.
+- 'Przedział domknięty: `lewo, prawo = 0, len(lista) - 1`, pętla `while lewo <= prawo`, przesunięcia `srodek + 1`
+  i `srodek - 1`.'
+pattern: wyszukiwanie binarne (przedział domknięty)
+complexity:
+  czas: O(log n)
+  pamięć: O(1)

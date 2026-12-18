@@ -1,0 +1,16 @@
+id: a08-linked-list.l01.t1-usun-wartosc
+title: Usuwanie wartości
+difficulty: easy
+entrypoints:
+- usun_wartosc
+limits:
+  time_s: 10
+hints:
+- Żeby usunąć węzeł, musisz zmienić `nastepny` w węźle przed nim. Co z pierwszym węzłem, który nie ma poprzednika?
+- Dodaj węzeł-wartownik przed głową. Wtedy każdy węzeł ma poprzednika, a wynik to `atrapa.nastepny`.
+- Gdy `poprzedni.nastepny` trzeba usunąć, przepnij go i NIE przesuwaj `poprzedni`, bo nowy następny też może mieć
+  tę wartość.
+pattern: węzeł-wartownik (dummy node)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

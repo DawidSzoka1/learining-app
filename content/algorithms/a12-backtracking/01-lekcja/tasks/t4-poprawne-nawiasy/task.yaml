@@ -1,0 +1,15 @@
+id: a12-backtracking.l01.t4-poprawne-nawiasy
+title: Poprawne nawiasy
+difficulty: medium
+entrypoints:
+- poprawne_nawiasy
+limits:
+  time_s: 10
+hints:
+- Kiedy wolno dopisać nawias otwierający, a kiedy zamykający, żeby napis dało się jeszcze dokończyć?
+- 'Otwierający: gdy otwartych jest mniej niż n. Zamykający: gdy zamkniętych jest mniej niż otwartych.'
+- Pamiętaj w rekurencji liczniki `otwarte` i `zamkniete`. Napis jest gotowy, gdy ma długość 2n.
+pattern: backtracking z przycinaniem (licznik otwartych nawiasów)
+complexity:
+  czas: O(Cₙ · n), Cₙ to n-ta liczba Catalana
+  pamięć: O(n) poza wynikiem

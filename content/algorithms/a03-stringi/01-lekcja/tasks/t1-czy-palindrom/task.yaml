@@ -1,0 +1,15 @@
+id: a03-stringi.l01.t1-czy-palindrom
+title: Palindrom mimo znaków
+difficulty: easy
+entrypoints:
+- czy_palindrom
+limits:
+  time_s: 10
+hints:
+- 'Najprościej: zbuduj oczyszczony napis i porównaj z odwróconym. Potem spróbuj bez dodatkowej pamięci.'
+- 'Dwa indeksy: jeden od lewej, drugi od prawej. Pomijaj znaki, które nie są literą ani cyfrą (`isalnum()`).'
+- Porównuj `lower()` obu znaków; zatrzymaj się, gdy indeksy się miną.
+pattern: dwa wskaźniki z obu końców
+complexity:
+  czas: O(n)
+  pamięć: O(1)

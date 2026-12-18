@@ -1,0 +1,16 @@
+id: a05-stos.l01.t1-nawiasy-poprawne
+title: Czy nawiasy się zgadzają
+difficulty: easy
+entrypoints:
+- nawiasy_poprawne
+limits:
+  time_s: 10
+hints:
+- Który otwarty nawias musi zostać zamknięty jako pierwszy?
+- Ostatnio otwarty. Odkładaj nawiasy otwierające na stos, a przy zamykającym porównaj go z wierzchem stosu.
+- 'Słownik `{'')'': ''('', '']'': ''['', ''}'': ''{''}` daje parę dla zamykającego. Pamiętaj o pustym stosie przy
+  zamykaniu i o resztkach na stosie na końcu.'
+pattern: stos otwartych elementów (dopasowywanie par)
+complexity:
+  czas: O(n)
+  pamięć: O(n)

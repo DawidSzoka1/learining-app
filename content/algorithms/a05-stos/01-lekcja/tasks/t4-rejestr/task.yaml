@@ -1,0 +1,16 @@
+id: a05-stos.l01.t4-rejestr
+title: Rejestr z szybkim minimum
+difficulty: medium
+entrypoints:
+- Rejestr
+limits:
+  time_s: 10
+hints:
+- 'Usuwasz zawsze ostatni pomiar, więc pomiary to stos. Problem: po usunięciu minimum trzeba znać poprzednie minimum.'
+- Przy każdym pomiarze zapamiętaj minimum wszystkich pomiarów do tego miejsca włącznie.
+- Trzymaj na stosie pary `(pomiar, minimum_do_tej_pory)`. Nowe minimum to `min(x, minimum z wierzchu)`. Po usunięciu
+  wierzchu minimum reszty leży w nowym wierzchu.
+pattern: stos z minimum (min stack)
+complexity:
+  czas: O(1) na każdą operację
+  pamięć: O(n)

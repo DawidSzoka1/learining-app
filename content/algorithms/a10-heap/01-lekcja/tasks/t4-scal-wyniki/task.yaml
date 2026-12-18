@@ -1,0 +1,15 @@
+id: a10-heap.l01.t4-scal-wyniki
+title: Wyniki z kilku shardów
+difficulty: medium
+entrypoints:
+- scal_wyniki
+limits:
+  time_s: 10
+hints:
+- Następny element wyniku to najmniejszy z pierwszych jeszcze niewziętych elementów każdej listy.
+- Trzymaj w kopcu po jednym kandydacie z każdej listy, czyli najwyżej k elementów.
+- W kopcu krotka `(wartość, numer listy, pozycja)`. Po zdjęciu wstaw następny element z tej samej listy, jeśli istnieje.
+pattern: scalanie k posortowanych list kopcem (k-way merge)
+complexity:
+  czas: O(n log k)
+  pamięć: O(k) plus wynik

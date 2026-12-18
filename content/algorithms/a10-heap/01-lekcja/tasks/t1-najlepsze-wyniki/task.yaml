@@ -1,0 +1,15 @@
+id: a10-heap.l01.t1-najlepsze-wyniki
+title: Najlepsze wyniki wyszukiwania
+difficulty: easy
+entrypoints:
+- najlepsze_wyniki
+limits:
+  time_s: 10
+hints:
+- Nie musisz znać kolejności wszystkich ocen, tylko k najlepszych. Ile ocen naraz musisz pamiętać?
+- Trzymaj min-heap o rozmiarze k. Na wierzchu leży najsłabsza z dotychczas najlepszych ocen.
+- Nowa ocena większa od `kopiec[0]` wypiera wierzch (`heapreplace`). Na końcu zdejmij wszystko i odwróć kolejność.
+pattern: 'top-k: min-heap o rozmiarze k'
+complexity:
+  czas: O(n log k)
+  pamięć: O(k)

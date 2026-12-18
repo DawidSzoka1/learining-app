@@ -1,0 +1,21 @@
+id: jak-sie-uczyc
+title: "Jak się uczyć z tej platformy"
+track: start
+order: 1
+description: "Metody nauki z najmocniejszym potwierdzeniem w badaniach i to, jak platforma je stosuje. 20 minut, raz na początek."
+estimated_hours: 0.5
+resources:
+  - title: "Dunlosky i in. (2013): Improving Students’ Learning With Effective Learning Techniques"
+    url: "https://doi.org/10.1177/1529100612453266"
+    kind: article
+    note: "przegląd 10 technik nauki; praktyka sprawdzania się i rozłożone powtórki z najwyższą oceną"
+  - title: "Roediger i Karpicke (2006): Test-Enhanced Learning"
+    url: "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
+    kind: article
+    note: "efekt testowania: przypominanie sobie utrwala lepiej niż ponowne czytanie"
+  - title: "Cepeda i in. (2006): Distributed practice in verbal recall tasks (metaanaliza)"
+    url: "https://doi.org/10.1037/0033-2909.132.3.354"
+    kind: article
+  - title: "FSRS: algorytm powtórek używany w aplikacji (open source)"
+    url: "https://github.com/open-spaced-repetition/fsrs4anki/wiki/ABC-of-FSRS"
+    kind: docs

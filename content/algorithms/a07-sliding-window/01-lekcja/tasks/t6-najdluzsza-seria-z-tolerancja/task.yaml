@@ -1,0 +1,16 @@
+id: a07-sliding-window.l01.t6-najdluzsza-seria-z-tolerancja
+title: Seria sukcesów z tolerancją
+difficulty: medium
+entrypoints:
+- najdluzsza_seria_z_tolerancja
+limits:
+  time_s: 10
+hints:
+- Co jest stanem okna? Wystarczy jedna liczba.
+- Licz błędy w oknie. Gdy przekroczą k, przesuwaj lewy brzeg, aż znów będzie ich najwyżej k.
+- Przy przesuwaniu lewego brzegu zmniejsz licznik tylko wtedy, gdy wypada błąd (`not wyniki[lewo]`). Długość okna
+  to `prawo - lewo + 1`.
+pattern: zmienne okno z licznikiem
+complexity:
+  czas: O(n)
+  pamięć: O(1)

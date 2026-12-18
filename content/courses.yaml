@@ -1,0 +1,418 @@
+# Darmowe kursy zewnętrzne, ułożone w czasie (2026-12 → 2028-06).
+# Każdy wpis sprawdzony na stronie kursu (pole `verified`). Certyfikat:
+#   free = darmowy certyfikat/odznaka, paid = tylko płatny, none = brak.
+# Terminy, które warto mieć w kalendarzu:
+#   - Python Programming MOOC 2026: egzamin Introduction 16.01.2027, Advanced 23.01.2027 lub 27.02.2027
+#   - CS50x / CS50P / CS50 SQL: koniec obecnej edycji 30.06.2027 (UTC)
+courses:
+  # ------------------------------------------------------------------ Python i backend
+  - id: helsinki-python-mooc-2026
+    title: "Python Programming MOOC 2026"
+    provider: "University of Helsinki (MOOC.fi)"
+    url: "https://programming-26.mooc.fi/"
+    area: python
+    certificate: free
+    certificate_note: "Darmowy certyfikat z mooc.fi po zdaniu kursu (ćwiczenia + egzamin online, min. 50% punktów z egzaminu). Dodatkowo bezpłatnie 5 ECTS na kurs (Introduction i Advanced osobno) przez Open University. Egzaminy: Introduction 16.01.2027 (ostatni termin), Advanced 23.01.2027 lub 27.02.2027; przed egzaminem trzeba mieć ≥25% punktów z każdej części."
+    hours: "ok. 100–130 h na całość (2 × 5 ECTS); Advanced (części 8–14) ok. 50–60 h"
+    level: średni
+    when: "2026-12"
+    why: "Najlepszy darmowy kurs Pythona z automatycznie sprawdzanymi zadaniami i prawdziwymi punktami ECTS z uniwersytetu. Jako junior Pythona celuj w Advanced (OOP, rekurencja, programowanie funkcyjne) i egzamin 23.01 lub 27.02.2027."
+    verified: "2026-12-18: programming-26.mooc.fi/faq: kurs darmowy, certyfikat z mooc.fi dla zdających, 5 ECTS przez Open University; /grading-and-exams: daty egzaminów i progi."
+    priority: core
+
+  - id: cs50p
+    title: "CS50's Introduction to Programming with Python (CS50P)"
+    provider: "Harvard University (CS50)"
+    url: "https://cs50.harvard.edu/python/"
+    area: python
+    certificate: free
+    certificate_note: "Darmowy CS50 Certificate za ≥70% w każdym zadaniu i w projekcie końcowym (logowanie przez GitHub). Termin obecnej edycji: 30.06.2027 23:59 UTC. Certyfikat edX (verified) jest płatny – niepotrzebny."
+    hours: "10 tygodni materiału, ok. 6–10 h/tydz."
+    level: start
+    when: "2027-02"
+    why: "Alternatywa lub uzupełnienie Helsinek: dużo krótkich zadań, testy jednostkowe (pytest), wyjątki, biblioteki. Rozpoznawalny certyfikat Harvardu do CV."
+    verified: "2026-12-18: cs50.harvard.edu/python/2022/certificate: darmowy certyfikat za ≥70% w każdym zadaniu i projekcie; /faqs: termin 30.06.2027 UTC, brak terminów pojedynczych zadań."
+    priority: optional
+
+  - id: cs50-sql
+    title: "CS50's Introduction to Databases with SQL"
+    provider: "Harvard University (CS50)"
+    url: "https://cs50.harvard.edu/sql/"
+    area: python
+    certificate: free
+    certificate_note: "Darmowy CS50 Certificate za ≥70% w każdym wymaganym zadaniu i projekcie końcowym. Termin: 30.06.2027 23:59 UTC (może zostać przedłużony)."
+    hours: "7 tygodni materiału, ok. 30–50 h"
+    level: start
+    when: "2027-04"
+    why: "SQL, modelowanie danych, indeksy, transakcje i współbieżność w bazach – podstawa każdej rozmowy backendowej i każdej aplikacji Django."
+    verified: "2026-12-18: cs50.harvard.edu/sql/faqs: termin 30.06.2027 UTC, certyfikat za ≥70% w każdym zadaniu; /certificate: certyfikat darmowy; strona główna: 7 tygodni, OpenCourseWare za darmo."
+    priority: core
+
+  - id: fcc-relational-databases
+    title: "Relational Databases Certification"
+    provider: "freeCodeCamp"
+    url: "https://www.freecodecamp.org/learn/relational-databases-v9/"
+    area: python
+    certificate: free
+    certificate_note: "Darmowa certyfikacja: 5 projektów certyfikacyjnych + quizy modułów (18/20) + egzamin 50 pytań w aplikacji Exam Environment (tylko laptop/desktop, bez AI, 1 podejście na tydzień)."
+    hours: "kilkadziesiąt godzin (freeCodeCamp nie podaje dokładnie)"
+    level: start
+    when: "2027-05"
+    why: "Praktyka Bash + PostgreSQL w prawdziwym terminalu i 5 projektów do pokazania. Dobre utrwalenie po CS50 SQL, jeśli chcesz drugi certyfikat z baz."
+    verified: "2026-12-18: freecodecamp.org/news/freecodecamps-new-relational-databases-certification-is-now-live: certyfikacja darmowa, 5 projektów, egzamin 50 pytań w aplikacji desktopowej."
+    priority: optional
+
+  - id: use-the-index-luke
+    title: "Use The Index, Luke! (SQL Performance Explained – wersja web)"
+    provider: "Markus Winand"
+    url: "https://use-the-index-luke.com/"
+    area: python
+    certificate: none
+    certificate_note: "Darmowa książka online, bez certyfikatu."
+    hours: "ok. 10–15 h czytania"
+    level: średni
+    when: "2027-05"
+    why: "Jak naprawdę działają indeksy B-tree, JOIN-y i paginacja w PostgreSQL – pytania o wolne zapytania padają na rozmowach backend/SRE."
+    verified: "2026-12-18: use-the-index-luke.com: darmowa wersja web książki SQL Performance Explained; spis treści: indeksy, WHERE, JOIN, sortowanie, paginacja; PostgreSQL/MySQL i inne."
+    priority: optional
+
+  # ------------------------------------------------------------------ Algorytmy
+  - id: mit-6006
+    title: "MIT 6.006 Introduction to Algorithms (Spring 2020)"
+    provider: "MIT OpenCourseWare"
+    url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    area: algorithms
+    certificate: none
+    certificate_note: "OCW nie wydaje certyfikatów; materiały darmowe (CC BY-NC-SA 4.0)."
+    hours: "ok. 60–80 h (wykłady + wybrane zestawy zadań)"
+    level: średni
+    when: "2027-01"
+    why: "Solidna teoria: złożoność, haszowanie, drzewa, grafy, programowanie dynamiczne – z zadaniami i rozwiązaniami egzaminów. Daje zrozumienie, na którym potem stoi NeetCode."
+    verified: "2026-12-18: strona OCW kursu: wykłady wideo, zestawy zadań z rozwiązaniami, egzaminy z rozwiązaniami, licencja CC BY-NC-SA 4.0, brak certyfikatu."
+    priority: core
+
+  - id: neetcode-150
+    title: "NeetCode Roadmap / NeetCode 150"
+    provider: "NeetCode"
+    url: "https://neetcode.io/roadmap"
+    area: algorithms
+    certificate: none
+    certificate_note: "Bez certyfikatu. Za darmo: listy Blind 75 / NeetCode 150 / 250 z wideo-rozwiązaniami i roadmapa. NeetCode Pro (119 USD/rok) NIE jest potrzebny."
+    hours: "ok. 150–250 h rozłożone na 2027–2028 (codziennie 1–2 zadania)"
+    level: średni
+    when: "2027-03"
+    why: "Najpopularniejsza lista zadań pod rozmowy w Big Tech, pogrupowana według wzorców. Zacznij w marcu 2027 i rób regularnie aż do rozmów."
+    verified: "2026-12-18: neetcode.io/pro: ceny Pro (119 USD/rok, 297 USD lifetime); prachub.com/resources/neetcode-pricing: darmowe listy NeetCode 150/250 z wideo, roadmapa, śledzenie postępów."
+    priority: core
+
+  # ------------------------------------------------------------------ Linux, sieć, OS
+  - id: missing-semester
+    title: "The Missing Semester of Your CS Education (2026)"
+    provider: "MIT CSAIL"
+    url: "https://missing.csail.mit.edu/"
+    area: cs
+    certificate: none
+    certificate_note: "Bez certyfikatu; materiały i nagrania za darmo (CC BY-NC-SA)."
+    hours: "9 wykładów, ok. 15–20 h z ćwiczeniami"
+    level: start
+    when: "2026-12"
+    why: "Shell, Git, debugowanie, pakowanie i wysyłka kodu, jakość kodu – narzędzia, których używa się codziennie w pracy, a których nikt nie uczy na studiach."
+    verified: "2026-12-18: missing.csail.mit.edu: edycja 2026 (wykłady 12–23.01), 9 tematów (shell, Git, debugging, packaging, agentic coding…), licencja CC BY-NC-SA, brak certyfikatu."
+    priority: core
+
+  - id: lfs101-intro-linux
+    title: "Introduction to Linux (LFS101)"
+    provider: "The Linux Foundation"
+    url: "https://training.linuxfoundation.org/training/introduction-to-linux/"
+    area: cs
+    certificate: free
+    certificate_note: "Darmowa odznaka Credly za ≥70% w egzaminie końcowym. Kurs 0 USD (logowanie przez LF My Portal)."
+    hours: "60 h materiału (we własnym tempie)"
+    level: start
+    when: "2027-03"
+    why: "Pełne podstawy Linuksa (system plików, procesy, uprawnienia, sieć, skrypty Bash) od organizacji, która robi certyfikaty LFCS/CKA. Odznaka do LinkedIn."
+    verified: "2026-12-18: strona kursu LF: cena 0 USD, 60 h, digital badge; Credly: odznaka za 70% w egzaminie końcowym."
+    priority: core
+
+  - id: linux-upskill-challenge
+    title: "Linux Upskill Challenge"
+    provider: "linuxupskillchallenge.org (społeczność)"
+    url: "https://linuxupskillchallenge.org/"
+    area: cs
+    certificate: none
+    certificate_note: "Brak certyfikatów (strona: „nie ma ich w tej chwili”). Kurs w 100% darmowy i open source."
+    hours: "20 lekcji × 1–2 h"
+    level: start
+    when: "2027-02"
+    why: "Praktyczna administracja zdalnym serwerem z wiersza poleceń przez 20 dni roboczych – lekkie zajęcie na sesję egzaminacyjną. Serwer: darmowa lokalna maszyna wirtualna, WSL lub Killercoda (pilnuj, żeby nie zostawić płatnego VPS)."
+    verified: "2026-12-18: linuxupskillchallenge.org/how-this-works: darmowy, 20 dni roboczych, 1–2 h dziennie, start w pierwszy poniedziałek miesiąca lub we własnym tempie, brak certyfikatów."
+    priority: optional
+
+  - id: cisco-networking-basics
+    title: "Networking Basics"
+    provider: "Cisco Networking Academy"
+    url: "https://www.netacad.com/courses/networking-basics"
+    area: cs
+    certificate: free
+    certificate_note: "Darmowa odznaka Credly za ≥70% w końcowym egzaminie (comprehensive exam) Cisco NetAcad."
+    hours: "ok. 20–25 h"
+    level: start
+    when: "2027-04"
+    why: "TCP/IP, adresacja, DNS, DHCP, Ethernet – bez tego nie da się debugować problemów sieciowych na rozmowach SRE („co się dzieje, gdy wpiszesz URL…”)."
+    verified: "2026-12-18: netacad.com: darmowy kurs online; credly.com/org/cisco/badge/networking-basics: odznaka darmowa, próg 70% w egzaminie końcowym."
+    priority: core
+
+  - id: cs50x
+    title: "CS50x 2026: CS50's Introduction to Computer Science"
+    provider: "Harvard University (CS50)"
+    url: "https://cs50.harvard.edu/x/"
+    area: cs
+    certificate: free
+    certificate_note: "Darmowy CS50 Certificate za ≥70% w każdym wymaganym zadaniu. Termin edycji 2026 wg weryfikacji z 2026-12-18: 30.06.2027 23:59 UTC – sprawdź cs50.harvard.edu/x/faqs przed startem, bo zasady przenoszenia postępów zależą od edycji."
+    hours: "11 tygodni, ok. 100–150 h"
+    level: start
+    when: "2027-03"
+    why: "C, pamięć, wskaźniki, struktury danych, SQL i web – fundamenty informatyki, o które pytają w Big Tech. Rób, jeśli masz luki z podstaw; inaczej wystarczy MIT 6.006 + OSTEP."
+    verified: "2026-12-18: cs50.harvard.edu/x: edycja CS50x 2026, darmowe OCW; CS50 Certificate za ≥70% na każdym zadaniu, termin 30.06.2027 UTC (zweryfikowane wcześniej tego dnia)."
+    priority: optional
+
+  - id: ostep
+    title: "Operating Systems: Three Easy Pieces (OSTEP)"
+    provider: "Remzi & Andrea Arpaci-Dusseau (Univ. of Wisconsin)"
+    url: "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    area: cs
+    certificate: none
+    certificate_note: "Darmowa książka (PDF), bez certyfikatu."
+    hours: "ok. 30–40 h (wybrane rozdziały: procesy, pamięć wirtualna, współbieżność, system plików)"
+    level: średni
+    when: "2027-05"
+    why: "Najlepsze darmowe wprowadzenie do systemów operacyjnych – procesy, wątki, blokady, I/O. Pytania o to padają na rozmowach SRE/infra."
+    verified: "2026-12-18: pages.cs.wisc.edu/~remzi/OSTEP: książka „is and will always be free” w PDF; części: wirtualizacja, współbieżność, trwałość, bezpieczeństwo; brak certyfikatu."
+    priority: optional
+
+  # ------------------------------------------------------------------ DevOps i chmura
+  - id: github-foundations
+    title: "GitHub Foundations Certification"
+    provider: "GitHub (GitHub Education)"
+    url: "https://education.github.com/experiences/foundations_certificate"
+    area: devops
+    certificate: free
+    certificate_note: "Egzamin normalnie płatny; zweryfikowani studenci GitHub Education mogą dostać darmowy voucher w Student Developer Pack – „while supplies last”. Bez vouchera nie płać."
+    hours: "ok. 10–15 h nauki + egzamin"
+    level: start
+    when: "2027-06"
+    why: "Lekki, oficjalny certyfikat z Gita/GitHuba na miesiąc sesji. Status studenta (do 06.2028) to Twoja przepustka do darmowego vouchera – wykorzystaj go, póki go masz."
+    verified: "2026-12-18: education.github.com/experiences/foundations_certificate: darmowy voucher dla zweryfikowanych studentów GitHub Education w Student Developer Pack, while supplies last."
+    priority: optional
+
+  - id: devops-with-docker
+    title: "DevOps with Docker"
+    provider: "University of Helsinki (MOOC.fi)"
+    url: "https://devopswithdocker.com/"
+    area: devops
+    certificate: free
+    certificate_note: "Kurs darmowy, 3 części (Docker basics, Docker Compose, Security & Optimization), osobne zaliczenia/certyfikaty części i ECTS przez Open University (dawniej 1+1+1 ECTS). Strona kursu (courses.mooc.fi) renderuje się w JS i nie dała się odczytać automatycznie – potwierdź warunki certyfikatu po zalogowaniu."
+    hours: "do ok. 75 h (3 ECTS)"
+    level: start
+    when: "2027-05"
+    why: "Konteneryzacja aplikacji (Dockerfile, Compose, sieci, wolumeny, optymalizacja obrazów) na projektach – podstawa pracy DevOps/backend i wejście do Kubernetesa."
+    verified: "2026-12-18: devopswithdocker.com przekierowuje na courses.mooc.fi/…/devops-with-docker-spring-2026; repo uczestnika edycji 2026 (github.com/hasithaea/DevOps-with-Docker) pokazuje certyfikaty 3 modułów; Class Central: darmowy, do 75 h. Treść strony mooc.fi nieczytelna bez JS."
+    priority: core
+
+  - id: fullstackopen-cicd
+    title: "Full Stack Open – część 11: CI/CD (GitHub Actions)"
+    provider: "University of Helsinki"
+    url: "https://fullstackopen.com/en/"
+    area: devops
+    certificate: free
+    certificate_note: "Full Stack Open jest „totally free of charge”; darmowy certyfikat za wystarczającą liczbę zadań (bez zapisu do Open University). Część 11 (CI/CD) daje osobny 1 ECTS (CSM14112), obsługa przeniesiona na courses.mooc.fi."
+    hours: "ok. 25 h (1 ECTS)"
+    level: średni
+    when: "2027-07"
+    why: "Pipeline CI/CD w GitHub Actions: testy, lint, build, deploy, wersjonowanie, ochrona gałęzi. Wystarczy sama część 11 – reszta kursu (React) jest opcjonalna dla Twojego celu."
+    verified: "2026-12-18: fullstackopen.com/en/part0/general_info: kurs darmowy, certyfikat darmowy, część 11 CI/CD = 1 ECTS (CSM14112), część 12 kontenery = 1 ECTS, przeniesione na courses.mooc.fi."
+    priority: optional
+
+  - id: lfs162-devops-sre
+    title: "Introduction to DevOps and Site Reliability Engineering (LFS162)"
+    provider: "The Linux Foundation"
+    url: "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/"
+    area: devops
+    certificate: free
+    certificate_note: "Darmowa odznaka Credly za ≥70% w egzaminie końcowym. Dostęp do kursu 90 dni od zapisu."
+    hours: "10–12 h"
+    level: start
+    when: "2027-07"
+    why: "Mapa całego świata DevOps/SRE: CI/CD, IaC, kontenery, observability, SLO – porządkuje to, czego uczysz się osobno, i daje słownictwo na rozmowy."
+    verified: "2026-12-18: strona kursu LF: 0 USD, 10–12 h, digital badge, dostęp 90 dni; credly.com (LFS162): odznaka darmowa, ≥70% w egzaminie końcowym."
+    priority: core
+
+  - id: lfs158-intro-kubernetes
+    title: "Introduction to Kubernetes (LFS158)"
+    provider: "The Linux Foundation"
+    url: "https://training.linuxfoundation.org/training/introduction-to-kubernetes/"
+    area: devops
+    certificate: free
+    certificate_note: "Darmowa odznaka Credly za ≥70% w egzaminie końcowym. Dostęp do kursu 90 dni."
+    hours: "15–20 h"
+    level: start
+    when: "2027-08"
+    why: "Teoria Kubernetesa (architektura, Pody, Deploymenty, Service, ConfigMap) w pigułce przed praktycznym DevOps with Kubernetes."
+    verified: "2026-12-18: strona kursu LF: 0 USD, 15–20 h, digital badge, dostęp 90 dni; odznaka za 70% w egzaminie (zweryfikowane wcześniej tego dnia)."
+    priority: core
+
+  - id: devops-with-kubernetes
+    title: "DevOps with Kubernetes"
+    provider: "University of Helsinki (MOOC.fi)"
+    url: "https://devopswithkubernetes.com/"
+    area: devops
+    certificate: free
+    certificate_note: "Wg Class Central: darmowy certyfikat ukończenia po oddaniu ćwiczeń z części 1–5, bez egzaminu; 5 ECTS dla studentów UH / przez Open University. Strona kursu (courses.mooc.fi) renderuje się w JS – potwierdź warunki po zalogowaniu."
+    hours: "ok. 95 h (5 ECTS)"
+    level: średni
+    when: "2027-09"
+    why: "Najlepszy darmowy praktyczny kurs Kubernetesa: deploymenty, sieć, storage, monitoring, GitOps, serverless – projekt, który pokażesz na rozmowie DevOps/SRE/Platform."
+    verified: "2026-12-18: devopswithkubernetes.com przekierowuje na courses.mooc.fi/…/devops-with-kubernetes-2026; classcentral.com/report/best-kubernetes-courses: darmowy, certyfikat za ćwiczenia z części 1–5, 5 ECTS, 95 h; repo uczestnika 2026 potwierdza 5 ECTS."
+    priority: core
+
+  - id: terraform-get-started-docker
+    title: "Terraform: Get Started (Docker)"
+    provider: "HashiCorp Developer"
+    url: "https://developer.hashicorp.com/terraform/tutorials/docker-get-started"
+    area: devops
+    certificate: none
+    certificate_note: "Darmowe tutoriale bez certyfikatu. Certyfikat Terraform Associate jest płatny – nie jest potrzebny."
+    hours: "7 tutoriali, ok. 1 h + własne ćwiczenia (ok. 10 h)"
+    level: start
+    when: "2027-10"
+    why: "Infrastructure as Code na lokalnym Dockerze – bez konta w chmurze i bez ryzyka rachunku. Potem przenieś to samo na darmowe zasoby AWS."
+    verified: "2026-12-18: developer.hashicorp.com/terraform/tutorials/docker-get-started: 7 tutoriali, ok. 35 min, Docker lokalnie, bez płatnego konta w chmurze."
+    priority: core
+
+  - id: lfel1009-opentofu
+    title: "Getting Started with OpenTofu (LFEL1009)"
+    provider: "The Linux Foundation"
+    url: "https://training.linuxfoundation.org/express-learning/getting-started-with-opentofu-lfel1009/"
+    area: devops
+    certificate: free
+    certificate_note: "Darmowa odznaka Credly za ≥70% w egzaminie końcowym. Dostęp 30 dni."
+    hours: "60–90 min"
+    level: start
+    when: "2027-10"
+    why: "Krótki kurs open-source'owego odpowiednika Terraforma z darmową odznaką – szybko potwierdza umiejętność IaC w CV."
+    verified: "2026-12-18: strona kursu LF: 0 USD, 60–90 min, digital badge, dostęp 30 dni; credly.com (LFEL1009): odznaka darmowa, ≥70% w egzaminie końcowym."
+    priority: optional
+
+  - id: aws-cloud-practitioner-essentials
+    title: "AWS Cloud Practitioner Essentials"
+    provider: "AWS Skill Builder"
+    url: "https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7"
+    area: devops
+    certificate: none
+    certificate_note: "Kurs cyfrowy w darmowej części Skill Builder; strona nie wspomina o certyfikacie ukończenia. Egzamin AWS Certified Cloud Practitioner jest płatny."
+    hours: "ok. 13 h (12 h 45 min)"
+    level: start
+    when: "2027-11"
+    why: "Podstawy AWS (EC2, S3, VPC, IAM, model odpowiedzialności) – wspólny język z zespołami chmurowymi i przygotowanie do darmowych mikropoświadczeń AWS."
+    verified: "2026-12-18: aws.amazon.com/training/course-descriptions/cloud-practitioner-essentials: 12 h 45 min, link do Skill Builder; blog AWS „make the most of free training”: kurs w darmowym szkoleniu cyfrowym; brak informacji o certyfikacie ukończenia."
+    priority: core
+
+  - id: lfs148-opentelemetry
+    title: "Getting Started with OpenTelemetry (LFS148)"
+    provider: "The Linux Foundation"
+    url: "https://training.linuxfoundation.org/training/getting-started-with-opentelemetry-lfs148/"
+    area: devops
+    certificate: free
+    certificate_note: "Darmowa odznaka Credly za ≥70% w egzaminie końcowym."
+    hours: "8–10 h"
+    level: start
+    when: "2027-11"
+    why: "Observability (trace'y, metryki, logi) to rdzeń pracy SRE; OpenTelemetry to obecny standard instrumentacji aplikacji, także w Pythonie/Django."
+    verified: "2026-12-18: strona kursu LF: 0 USD, 8–10 h, beginner, digital badge; credly.com (LFS148): odznaka darmowa, 70% w egzaminie końcowym."
+    priority: core
+
+  - id: aws-microcredentials
+    title: "AWS Microcredentials (np. Serverless Demonstrated, Incident Response Demonstrated)"
+    provider: "AWS Skill Builder"
+    url: "https://skillbuilder.aws/category/type/microcredentials"
+    area: devops
+    certificate: free
+    certificate_note: "Od 23.04.2026 darmowe dla wszystkich (bez subskrypcji Skill Builder). Egzamin praktyczny w udostępnionym środowisku AWS, bez pytań testowych – nie potrzebujesz własnego konta ani karty."
+    hours: "ok. 10–20 h przygotowania na jedno mikropoświadczenie"
+    level: średni
+    when: "2027-12"
+    why: "Darmowy, praktyczny dowód umiejętności w AWS – zamiast płatnego egzaminu Cloud Practitioner. Dla SRE najbardziej pasuje Incident Response, dla backendu Serverless."
+    verified: "2026-12-18: aws.amazon.com/blogs/training-and-certification/microcredentials-from-aws-are-now-free-heres-why-that-matters: darmowe od 23.04.2026, hands-on w żywym środowisku AWS, lista: Serverless, Agentic AI, Application Networking, Incident Response."
+    priority: optional
+
+  - id: google-sre-books
+    title: "Site Reliability Engineering + The Site Reliability Workbook"
+    provider: "Google (sre.google)"
+    url: "https://sre.google/books/"
+    area: devops
+    certificate: none
+    certificate_note: "Darmowe do czytania online, bez certyfikatu (2. wydanie SRE tylko płatne)."
+    hours: "ok. 20–30 h (rozdziały o SLO, monitoringu, on-call, postmortemach)"
+    level: średni
+    when: "2027-12"
+    why: "Źródło pojęć SRE (SLI/SLO, error budget, toil, postmortem bez szukania winnych), o które pytają na rozmowach SRE w Google i nie tylko."
+    verified: "2026-12-18: sre.google/books: „Read online” dla Site Reliability Engineering (1. wyd.), The Site Reliability Workbook i Building Secure & Reliable Systems; 2. wydanie tylko do kupienia."
+    priority: core
+
+  # ------------------------------------------------------------------ System design
+  - id: system-design-primer
+    title: "The System Design Primer"
+    provider: "Donne Martin (GitHub, open source)"
+    url: "https://github.com/donnemartin/system-design-primer"
+    area: system-design
+    certificate: none
+    certificate_note: "Darmowe repozytorium open source, bez certyfikatu."
+    hours: "ok. 30–40 h"
+    level: średni
+    when: "2028-02"
+    why: "Kompendium pojęć (skalowanie, cache, bazy, CAP, kolejki, load balancery) z zadaniami i rozwiązaniami oraz fiszkami Anki – idealne do powtórek przed rozmowami."
+    verified: "2026-12-18: github.com/donnemartin/system-design-primer: projekt open source, indeks tematów, 8 zadań system design z rozwiązaniami, talie Anki."
+    priority: core
+
+  - id: hello-interview-system-design
+    title: "System Design in a Hurry"
+    provider: "Hello Interview"
+    url: "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction"
+    area: system-design
+    certificate: none
+    certificate_note: "Bez certyfikatu. Przewodnik darmowy; materiały premium (oznaczone kłódką) są płatne i według autorów niepotrzebne."
+    hours: "ok. 15–25 h"
+    level: średni
+    when: "2028-03"
+    why: "Aktualny, praktyczny schemat prowadzenia rozmowy system design (framework odpowiedzi, kluczowe technologie, wzorce, rozbiory typu Bitly/Uber) pisany przez byłych rekruterów z FAANG."
+    verified: "2026-12-18: hellointerview.com/learn/system-design/in-a-hurry/introduction: premium „in no way required for this course”, treści premium oznaczone kłódką; zakres: framework, core concepts, technologie, wzorce, rozbiory pytań."
+    priority: core
+
+  # ------------------------------------------------------------------ Rozmowy rekrutacyjne
+  - id: grind-75
+    title: "Grind 75"
+    provider: "Tech Interview Handbook (Yangshun Tay)"
+    url: "https://www.techinterviewhandbook.org/grind75/"
+    area: interview
+    certificate: none
+    certificate_note: "Bez certyfikatu. Lista 75 (do 169) zadań LeetCode, podstawowe 75 bez zadań premium."
+    hours: "konfigurowalnie, np. 8 tygodni × 8–10 h"
+    level: średni
+    when: "2028-01"
+    why: "Plan powtórek zadań dopasowany do liczby godzin tygodniowo – na finiszu przed rozmowami po NeetCode 150, żeby odświeżyć wzorce pod presją czasu."
+    verified: "2026-12-18: techinterviewhandbook.org/grind75/about: 169 wybranych zadań, top 75 bez premium, plan dopasowany do godzin, trudności i tematów."
+    priority: core
+
+  - id: tech-interview-handbook
+    title: "Tech Interview Handbook"
+    provider: "Yangshun Tay (open source)"
+    url: "https://www.techinterviewhandbook.org/"
+    area: interview
+    certificate: none
+    certificate_note: "Darmowy i open source, bez certyfikatu."
+    hours: "ok. 10–15 h"
+    level: start
+    when: "2028-02"
+    why: "CV, rozmowa przy kodowaniu, pytania behawioralne, negocjacja ofert – wszystko, czego nie ma w kursach technicznych, od twórcy Blind 75 (ex-Meta)."
+    verified: "2026-12-18: techinterviewhandbook.org: „Free and open source”, „Free to read: 100%”; zakres: CV, coding interview, system design, behavioral, oferty."
+    priority: core

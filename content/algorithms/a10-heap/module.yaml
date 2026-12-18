@@ -1,0 +1,33 @@
+id: a10-heap
+title: "Kopiec (heap)"
+track: algorithms
+order: 10
+prerequisites: [a09-drzewa]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Kth Largest Element in a Stream
+  url: https://leetcode.com/problems/kth-largest-element-in-a-stream/
+  site: LeetCode
+  difficulty: easy
+- title: Last Stone Weight
+  url: https://leetcode.com/problems/last-stone-weight/
+  site: LeetCode
+  difficulty: easy
+- title: K Closest Points to Origin
+  url: https://leetcode.com/problems/k-closest-points-to-origin/
+  site: LeetCode
+  difficulty: medium
+- title: Kth Largest Element in an Array
+  url: https://leetcode.com/problems/kth-largest-element-in-an-array/
+  site: LeetCode
+  difficulty: medium
+- title: Task Scheduler
+  url: https://leetcode.com/problems/task-scheduler/
+  site: LeetCode
+  difficulty: medium
+- title: Find Median from Data Stream
+  url: https://leetcode.com/problems/find-median-from-data-stream/
+  site: LeetCode
+  difficulty: hard

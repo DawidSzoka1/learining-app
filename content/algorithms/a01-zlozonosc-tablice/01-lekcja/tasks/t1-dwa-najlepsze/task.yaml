@@ -1,0 +1,14 @@
+id: a01-zlozonosc-tablice.l01.t1-dwa-najlepsze
+title: Dwa najlepsze wyniki
+difficulty: easy
+entrypoints:
+- dwa_najlepsze
+limits:
+  time_s: 10
+hints:
+- 'Wystarczą dwie zmienne: największy i drugi największy dotąd.'
+- Co ma się stać, gdy nowa liczba jest większa od największej? A gdy tylko od drugiej?
+- 'Nowy rekord spycha dotychczasowy rekord na drugie miejsce: `pierwszy, drugi = x, pierwszy`.'
+complexity:
+  czas: O(n)
+  pamięć: O(1)

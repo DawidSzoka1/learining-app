@@ -1,0 +1,16 @@
+id: a09-drzewa.l01.t4-czy-drzewo-wyszukiwania
+title: Czy to poprawne drzewo wyszukiwania
+difficulty: medium
+entrypoints:
+- czy_drzewo_wyszukiwania
+limits:
+  time_s: 10
+hints:
+- Porównanie węzła tylko z dziećmi nie wystarczy. Narysuj drzewo, w którym wnuk łamie regułę.
+- Każdy węzeł musi się zmieścić w przedziale wyznaczonym przez wszystkich przodków.
+- 'Przekazuj w dół granice (dół, góra): w lewo idziesz z górą równą wartości węzła, w prawo z dołem równym wartości
+  węzła. Albo sprawdź, czy inorder jest ściśle rosnący.'
+pattern: DFS z przedziałem dozwolonych wartości (albo inorder)
+complexity:
+  czas: O(n)
+  pamięć: O(h)

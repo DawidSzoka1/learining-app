@@ -1,0 +1,15 @@
+id: a04-two-pointers.l01.t4-kwadraty-rosnaco
+title: Kwadraty w kolejności
+difficulty: medium
+entrypoints:
+- kwadraty_rosnaco
+limits:
+  time_s: 10
+hints:
+- Gdzie w posortowanej liście z ujemnymi liczbami jest największy kwadrat?
+- Na jednym z końców. Porównuj `abs` z lewego i prawego końca.
+- 'Wypełniaj wynik od tyłu: większy kwadrat na pozycję `k`, potem `k -= 1`.'
+pattern: dwa wskaźniki z dwóch końców, wynik od tyłu
+complexity:
+  czas: O(n)
+  pamięć: O(n) na wynik

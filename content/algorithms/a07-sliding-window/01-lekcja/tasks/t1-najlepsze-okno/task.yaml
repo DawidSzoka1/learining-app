@@ -1,0 +1,16 @@
+id: a07-sliding-window.l01.t1-najlepsze-okno
+title: Najbardziej obciążone minuty
+difficulty: easy
+entrypoints:
+- najlepsze_okno
+limits:
+  time_s: 10
+hints:
+- Czym różnią się sumy dwóch sąsiednich okien o długości k?
+- Jeden element wchodzi z prawej, jeden wypada z lewej. Resztę sumy masz już policzoną.
+- Policz sumę pierwszych k, potem `suma += liczby[prawo] - liczby[prawo - k]` i zapamiętuj maksimum. Lista krótsza
+  niż k daje `None`.
+pattern: stałe okno (aktualizacja sumy)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

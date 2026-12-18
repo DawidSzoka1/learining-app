@@ -1,0 +1,15 @@
+id: a02-hash-mapy.l01.t3-zbuduj-slownik
+title: Słownik tokenów i kodowanie
+difficulty: easy
+entrypoints:
+- zbuduj_slownik
+- zakoduj
+limits:
+  time_s: 10
+hints:
+- Numer nowego słowa to aktualna liczba słów w słowniku.
+- Dodawaj tylko słowa, których jeszcze nie ma (`if s not in slownik`).
+- '`slownik.get(s, -1)` zwraca -1 dla nieznanego słowa.'
+complexity:
+  czas: O(liczba słów)
+  pamięć: O(liczba różnych słów)

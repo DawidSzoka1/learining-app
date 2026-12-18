@@ -1,0 +1,30 @@
+# Ścieżki nauki (format: docs/04-format-tresci.md). Kolejność = kolejność w aplikacji.
+tracks:
+  - id: start
+    title: "Jak się uczyć"
+    description: "Metoda nauki oparta na badaniach: powtórki, sprawdzanie się, praktyka. Przeczytaj najpierw."
+    icon: "🧭"
+  - id: algorithms
+    title: "Algorytmy i struktury danych (Python)"
+    description: "Główny filtr na rozmowach w Big Tech. Teoria, zadania z testami, potem NeetCode 150."
+    icon: "🧮"
+  - id: cs
+    title: "Podstawy systemów: Linux, sieć, OS"
+    description: "Zakres rozmów SRE/infra i pytań „co się dzieje, gdy…”."
+    icon: "🐧"
+  - id: devops
+    title: "DevOps i chmura"
+    description: "Docker, CI/CD, Kubernetes, Terraform, AWS, observability."
+    icon: "⚙️"
+  - id: python
+    title: "Python i backend"
+    description: "Python na poziomie rozmów i pracy: typy, testy, współbieżność, bazy danych."
+    icon: "🐍"
+  - id: system-design
+    title: "System design"
+    description: "Projektowanie systemów: skalowanie, cache, kolejki, bazy, odporność."
+    icon: "🏗️"
+  - id: interview
+    title: "Rozmowy rekrutacyjne"
+    description: "Jak rozmawiać przy kodowaniu, pytania behawioralne (STAR), CV i aplikowanie."
+    icon: "🎤"

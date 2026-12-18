@@ -1,0 +1,17 @@
+id: a12-backtracking.l01.t3-dobor-maszyn
+title: Dobór maszyn
+difficulty: medium
+entrypoints:
+- dobor_maszyn
+limits:
+  time_s: 10
+hints:
+- Jak nie wygenerować tego samego zestawu w dwóch kolejnościach, np. [2, 3, 2] i [2, 2, 3]?
+- 'Dobieraj maszyny w kolejności niemalejących mocy: po maszynie o indeksie i wolno brać tylko maszyny o indeksie
+  ≥ i.'
+- 'Funkcja `idz(start, reszta)`: dla `i` od `start` dopisz `moce[i]` i wywołaj `idz(i, reszta - moce[i])`. Przy
+  posortowanych mocach przerwij pętlę, gdy `moce[i] > reszta`.'
+pattern: 'backtracking: kombinacje z powtórzeniami (indeks startowy)'
+complexity:
+  czas: wykładniczy względem cel / min(moce)
+  pamięć: O(cel / min(moce)) poza wynikiem

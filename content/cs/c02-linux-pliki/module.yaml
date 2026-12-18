@@ -1,0 +1,15 @@
+id: c02-linux-pliki
+title: "Linux: pliki, uprawnienia i użytkownicy"
+track: cs
+order: 2
+prerequisites: [c01-linux-procesy]
+description: "FHS, i-węzły, dowiązania, uprawnienia rwx i zapis liczbowy, umask, bity specjalne, użytkownicy i grupy, su i sudo."
+estimated_hours: 2
+interview_tags: [sre, linux]
+resources:
+  - title: "The Linux Command Line, rozdz. 9 „Permissions”"
+    url: "https://linuxcommand.org/tlcl.php"
+    kind: book
+  - title: "Linux Journey: Inodes"
+    url: "https://linuxjourney.com/lesson/inodes"
+    kind: article

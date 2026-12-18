@@ -1,0 +1,17 @@
+id: a12-backtracking.l01.t5-slowo-na-planszy
+title: Słowo na planszy
+difficulty: medium
+entrypoints:
+- slowo_na_planszy
+limits:
+  time_s: 10
+hints:
+- Słowo może zaczynać się na dowolnym polu. Z każdego pola z pierwszą literą spróbuj ułożyć resztę.
+- Funkcja `idz(w, k, i)` sprawdza, czy od pola (w, k) da się ułożyć słowo od litery i. Odrzuć pole poza planszą,
+  zajęte albo z inną literą.
+- Przed zejściem do sąsiadów oznacz pole jako zajęte (np. w zbiorze), a po powrocie je zwolnij. Gdy `i == len(slowo)`,
+  zwróć True.
+pattern: DFS z cofaniem na siatce
+complexity:
+  czas: O(W · K · 3ᴸ), L to długość słowa
+  pamięć: O(L)

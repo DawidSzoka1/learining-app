@@ -1,0 +1,16 @@
+id: a02-hash-mapy.l01.t5-najdluzszy-ciag-numerow
+title: Najdłuższy ciąg numerów
+difficulty: medium
+entrypoints:
+- najdluzszy_ciag_numerow
+limits:
+  time_s: 10
+hints:
+- 'Wrzuć numery do zbioru: sprawdzanie `x in zbior` jest O(1).'
+- Ciąg liczysz tylko od jego początku. Jak poznać, że x jest początkiem?
+- x jest początkiem, gdy `x - 1` nie ma w zbiorze. Wtedy idziesz x+1, x+2, … Każdą liczbę odwiedzasz najwyżej dwa
+  razy.
+pattern: zbiór + liczenie tylko od początków ciągów
+complexity:
+  czas: O(n)
+  pamięć: O(n)

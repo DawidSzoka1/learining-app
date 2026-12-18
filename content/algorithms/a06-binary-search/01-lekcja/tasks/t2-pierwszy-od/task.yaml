@@ -1,0 +1,18 @@
+id: a06-binary-search.l01.t2-pierwszy-od
+title: Logi od danej chwili
+difficulty: easy
+entrypoints:
+- pierwszy_od
+limits:
+  time_s: 10
+hints:
+- Znalezienie dowolnego wystąpienia i cofanie się w lewo jest O(n), gdy wartości się powtarzają. Jakiego warunku
+  szukasz?
+- Warunek `czasy[i] >= t` jest fałszywy na początku listy i prawdziwy od pewnego miejsca do końca. Szukasz pierwszego
+  `True`.
+- 'Przedział `[0, len(czasy))`: gdy warunek w środku jest prawdziwy, `prawo = srodek`, inaczej `lewo = srodek +
+  1`. Zwróć `lewo`.'
+pattern: 'binary search: pierwszy prawdziwy (lower bound)'
+complexity:
+  czas: O(log n)
+  pamięć: O(1)

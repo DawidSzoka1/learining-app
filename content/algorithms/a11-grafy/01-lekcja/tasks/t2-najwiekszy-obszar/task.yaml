@@ -1,0 +1,16 @@
+id: a11-grafy.l01.t2-najwiekszy-obszar
+title: Największy zajęty obszar
+difficulty: easy
+entrypoints:
+- najwiekszy_obszar
+limits:
+  time_s: 10
+hints:
+- 'Siatka to graf: pole to wierzchołek, a sąsiedzi to pola obok w czterech kierunkach.'
+- Z każdej jeszcze nieodwiedzonej jedynki startuj przejście, które policzy pola całego obszaru.
+- Odwiedzone pola zapisuj w zbiorze `(w, k)` w chwili dodania na stos albo do kolejki. Sprawdzaj granice siatki
+  przed odczytem.
+pattern: spójne składowe na siatce (flood fill)
+complexity:
+  czas: O(wiersze × kolumny)
+  pamięć: O(wiersze × kolumny)

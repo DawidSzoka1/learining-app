@@ -1,0 +1,33 @@
+id: a01-zlozonosc-tablice
+title: "Złożoność O(n) i tablice"
+track: algorithms
+order: 1
+prerequisites: []
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Concatenation of Array
+  url: https://leetcode.com/problems/concatenation-of-array/
+  site: LeetCode
+  difficulty: easy
+- title: Remove Element
+  url: https://leetcode.com/problems/remove-element/
+  site: LeetCode
+  difficulty: easy
+- title: Remove Duplicates from Sorted Array
+  url: https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+  site: LeetCode
+  difficulty: easy
+- title: Range Sum Query - Immutable
+  url: https://leetcode.com/problems/range-sum-query-immutable/
+  site: LeetCode
+  difficulty: easy
+- title: Rotate Array
+  url: https://leetcode.com/problems/rotate-array/
+  site: LeetCode
+  difficulty: medium
+- title: Product of Array Except Self
+  url: https://leetcode.com/problems/product-of-array-except-self/
+  site: LeetCode
+  difficulty: medium

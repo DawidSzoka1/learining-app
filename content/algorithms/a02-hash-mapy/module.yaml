@@ -1,0 +1,37 @@
+id: a02-hash-mapy
+title: "Hash mapy i zbiory"
+track: algorithms
+order: 2
+prerequisites: [a01-zlozonosc-tablice]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Contains Duplicate
+  url: https://leetcode.com/problems/contains-duplicate/
+  site: LeetCode
+  difficulty: easy
+- title: Two Sum
+  url: https://leetcode.com/problems/two-sum/
+  site: LeetCode
+  difficulty: easy
+- title: Valid Anagram
+  url: https://leetcode.com/problems/valid-anagram/
+  site: LeetCode
+  difficulty: easy
+- title: Group Anagrams
+  url: https://leetcode.com/problems/group-anagrams/
+  site: LeetCode
+  difficulty: medium
+- title: Top K Frequent Elements
+  url: https://leetcode.com/problems/top-k-frequent-elements/
+  site: LeetCode
+  difficulty: medium
+- title: Longest Consecutive Sequence
+  url: https://leetcode.com/problems/longest-consecutive-sequence/
+  site: LeetCode
+  difficulty: medium
+- title: Valid Sudoku
+  url: https://leetcode.com/problems/valid-sudoku/
+  site: LeetCode
+  difficulty: medium

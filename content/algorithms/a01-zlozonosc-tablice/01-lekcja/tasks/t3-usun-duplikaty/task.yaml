@@ -1,0 +1,15 @@
+id: a01-zlozonosc-tablice.l01.t3-usun-duplikaty
+title: Usuń duplikaty z posortowanej listy
+difficulty: easy
+entrypoints:
+- usun_duplikaty
+limits:
+  time_s: 10
+hints:
+- '`pop(i)` w środku listy kosztuje O(n). Zamiast usuwać, nadpisuj.'
+- Trzymaj indeks miejsca, w które wpiszesz kolejną unikalną wartość.
+- 'Lista jest posortowana: wartość jest nowa, gdy różni się od ostatnio wpisanej.'
+pattern: dwa wskaźniki (odczyt i zapis)
+complexity:
+  czas: O(n)
+  pamięć: O(1)

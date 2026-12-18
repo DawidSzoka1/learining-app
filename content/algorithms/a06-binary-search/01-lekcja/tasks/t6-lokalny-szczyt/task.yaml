@@ -1,0 +1,17 @@
+id: a06-binary-search.l01.t6-lokalny-szczyt
+title: Lokalny szczyt
+difficulty: medium
+entrypoints:
+- lokalny_szczyt
+limits:
+  time_s: 10
+hints:
+- Lista nie jest posortowana, ale porównanie dwóch sąsiadów też mówi coś o tym, gdzie musi być szczyt.
+- Jeśli `odczyty[srodek] < odczyty[srodek + 1]`, idąc w prawo pod górę w końcu trafisz na szczyt, najpóźniej na
+  końcu listy.
+- W tym przypadku `lewo = srodek + 1`, w przeciwnym `prawo = srodek`. Pętla `while lewo < prawo`, zaczynasz od `prawo
+  = len(odczyty) - 1`.
+pattern: binary search bez sortowania (kierunek z porównania sąsiadów)
+complexity:
+  czas: O(log n)
+  pamięć: O(1)

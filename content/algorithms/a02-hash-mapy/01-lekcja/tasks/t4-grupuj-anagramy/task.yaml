@@ -1,0 +1,16 @@
+id: a02-hash-mapy.l01.t4-grupuj-anagramy
+title: Grupowanie anagramów
+difficulty: medium
+entrypoints:
+- grupuj_anagramy
+limits:
+  time_s: 10
+hints:
+- Anagramy mają coś wspólnego, co da się użyć jako klucz słownika.
+- Posortowane litery słowa są takie same dla wszystkich jego anagramów.
+- '`klucz = ''''.join(sorted(slowo))`; dict zachowuje kolejność wstawiania, więc grupy wyjdą w kolejności pierwszego
+  wystąpienia.'
+pattern: hash mapa z kluczem kanonicznym
+complexity:
+  czas: O(n · k log k), k = długość słowa
+  pamięć: O(n · k)

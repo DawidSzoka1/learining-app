@@ -1,0 +1,15 @@
+id: a04-two-pointers.l01.t1-scal-logi
+title: Dwa posortowane logi
+difficulty: easy
+entrypoints:
+- scal_logi
+limits:
+  time_s: 10
+hints:
+- Po jednym indeksie na każdą listę. Który element powinien trafić do wyniku jako następny?
+- Zawsze mniejszy z `a[i]` i `b[j]`; przesuń indeks listy, z której wziąłeś.
+- Gdy jedna lista się skończy, dopisz resztę drugiej (`wynik.extend(b[j:])`).
+pattern: dwa wskaźniki po dwóch sekwencjach (merge)
+complexity:
+  czas: O(n + m)
+  pamięć: O(n + m) na wynik

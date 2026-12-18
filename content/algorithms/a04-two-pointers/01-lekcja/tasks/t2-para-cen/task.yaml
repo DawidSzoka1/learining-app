@@ -1,0 +1,15 @@
+id: a04-two-pointers.l01.t2-para-cen
+title: Dwa produkty za dokładną kwotę
+difficulty: easy
+entrypoints:
+- para_cen
+limits:
+  time_s: 10
+hints:
+- Lista jest posortowana. Zacznij od najtańszego i najdroższego produktu.
+- 'Suma za mała: którą cenę trzeba zwiększyć? Za duża: którą zmniejszyć?'
+- '`lewy += 1` przy za małej sumie, `prawy -= 1` przy za dużej, pętla `while lewy < prawy`.'
+pattern: dwa wskaźniki z dwóch końców
+complexity:
+  czas: O(n)
+  pamięć: O(1)

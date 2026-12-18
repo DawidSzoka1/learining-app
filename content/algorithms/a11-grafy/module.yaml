@@ -1,0 +1,50 @@
+id: a11-grafy
+title: "Grafy: BFS, DFS, sortowanie topologiczne"
+track: algorithms
+order: 11
+prerequisites: [a10-heap]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Number of Islands
+  url: https://leetcode.com/problems/number-of-islands/
+  site: LeetCode
+  difficulty: medium
+- title: Max Area of Island
+  url: https://leetcode.com/problems/max-area-of-island/
+  site: LeetCode
+  difficulty: medium
+- title: Clone Graph
+  url: https://leetcode.com/problems/clone-graph/
+  site: LeetCode
+  difficulty: medium
+- title: Rotting Oranges
+  url: https://leetcode.com/problems/rotting-oranges/
+  site: LeetCode
+  difficulty: medium
+- title: Pacific Atlantic Water Flow
+  url: https://leetcode.com/problems/pacific-atlantic-water-flow/
+  site: LeetCode
+  difficulty: medium
+- title: Course Schedule
+  url: https://leetcode.com/problems/course-schedule/
+  site: LeetCode
+  difficulty: medium
+- title: Course Schedule II
+  url: https://leetcode.com/problems/course-schedule-ii/
+  site: LeetCode
+  difficulty: medium
+- title: Graph Valid Tree
+  url: https://leetcode.com/problems/graph-valid-tree/
+  site: LeetCode
+  difficulty: medium
+  note: Premium na LeetCode; ta sama treść za darmo na neetcode.io (lista NeetCode 150).
+- title: Redundant Connection
+  url: https://leetcode.com/problems/redundant-connection/
+  site: LeetCode
+  difficulty: medium
+- title: Word Ladder
+  url: https://leetcode.com/problems/word-ladder/
+  site: LeetCode
+  difficulty: hard

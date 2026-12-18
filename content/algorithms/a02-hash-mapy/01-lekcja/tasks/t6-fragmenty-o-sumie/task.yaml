@@ -1,0 +1,15 @@
+id: a02-hash-mapy.l01.t6-fragmenty-o-sumie
+title: Fragmenty o zadanej sumie
+difficulty: medium
+entrypoints:
+- fragmenty_o_sumie
+limits:
+  time_s: 10
+hints:
+- Suma fragmentu i..j to różnica dwóch sum prefiksowych.
+- Fragment kończący się w j ma sumę `cel`, gdy wcześniej wystąpił prefiks równy `prefiks_j - cel`.
+- 'Licz w słowniku, ile razy wystąpił każdy prefiks. Zacznij od `{0: 1}` (pusty prefiks).'
+pattern: sumy prefiksowe + hash mapa
+complexity:
+  czas: O(n)
+  pamięć: O(n)

@@ -1,0 +1,15 @@
+id: a09-drzewa.l01.t6-najdluzsza-trasa
+title: Najdłuższa trasa w sieci
+difficulty: medium
+entrypoints:
+- najdluzsza_trasa
+limits:
+  time_s: 10
+hints:
+- Najdłuższa trasa ma jakiś najwyższy węzeł. Ile kabli ma najdłuższa trasa, której najwyższym węzłem jest dany węzeł?
+- To wysokość lewego poddrzewa plus wysokość prawego (licząc w węzłach, a puste poddrzewo ma 0).
+- Funkcja pomocnicza zwraca wysokość, a po drodze aktualizuje najlepszy wynik `lewa + prawa` w zmiennej `nonlocal`.
+pattern: DFS postorder, który zwraca jedno, a liczy drugie (średnica drzewa)
+complexity:
+  czas: O(n)
+  pamięć: O(h)

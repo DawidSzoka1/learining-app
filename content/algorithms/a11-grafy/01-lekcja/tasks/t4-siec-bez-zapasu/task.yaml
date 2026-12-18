@@ -1,0 +1,16 @@
+id: a11-grafy.l01.t4-siec-bez-zapasu
+title: Sieć bez zapasu
+difficulty: medium
+entrypoints:
+- siec_bez_zapasu
+limits:
+  time_s: 10
+hints:
+- Spójny graf bez żadnego zbędnego połączenia to drzewo. Co wiesz o liczbie krawędzi w drzewie?
+- 'Drzewo z n wierzchołkami ma dokładnie n − 1 krawędzi. Sama liczba nie wystarczy: cykl plus odcięty serwer też
+  może dać n − 1.'
+- Sprawdź `len(polaczenia) == n - 1`, a potem przejdź graf od serwera 0 i policz, czy odwiedziłeś wszystkie n.
+pattern: 'rozpoznawanie drzewa: n − 1 krawędzi + spójność'
+complexity:
+  czas: O(V + E)
+  pamięć: O(V + E)

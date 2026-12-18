@@ -1,0 +1,45 @@
+id: a08-linked-list
+title: "Lista jednokierunkowa (linked list)"
+track: algorithms
+order: 8
+prerequisites: [a07-sliding-window]
+estimated_hours: 4
+interview_tags: [coding]
+# Po zaliczeniu zadań z modułu: te same wzorce na LeetCode (odhacz w aplikacji).
+external:
+- title: Reverse Linked List
+  url: https://leetcode.com/problems/reverse-linked-list/
+  site: LeetCode
+  difficulty: easy
+- title: Merge Two Sorted Lists
+  url: https://leetcode.com/problems/merge-two-sorted-lists/
+  site: LeetCode
+  difficulty: easy
+- title: Linked List Cycle
+  url: https://leetcode.com/problems/linked-list-cycle/
+  site: LeetCode
+  difficulty: easy
+- title: Reorder List
+  url: https://leetcode.com/problems/reorder-list/
+  site: LeetCode
+  difficulty: medium
+- title: Remove Nth Node From End of List
+  url: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+  site: LeetCode
+  difficulty: medium
+- title: Copy List with Random Pointer
+  url: https://leetcode.com/problems/copy-list-with-random-pointer/
+  site: LeetCode
+  difficulty: medium
+- title: Add Two Numbers
+  url: https://leetcode.com/problems/add-two-numbers/
+  site: LeetCode
+  difficulty: medium
+- title: LRU Cache
+  url: https://leetcode.com/problems/lru-cache/
+  site: LeetCode
+  difficulty: medium
+- title: Merge k Sorted Lists
+  url: https://leetcode.com/problems/merge-k-sorted-lists/
+  site: LeetCode
+  difficulty: hard
